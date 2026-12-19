@@ -14,6 +14,20 @@ export const site = {
   hours: "",
   /** İsteğe bağlı: Instagram adresi. Boşsa görünmez. */
   instagram: "",
+  /** Yasal bilgiler sayfasında gösterilen işletme bilgileri. Boş kalan satır sitede görünmez. */
+  legal: {
+    /** Ticaret unvanı ya da (şahıs işletmesinde) ad soyad */
+    owner: "",
+    address: "",
+    taxOffice: "",
+    taxNo: "",
+    /** Yalnızca tacirler / şirketler için */
+    mersis: "",
+    email: "",
+    kep: "",
+  },
+  /** Yasal metinlerin son güncellenme tarihi (GG.AA.YYYY) */
+  legalUpdated: "19.12.2026",
   /** Sitenin yayındaki adresi (SEO için), ör. "https://ecora.com.tr" */
   url: "https://ecora.vercel.app",
 };

@@ -16,7 +16,7 @@ export default function WaButton({
 }) {
   const v = variant === "ghost" ? "btn-ghost" : variant === "light" ? "btn-light" : "";
   return (
-    <a href={waLink(message)} target="_blank" rel="noopener" className={`btn ${v} ${className}`}>
+    <a href={waLink(message)} target="_blank" rel="noopener noreferrer" className={`btn ${v} ${className}`}>
       <WhatsAppIcon />
       <span>{children}</span>
     </a>

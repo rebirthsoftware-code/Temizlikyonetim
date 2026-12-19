@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Bubbles from "./Bubbles";
+import Liquid from "./Liquid";
 import WaButton from "./WaButton";
 import { Lines, Magnetic, Reveal } from "./motion";
 import { Spark } from "./icons";
@@ -31,6 +32,7 @@ export function PageHero({ eyebrow, title, text, children }: { eyebrow: string; 
 export function FinalCta({ title, sub, cta, message }: { title: string; sub: string; cta: string; message: string }) {
   return (
     <section className="on-dark relative overflow-hidden bg-deep text-paper">
+      <Liquid tone="dark" />
       <Bubbles tone="dark" count={14} />
       <div className="wrap relative grid justify-items-center gap-8 py-24 text-center md:py-36">
         <h2 className="max-w-[14ch] text-[clamp(44px,8.5vw,120px)]">

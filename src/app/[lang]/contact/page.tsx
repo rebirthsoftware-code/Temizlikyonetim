@@ -38,7 +38,7 @@ export default async function Contact({ params }: LangParams) {
                 <dt className="text-xs font-semibold uppercase tracking-[0.18em] text-olive rtl:tracking-normal">{it.k}</dt>
                 <dd className="mt-2 font-display text-[clamp(30px,3.6vw,46px)] leading-tight">
                   {"href" in it && it.href ? (
-                    <a href={it.href} target="_blank" rel="noopener" className="link-line" dir="ltr">
+                    <a href={it.href} target="_blank" rel="noopener noreferrer" className="link-line" dir="ltr">
                       {it.v}
                     </a>
                   ) : (

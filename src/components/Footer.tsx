@@ -4,6 +4,7 @@ import Link from "next/link";
 import { site } from "@/config/site";
 import type { Dict, Locale } from "@/i18n";
 import { waLink } from "@/lib/wa";
+import Wordmark from "./Wordmark";
 
 const credits = [
   ["Bruno Acampora", "CC BY-SA 3.0", "Villa_Miragalli_infinity_swimminh_pool.jpg"],
@@ -19,7 +20,9 @@ export default function Footer({
   lang,
   dict,
   items,
+  legal,
 }: {
+  legal: { privacy: string; legal: string };
   lang: Locale;
   dict: Dict;
   items: { href: string; label: string }[];
@@ -51,7 +54,7 @@ export default function Footer({
           </h2>
           <ul className="mt-5 grid gap-2.5 text-[15px]">
             <li>
-              <a href={waLink(dict.wa.general)} target="_blank" rel="noopener" className="link-line">
+              <a href={waLink(dict.wa.general)} target="_blank" rel="noopener noreferrer" className="link-line">
                 WhatsApp: <span dir="ltr">{site.phoneText}</span>
               </a>
             </li>
@@ -67,7 +70,7 @@ export default function Footer({
             )}
             {site.instagram && (
               <li>
-                <a href={site.instagram} target="_blank" rel="noopener" className="link-line">
+                <a href={site.instagram} target="_blank" rel="noopener noreferrer" className="link-line">
                   Instagram
                 </a>
               </li>
@@ -75,15 +78,24 @@ export default function Footer({
           </ul>
         </div>
       </div>
+      <Wordmark />
       <div className="wrap border-t border-line py-6 text-xs leading-relaxed text-muted">
-        <p>
-          © {new Date().getFullYear()} {site.brand}. {dict.footer.rights}
+        <p className="flex flex-wrap gap-x-5 gap-y-1">
+          <span>
+            © {new Date().getFullYear()} {site.legal.owner || site.brand}. {dict.footer.rights}
+          </span>
+          <Link href={`/${lang}/privacy`} className="underline underline-offset-2">
+            {legal.privacy}
+          </Link>
+          <Link href={`/${lang}/legal`} className="underline underline-offset-2">
+            {legal.legal}
+          </Link>
         </p>
         <p className="mt-2">
           {dict.footer.credits}:{" "}
           {credits.map(([name, lic, file], i) => (
             <span key={file}>
-              <a href={`https://commons.wikimedia.org/wiki/File:${file}`} target="_blank" rel="noopener" className="underline underline-offset-2">
+              <a href={`https://commons.wikimedia.org/wiki/File:${file}`} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
                 {name}
               </a>{" "}
               ({lic}){i < credits.length - 1 ? " · " : ""}

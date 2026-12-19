@@ -5,12 +5,14 @@ import { serviceSlugs } from "@/config/site";
 import { load, type LangParams } from "@/lib/page";
 import { serviceMessage } from "@/lib/wa";
 import Bubbles from "@/components/Bubbles";
-import Compare from "@/components/Compare";
-import ServiceList from "@/components/ServiceList";
+import Expand from "@/components/Expand";
+import Gallery from "@/components/Gallery";
+import Liquid from "@/components/Liquid";
+import VelocityMarquee from "@/components/VelocityMarquee";
 import WaButton from "@/components/WaButton";
 import { Arrow } from "@/components/icons";
-import { Counter, DrawLine, Lines, Magnetic, Parallax, Reveal, ScrollWords, Stagger, StaggerItem, Unveil } from "@/components/motion";
-import { FinalCta, Marquee, SectionHead } from "@/components/sections";
+import { Counter, DrawLine, Lines, Magnetic, Parallax, Reveal, ScrollWords, Stagger, StaggerItem, Tilt, Unveil } from "@/components/motion";
+import { FinalCta, SectionHead } from "@/components/sections";
 
 export default async function Home({ params }: LangParams) {
   const { lang, d } = await load(params);
@@ -26,19 +28,20 @@ export default async function Home({ params }: LangParams) {
     <>
       {/* Açılış */}
       <section className="relative overflow-hidden pt-[112px] md:pt-[130px]">
+        <Liquid />
         <Bubbles />
         <div className="wrap relative grid items-center gap-12 pb-16 md:pb-24 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
           <div>
-            <Reveal y={12}>
+            <Reveal y={12} hero>
               <p className="eyebrow">{h.hero.eyebrow}</p>
             </Reveal>
             <h1 className="mt-6 text-[clamp(54px,11.2vw,158px)] leading-[0.9] rtl:text-[clamp(46px,9vw,120px)]">
-              <Lines lines={h.hero.title} delay={0.25} />
+              <Lines lines={h.hero.title} delay={0.25} hero />
             </h1>
-            <Reveal delay={0.75}>
+            <Reveal delay={0.75} hero>
               <p className="mt-8 max-w-[48ch] text-lg text-muted md:text-xl">{h.hero.sub}</p>
             </Reveal>
-            <Reveal delay={0.9} className="mt-9 flex flex-wrap items-center gap-3">
+            <Reveal delay={0.9} hero className="mt-9 flex flex-wrap items-center gap-3">
               <Magnetic>
                 <WaButton message={d.wa.general}>{d.common.whatsapp}</WaButton>
               </Magnetic>
@@ -47,7 +50,7 @@ export default async function Home({ params }: LangParams) {
                 <Arrow />
               </Link>
             </Reveal>
-            <Reveal delay={1.05}>
+            <Reveal delay={1.05} hero>
               <p className="mt-6 flex items-center gap-3 text-sm text-muted">
                 <span className="h-px w-6 bg-gold" />
                 {h.hero.note}
@@ -56,7 +59,7 @@ export default async function Home({ params }: LangParams) {
           </div>
 
           <div className="relative mx-auto w-full max-w-[440px] lg:max-w-none">
-            <Unveil delay={0.35} className="arch relative aspect-[4/5] overflow-hidden bg-sage">
+            <Unveil delay={0.35} hero className="arch relative aspect-[4/5] overflow-hidden bg-sage">
               <Parallax amount={40} className="absolute -inset-y-[12%] inset-x-0">
                 <Image src={asset("/img/hero.jpg")} alt="" fill priority sizes="(min-width: 1024px) 460px, 90vw" className="object-cover" />
               </Parallax>
@@ -76,7 +79,7 @@ export default async function Home({ params }: LangParams) {
         </div>
       </section>
 
-      <Marquee words={rows.map((r) => r.name)} />
+      <VelocityMarquee words={rows.map((r) => r.name)} />
 
       {/* Tanıtım */}
       <section className="wrap py-24 md:py-36">
@@ -107,7 +110,10 @@ export default async function Home({ params }: LangParams) {
             {h.types.stdCta}
           </WaButton>
         </Reveal>
-        <Reveal className="on-dark relative mt-8 overflow-hidden rounded-[32px] bg-deep text-paper">
+        <Reveal className="mt-8">
+          <Tilt max={3}>
+          <div className="on-dark relative overflow-hidden rounded-[32px] bg-deep text-paper">
+          <Liquid tone="dark" />
           <Bubbles tone="dark" count={10} />
           <div className="relative grid gap-8 p-8 md:grid-cols-[auto_1fr] md:items-end md:gap-16 md:p-16">
             <p className="flex items-end gap-4 text-sage">
@@ -127,46 +133,53 @@ export default async function Home({ params }: LangParams) {
               </div>
             </div>
           </div>
+          </div>
+          </Tilt>
         </Reveal>
       </section>
 
-      {/* Hizmetler */}
-      <section className="bg-cream py-24 md:py-36">
-        <div className="wrap">
-          <SectionHead eyebrow={h.services.eyebrow} title={h.services.title} text={h.services.text} />
-          <div className="mt-12">
-            <ServiceList rows={rows} />
-          </div>
-          <Reveal className="mt-10">
+      {/* Hizmetler: yatay akan galeri */}
+      <Gallery
+        cards={rows}
+        cursor={d.common.details}
+        head={
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <SectionHead eyebrow={h.services.eyebrow} title={h.services.title} text={h.services.text} />
             <Link href={`/${lang}/services`} className="btn btn-ghost">
               <span>{d.common.allServices}</span>
               <Arrow />
             </Link>
-          </Reveal>
-        </div>
-      </section>
+          </div>
+        }
+      />
 
-      {/* Neden ECORA */}
+      {/* Büyüyen pencere */}
+      <Expand src={asset("/img/s3.jpg")} kicker={h.intro.eyebrow} title={h.intro.title} />
+
+      {/* Neden ECORA: üst üste binen kartlar */}
       <section className="wrap py-24 md:py-36">
-        <SectionHead eyebrow={h.why.eyebrow} title={h.why.title} />
-        <Stagger className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-          {h.why.items.map((it, i) => (
-            <StaggerItem key={it.t} className="border-t border-line pt-6">
-              <span className="font-display text-[64px] leading-none text-gold">{i + 1}</span>
-              <h3 className="mt-4 text-[28px]">{it.t}</h3>
-              <p className="mt-3 text-[15px] text-muted">{it.d}</p>
-            </StaggerItem>
-          ))}
-        </Stagger>
-      </section>
-
-      {/* Önce ve sonra */}
-      <section className="wrap pb-24 md:pb-36">
-        <SectionHead eyebrow={h.compare.eyebrow} title={h.compare.title} text={h.compare.text} />
-        <Reveal className="mt-12">
-          <Compare src={asset("/img/s1.jpg")} before={h.compare.before} after={h.compare.after} />
-          <p className="mt-3 text-xs text-muted">{h.compare.note}</p>
-        </Reveal>
+        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+          <div className="lg:sticky lg:top-32 lg:self-start">
+            <SectionHead eyebrow={h.why.eyebrow} title={h.why.title} />
+          </div>
+          <div className="grid gap-6">
+            {h.why.items.map((it, i) => (
+              <article
+                key={it.t}
+                style={{ top: `calc(96px + ${i * 22}px)` }}
+                className={`sticky grid min-h-[300px] content-between gap-10 rounded-[28px] border p-8 shadow-[0_-12px_40px_rgba(31,36,22,.06)] md:p-12 ${
+                  i % 2 ? "border-line bg-cream" : "border-sage bg-sage"
+                }`}
+              >
+                <span className="font-display text-[96px] leading-[0.8] text-gold">0{i + 1}</span>
+                <div>
+                  <h3 className="text-[clamp(30px,3.4vw,46px)]">{it.t}</h3>
+                  <p className="mt-3 max-w-[46ch] text-muted">{it.d}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* Nasıl çalışır */}

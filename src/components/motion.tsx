@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { INTRO_SECONDS, introDone } from "./intro";
 import {
   animate,
   motion,
@@ -14,6 +15,12 @@ import {
 } from "motion/react";
 
 export const ease = [0.2, 0.7, 0.2, 1] as const;
+
+/** İlk açılışta perde süresi kadar, sonraki sayfa geçişlerinde hiç beklemez. */
+function useIntroDelay(hero?: boolean) {
+  const [extra] = useState(() => (hero && !introDone() ? INTRO_SECONDS : 0));
+  return extra;
+}
 const view = { once: true, margin: "0px 0px -12% 0px" } as const;
 
 /** Görünür olunca aşağıdan yumuşakça gelir. */
@@ -22,19 +29,22 @@ export function Reveal({
   delay = 0,
   y = 32,
   className,
+  hero,
 }: {
   children: ReactNode;
   delay?: number;
   y?: number;
   className?: string;
+  hero?: boolean;
 }) {
+  const extra = useIntroDelay(hero);
   return (
     <motion.div
       className={className}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={view}
-      transition={{ duration: 0.9, delay, ease }}
+      transition={{ duration: 0.9, delay: delay + extra, ease }}
     >
       {children}
     </motion.div>
@@ -47,12 +57,15 @@ export function Lines({
   className,
   delay = 0,
   onView = false,
+  hero,
 }: {
   lines: string[];
   className?: string;
   delay?: number;
   onView?: boolean;
+  hero?: boolean;
 }) {
+  const extra = useIntroDelay(hero);
   const state = onView ? { whileInView: "show", viewport: view } : { animate: "show" };
   return (
     <motion.span className={`block ${className ?? ""}`} initial="hidden" {...state}>
@@ -62,7 +75,7 @@ export function Lines({
             className="block will-change-transform"
             variants={{
               hidden: { y: "115%" },
-              show: { y: "0%", transition: { duration: 1.1, delay: delay + i * 0.09, ease } },
+              show: { y: "0%", transition: { duration: 1.1, delay: delay + extra + i * 0.09, ease } },
             }}
           >
             {line}
@@ -130,14 +143,25 @@ export function Parallax({
 }
 
 /** Görsel, perde açılır gibi ortaya çıkar. */
-export function Unveil({ children, className, delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
+export function Unveil({
+  children,
+  className,
+  delay = 0,
+  hero,
+}: {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
+  hero?: boolean;
+}) {
+  const extra = useIntroDelay(hero);
   return (
     <motion.div
       className={className}
       initial={{ clipPath: "inset(100% 0 0 0)", scale: 1.08 }}
       whileInView={{ clipPath: "inset(0% 0 0 0)", scale: 1 }}
       viewport={view}
-      transition={{ duration: 1.3, delay, ease }}
+      transition={{ duration: 1.3, delay: delay + extra, ease }}
     >
       {children}
     </motion.div>
@@ -245,6 +269,31 @@ export function DrawLine({ className }: { className?: string }) {
   return (
     <div ref={ref} className={className}>
       <motion.div style={{ scaleX: scrollYProgress }} className="h-px w-full origin-left bg-gold rtl:origin-right" />
+    </div>
+  );
+}
+
+/** İmlece göre hafifçe eğilen kart. */
+export function Tilt({ children, className, max = 4 }: { children: ReactNode; className?: string; max?: number }) {
+  const rx = useSpring(useMotionValue(0), { stiffness: 120, damping: 16 });
+  const ry = useSpring(useMotionValue(0), { stiffness: 120, damping: 16 });
+  return (
+    <div style={{ perspective: 1400 }} className={className}>
+      <motion.div
+        style={{ rotateX: rx, rotateY: ry, transformStyle: "preserve-3d" }}
+        onPointerMove={(e) => {
+          if (e.pointerType !== "mouse") return;
+          const r = e.currentTarget.getBoundingClientRect();
+          ry.set(((e.clientX - r.left) / r.width - 0.5) * 2 * max);
+          rx.set(-((e.clientY - r.top) / r.height - 0.5) * 2 * max);
+        }}
+        onPointerLeave={() => {
+          rx.set(0);
+          ry.set(0);
+        }}
+      >
+        {children}
+      </motion.div>
     </div>
   );
 }

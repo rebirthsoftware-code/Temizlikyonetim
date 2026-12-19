@@ -50,3 +50,10 @@ Adres: `https://<kullanıcı>.github.io/<depo>/`
 
 Fotoğraflar Wikimedia Commons'tan alınmıştır ve temsilîdir. Lisansları gereği yazar atıfları alt bilgide
 (`src/components/Footer.tsx`) yer alır; fotoğraf değiştirilirse atıf da güncellenmelidir.
+
+## Yasal sayfalar ve güvenlik
+
+- İşletme bilgileri (unvan, adres, vergi dairesi/no, MERSİS, e-posta, KEP) `src/config/site.ts` içindeki `legal` alanına yazılır; dolu olan satırlar **Yasal bilgiler** sayfasında görünür.
+- Yasal metinler `src/i18n/legal/` klasöründedir. Taslaktır; yayından önce bir hukukçuya gösterin.
+- Site çerez kullanmaz, form ve üçüncü taraf betik içermez.
+- Güvenlik başlıkları (CSP, HSTS, X-Frame-Options vb.) `next.config.mjs` içindedir ve Vercel'de geçerlidir. GitHub Pages yanıt başlığı gönderemez; orada yalnızca sayfadaki `<meta>` içerik güvenlik politikası çalışır.

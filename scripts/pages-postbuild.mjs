@@ -10,14 +10,11 @@ const html = `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
 var langs = ["tr", "en", "ru", "de", "ar"];
-var saved = (document.cookie.match(/(?:^|; )lang=([a-z]{2})/) || [])[1];
-var pick = langs.indexOf(saved) > -1 ? saved : null;
-if (!pick) {
-  var prefs = navigator.languages || [navigator.language || "tr"];
-  for (var i = 0; i < prefs.length && !pick; i++) {
-    var l = prefs[i].slice(0, 2).toLowerCase();
-    if (langs.indexOf(l) > -1) pick = l;
-  }
+var pick = null;
+var prefs = navigator.languages || [navigator.language || "tr"];
+for (var i = 0; i < prefs.length && !pick; i++) {
+  var l = prefs[i].slice(0, 2).toLowerCase();
+  if (langs.indexOf(l) > -1) pick = l;
 }
 location.replace("${base}/" + (pick || "tr") + "/");
 </script>

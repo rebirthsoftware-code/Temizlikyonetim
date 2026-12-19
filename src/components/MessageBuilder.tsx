@@ -63,7 +63,7 @@ export default function MessageBuilder({
           {message}
         </p>
       </div>
-      <a href={waLink(message)} target="_blank" rel="noopener" className="btn self-start justify-self-start">
+      <a href={waLink(message)} target="_blank" rel="noopener noreferrer" className="btn self-start justify-self-start">
         <WhatsAppIcon />
         <span>{labels.send}</span>
       </a>

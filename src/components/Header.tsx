@@ -51,9 +51,6 @@ export default function Header({
 
   const rest = pathname.split("/").slice(2).join("/");
   const switchTo = (l: Locale) => `/${l}${rest ? `/${rest}` : ""}`;
-  const remember = (l: Locale) => {
-    document.cookie = `lang=${l};path=/;max-age=31536000;samesite=lax`;
-  };
   const isActive = (href: string) => (href === `/${lang}` ? pathname === href : pathname.startsWith(href));
 
   return (
@@ -111,7 +108,7 @@ export default function Header({
                       <li key={l}>
                         <Link
                           href={switchTo(l)}
-                          onClick={() => remember(l)}
+                         
                           lang={l}
                           className={`block rounded-xl px-4 py-2.5 text-sm transition-colors hover:bg-cream ${
                             l === lang ? "font-semibold text-deep" : "text-ink/75"
@@ -129,7 +126,7 @@ export default function Header({
             <a
               href={waLink(waMessage)}
               target="_blank"
-              rel="noopener"
+              rel="noopener noreferrer"
               className="btn hidden !min-h-11 !px-5 !py-2 md:inline-flex"
             >
               <WhatsAppIcon />
@@ -181,7 +178,7 @@ export default function Header({
                   <Link
                     key={l}
                     href={switchTo(l)}
-                    onClick={() => remember(l)}
+                   
                     lang={l}
                     className={`rounded-full border px-4 py-2 text-sm ${
                       l === lang ? "border-paper bg-paper font-semibold text-deep" : "border-paper/30"
@@ -191,7 +188,7 @@ export default function Header({
                   </Link>
                 ))}
               </div>
-              <a href={waLink(waMessage)} target="_blank" rel="noopener" className="btn btn-light mt-8 self-start">
+              <a href={waLink(waMessage)} target="_blank" rel="noopener noreferrer" className="btn btn-light mt-8 self-start">
                 <WhatsAppIcon />
                 <span>{labels.whatsapp}</span>
               </a>
