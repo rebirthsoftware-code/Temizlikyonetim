@@ -3,9 +3,10 @@
 import { useEffect, type ReactNode } from "react";
 import { MotionConfig } from "motion/react";
 import Lenis from "lenis";
+import { SiteProvider, type SiteValue } from "./site-context";
 
 /** Yumuşak kaydırma (Lenis) ve "hareketi azalt" tercihine saygı. */
-export default function Providers({ children }: { children: ReactNode }) {
+export default function Providers({ children, value }: { children: ReactNode; value: SiteValue }) {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const lenis = new Lenis({ duration: 1.1, anchors: true });
@@ -18,5 +19,9 @@ export default function Providers({ children }: { children: ReactNode }) {
       lenis.destroy();
     };
   }, []);
-  return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
+  return (
+    <SiteProvider value={value}>
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
+    </SiteProvider>
+  );
 }

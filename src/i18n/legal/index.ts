@@ -9,5 +9,5 @@ const loaders: Record<Locale, () => Promise<LegalDict>> = {
   ar: () => import("./ar").then((m) => m.default),
 };
 
-export const getLegal = (l: Locale): Promise<LegalDict> => loaders[l]();
+export const baseLegal = (l: Locale): Promise<LegalDict> => loaders[l]();
 export type { LegalDict };

@@ -3,13 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { animate, motion } from "motion/react";
-import { asset } from "@/lib/asset";
-import { site } from "@/config/site";
+import { useSite } from "./site-context";
 import { finishIntro, introDone } from "./intro";
 import { ease } from "./motion";
 
 /** Siteye ilk girişte logo ve 0-100 sayacıyla açılan perde. */
 export default function Preloader() {
+  const { site, images } = useSite();
   const [gone, setGone] = useState(false);
   const [leaving, setLeaving] = useState(false);
   const num = useRef<HTMLSpanElement>(null);
@@ -45,7 +45,7 @@ export default function Preloader() {
     >
       <div className="grid justify-items-center gap-6">
         <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, ease }}>
-          <Image src={asset("/img/logo-mark.png")} alt="" width={300} height={178} priority className="h-auto w-[120px] brightness-[1.9] saturate-50" />
+          <Image src={images.logoMark} alt="" width={300} height={178} priority className="h-auto w-[120px] brightness-[1.9] saturate-50" />
         </motion.div>
         <p className="flex overflow-hidden font-display text-[44px] tracking-[0.3em]" dir="ltr">
           {site.brand.split("").map((ch, i) => (

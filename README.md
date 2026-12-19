@@ -57,3 +57,39 @@ Fotoğraflar Wikimedia Commons'tan alınmıştır ve temsilîdir. Lisansları ge
 - Yasal metinler `src/i18n/legal/` klasöründedir. Taslaktır; yayından önce bir hukukçuya gösterin.
 - Site çerez kullanmaz, form ve üçüncü taraf betik içermez.
 - Güvenlik başlıkları (CSP, HSTS, X-Frame-Options vb.) `next.config.mjs` içindedir ve Vercel'de geçerlidir. GitHub Pages yanıt başlığı gönderemez; orada yalnızca sayfadaki `<meta>` içerik güvenlik politikası çalışır.
+
+## Yönetim paneli (`/admin`)
+
+Panel yalnızca Vercel'de çalışır; GitHub Pages yayını panelsiz ve koddaki varsayılan içerikle derlenir.
+
+### Kurulum (bir kez)
+
+1. Vercel'de **Add New → Project** ile bu GitHub deposunu içe aktarın.
+2. Proje ayarlarında **Environment Variables** bölümüne `ADMIN_PASSWORD` ekleyin: en az 10 karakter, tahmin edilmesi zor bir şifre.
+3. **Storage** sekmesinden bir **Upstash Redis** veritabanı oluşturup projeye bağlayın (içerik burada durur).
+4. Aynı sekmeden bir **Blob** deposu oluşturup projeye bağlayın (yüklenen fotoğraflar burada durur).
+5. **Deployments** sekmesinden **Redeploy** deyin.
+6. `https://<site-adresiniz>/admin` adresine gidip şifreyle girin.
+
+### Panelden değiştirilebilenler
+
+- Marka adı, slogan, WhatsApp numarası, bölge, çalışma saatleri, Instagram, işletme (yasal) bilgileri
+- Açılış fotoğrafı, logo ve diğer site görselleri
+- Hizmetler: ekleme, silme, sıralama, gizleme, fotoğraf ve beş dilde metin
+- Tüm sayfa metinleri, sık sorulan sorular ve yasal metinler (beş dilde)
+- Sitenin ana renkleri
+
+Kaydedilen değişiklik birkaç saniye içinde yayına girer. Veritabanında yalnızca varsayılandan farklı alanlar tutulur; depo boşaltılırsa site koddaki içeriğe döner.
+
+### Güvenlik
+
+- Şifre yalnızca Vercel ortam değişkeninde durur; değiştirmek için değişkeni güncelleyip yeniden yayınlayın (açık oturumlar kapanır).
+- Oturum 8 saat sürer; imzalı, yalnızca sunucunun okuyabildiği bir çerezle tutulur. Bu çerez yalnızca panele giriş yapan kişide oluşur, ziyaretçilerde çerez yoktur.
+- Aynı adresten 15 dakikada en çok 5 şifre denemesi yapılabilir.
+- Kaydedilen her alan sunucuda doğrulanır; yalnızca JPEG, PNG ve WebP görseller (en çok 4 MB) kabul edilir.
+
+### Yerelde denemek
+
+```bash
+ADMIN_PASSWORD='en-az-10-karakter' CONTENT_FILE=./content.local.json UPLOAD_LOCAL=1 npm run dev
+```

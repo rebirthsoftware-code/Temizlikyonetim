@@ -1,19 +1,21 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { getDict, isLocale, locales, type Locale } from "@/i18n";
-import { site } from "@/config/site";
+import { isLocale, locales, type Locale } from "@/i18n";
+import { getContent, getDict, getSite } from "@/content";
 
 export type LangParams = { params: Promise<{ lang: string }> };
 
-/** Adresteki dili doğrular ve o dilin metinlerini getirir. */
+/** Adresteki dili doğrular; o dilin metinlerini ve site ayarlarını getirir. */
 export async function load(params: Promise<{ lang: string }>) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
-  return { lang: lang as Locale, d: await getDict(lang) };
+  const [d, content] = await Promise.all([getDict(lang), getContent()]);
+  return { lang: lang as Locale, d, ...content };
 }
 
 /** Sayfa başlığı, açıklaması ve dil alternatifleri. */
-export function pageMeta(lang: Locale, path: string, title: string, description: string): Metadata {
+export async function pageMeta(lang: Locale, path: string, title: string, description: string): Promise<Metadata> {
+  const site = await getSite();
   return {
     title,
     description,

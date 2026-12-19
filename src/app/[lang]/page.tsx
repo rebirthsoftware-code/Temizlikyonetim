@@ -1,7 +1,5 @@
-import { asset } from "@/lib/asset";
 import Image from "next/image";
 import Link from "next/link";
-import { serviceSlugs } from "@/config/site";
 import { load, type LangParams } from "@/lib/page";
 import { serviceMessage } from "@/lib/wa";
 import Bubbles from "@/components/Bubbles";
@@ -15,9 +13,9 @@ import { Counter, DrawLine, Lines, Magnetic, Parallax, Reveal, ScrollWords, Stag
 import { FinalCta, SectionHead } from "@/components/sections";
 
 export default async function Home({ params }: LangParams) {
-  const { lang, d } = await load(params);
+  const { lang, d, site, images, services } = await load(params);
   const h = d.home;
-  const rows = serviceSlugs.map((slug) => ({
+  const rows = services.map(({ slug }) => ({
     slug,
     name: d.services[slug].name,
     short: d.services[slug].short,
@@ -61,7 +59,7 @@ export default async function Home({ params }: LangParams) {
           <div className="relative mx-auto w-full max-w-[440px] lg:max-w-none">
             <Unveil delay={0.35} hero className="arch relative aspect-[4/5] overflow-hidden bg-sage">
               <Parallax amount={40} className="absolute -inset-y-[12%] inset-x-0">
-                <Image src={asset("/img/hero.jpg")} alt="" fill priority sizes="(min-width: 1024px) 460px, 90vw" className="object-cover" />
+                <Image src={images.hero} alt="" fill priority sizes="(min-width: 1024px) 460px, 90vw" className="object-cover" />
               </Parallax>
             </Unveil>
             <div aria-hidden className="absolute -bottom-8 -start-6 grid h-[136px] w-[136px] place-items-center rounded-full bg-paper shadow-xl md:-start-12 md:h-[160px] md:w-[160px]">
@@ -70,10 +68,10 @@ export default async function Home({ params }: LangParams) {
                   <path id="badge" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0" />
                 </defs>
                 <text fontSize="15.5" letterSpacing="4.6" fill="currentColor" style={{ fontFamily: "var(--font-body)", fontWeight: 600 }}>
-                  <textPath href="#badge">ECORA · CLEAN HOME · GREEN LIVING · </textPath>
+                  <textPath href="#badge">{`${site.brand} · ${site.tagline.replace(/\s*&\s*/g, " · ")} · `.toUpperCase()}</textPath>
                 </text>
               </svg>
-              <Image src={asset("/img/logo-mark.png")} alt="" width={300} height={178} className="h-auto w-[58px]" />
+              <Image src={images.logoMark} alt="" width={300} height={178} className="h-auto w-[58px]" />
             </div>
           </div>
         </div>
@@ -154,7 +152,7 @@ export default async function Home({ params }: LangParams) {
       />
 
       {/* Büyüyen pencere */}
-      <Expand src={asset("/img/s3.jpg")} kicker={h.intro.eyebrow} title={h.intro.title} />
+      <Expand src={images.expand} kicker={h.intro.eyebrow} title={h.intro.title} />
 
       {/* Neden ECORA: üst üste binen kartlar */}
       <section className="wrap py-24 md:py-36">

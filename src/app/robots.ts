@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
-import { site } from "@/config/site";
+import { getSite } from "@/content";
 
-export const dynamic = "force-static";
+export const revalidate = 3600;
 
-export default function robots(): MetadataRoute.Robots {
-  return { rules: { userAgent: "*", allow: "/" }, sitemap: `${site.url}/sitemap.xml` };
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  const site = await getSite();
+  return { rules: { userAgent: "*", allow: "/", disallow: ["/admin", "/api/"] }, sitemap: `${site.url}/sitemap.xml` };
 }

@@ -1,8 +1,6 @@
-import { asset } from "@/lib/asset";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { localeNames, locales } from "@/i18n";
-import { site } from "@/config/site";
 import { load, pageMeta, type LangParams } from "@/lib/page";
 import { Lines, Parallax, Reveal, Stagger, StaggerItem, Unveil } from "@/components/motion";
 import { FinalCta, PageHero } from "@/components/sections";
@@ -13,7 +11,7 @@ export async function generateMetadata({ params }: LangParams): Promise<Metadata
 }
 
 export default async function About({ params }: LangParams) {
-  const { d } = await load(params);
+  const { d, site, images } = await load(params);
   const p = d.aboutPage;
   return (
     <>
@@ -23,7 +21,7 @@ export default async function About({ params }: LangParams) {
         <div className="md:sticky md:top-28 md:self-start">
           <Unveil className="arch relative mx-auto aspect-[4/5] w-full max-w-[420px] overflow-hidden bg-sage">
             <Parallax amount={36} className="absolute -inset-y-[12%] inset-x-0">
-              <Image src={asset("/img/s2.jpg")} alt="" fill sizes="(min-width: 768px) 420px, 90vw" className="object-cover" />
+              <Image src={images.about} alt="" fill sizes="(min-width: 768px) 420px, 90vw" className="object-cover" />
             </Parallax>
           </Unveil>
         </div>
@@ -39,7 +37,7 @@ export default async function About({ params }: LangParams) {
             ))}
           </div>
           <Reveal className="mt-14 flex justify-start">
-            <Image src={asset("/img/logo.png")} alt={`${site.brand}, ${site.tagline}`} width={900} height={394} className="h-auto w-[280px]" />
+            <Image src={images.logo} alt={`${site.brand}, ${site.tagline}`} width={900} height={394} className="h-auto w-[280px]" />
           </Reveal>
         </div>
       </section>

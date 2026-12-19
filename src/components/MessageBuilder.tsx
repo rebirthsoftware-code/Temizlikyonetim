@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { waLink, serviceMessage } from "@/lib/wa";
 import { WhatsAppIcon } from "./icons";
+import { useSite } from "./site-context";
 
 type Option = { id: string; label: string };
 
@@ -27,6 +28,7 @@ export default function MessageBuilder({
   initialService?: string;
   compact?: boolean;
 }) {
+  const { site } = useSite();
   const [service, setService] = useState<string | null>(initialService ?? null);
   const [type, setType] = useState<string | null>(null);
   const s = services.find((o) => o.id === service);
@@ -63,7 +65,7 @@ export default function MessageBuilder({
           {message}
         </p>
       </div>
-      <a href={waLink(message)} target="_blank" rel="noopener noreferrer" className="btn self-start justify-self-start">
+      <a href={waLink(site.whatsapp, message)} target="_blank" rel="noopener noreferrer" className="btn self-start justify-self-start">
         <WhatsAppIcon />
         <span>{labels.send}</span>
       </a>

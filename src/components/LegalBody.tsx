@@ -1,12 +1,13 @@
 import type { ReactNode } from "react";
-import { site } from "@/config/site";
+import { getSite } from "@/content";
 import { Reveal } from "./motion";
 
 type Section = { h: string; p: readonly string[]; list?: readonly string[] };
-const fill = (t: string) => t.replaceAll("{controller}", site.legal.owner || site.brand);
 
 /** Yasal sayfaların numaralı metin gövdesi. */
-export default function LegalBody({ sections, updated, children }: { sections: readonly Section[]; updated: string; children?: ReactNode }) {
+export default async function LegalBody({ sections, updated, children }: { sections: readonly Section[]; updated: string; children?: ReactNode }) {
+  const site = await getSite();
+  const fill = (t: string) => t.replaceAll("{controller}", site.legal.owner || site.brand);
   return (
     <div className="wrap grid max-w-[900px] gap-12 pb-24 md:pb-36">
       {children}

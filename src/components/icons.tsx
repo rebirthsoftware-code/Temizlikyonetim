@@ -1,5 +1,3 @@
-import type { ServiceSlug } from "@/config/site";
-
 const stroke = {
   fill: "none",
   stroke: "currentColor",
@@ -24,7 +22,7 @@ export function Arrow({ className = "h-5 w-5" }: { className?: string }) {
   );
 }
 
-const paths: Record<ServiceSlug, string> = {
+const paths: Record<string, string> = {
   home: "M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6",
   villa:
     "M2 12l7-6 7 6M4 11v7h10v-7M8 18v-4h2v4M17 18V9h4v9M2 21.5c1.7-1.2 3.3-1.2 5 0s3.3 1.2 5 0 3.3-1.2 5 0 3.3 1.2 5 0",
@@ -36,10 +34,13 @@ const paths: Record<ServiceSlug, string> = {
   window: "M4 3h16v18H4zM12 3v18M4 12h16M6.5 8.5l2.5-2.5M14.5 9.5l3-3M15 17.5l2-2",
 };
 
-export function ServiceIcon({ slug, className = "h-10 w-10" }: { slug: ServiceSlug; className?: string }) {
+/** Panelden eklenen hizmetlerde genel bir parıltı çizimi kullanılır. */
+const generic = "M12 3l1.8 5.6L19.5 10l-5.7 1.4L12 17l-1.8-5.6L4.5 10l5.7-1.4zM18.5 15.5l.7 2.1 2.1.7-2.1.7-.7 2.1-.7-2.1-2.1-.7 2.1-.7z";
+
+export function ServiceIcon({ slug, className = "h-10 w-10" }: { slug: string; className?: string }) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden className={className} {...stroke}>
-      <path d={paths[slug]} />
+      <path d={paths[slug] ?? generic} />
     </svg>
   );
 }

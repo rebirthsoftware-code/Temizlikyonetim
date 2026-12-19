@@ -9,7 +9,7 @@ const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
+  "img-src 'self' data: blob: https://*.public.blob.vercel-storage.com",
   "font-src 'self' data:",
   `connect-src 'self'${dev ? " ws:" : ""}`,
   "object-src 'none'",
@@ -31,9 +31,19 @@ const securityHeaders = [
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
-  images: { formats: ["image/avif", "image/webp"], unoptimized: pages },
+  images: {
+    formats: ["image/avif", "image/webp"],
+    unoptimized: pages,
+    /* Panelden yüklenen görseller Vercel Blob üzerinde durur. */
+    remotePatterns: [{ protocol: "https", hostname: "*.public.blob.vercel-storage.com" }],
+  },
   ...(pages
     ? { output: "export", trailingSlash: true, basePath: process.env.NEXT_PUBLIC_BASE_PATH || undefined }
-    : { headers: async () => [{ source: "/:path*", headers: securityHeaders }] }),
+    : {
+        headers: async () => [
+          { source: "/:path*", headers: securityHeaders },
+          { source: "/admin/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }, { key: "Cache-Control", value: "no-store" }] },
+        ],
+      }),
 };
 export default nextConfig;

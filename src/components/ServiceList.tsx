@@ -4,14 +4,15 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useMotionValue, useSpring } from "motion/react";
-import { servicePhotos, type ServiceSlug } from "@/config/site";
+import { useSite } from "./site-context";
 import { Arrow, ServiceIcon } from "./icons";
 import { ease } from "./motion";
 
-type Row = { slug: ServiceSlug; name: string; short: string; href: string };
+type Row = { slug: string; name: string; short: string; href: string };
 
 /** Hizmet satırları: masaüstünde imleci izleyen fotoğraf önizlemesi. */
 export default function ServiceList({ rows }: { rows: Row[] }) {
+  const { photos: servicePhotos } = useSite();
   const [active, setActive] = useState<number | null>(null);
   const x = useSpring(useMotionValue(0), { stiffness: 160, damping: 20 });
   const y = useSpring(useMotionValue(0), { stiffness: 160, damping: 20 });

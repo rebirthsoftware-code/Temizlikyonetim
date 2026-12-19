@@ -15,4 +15,4 @@ export function middleware(req: NextRequest) {
   return NextResponse.redirect(url);
 }
 
-export const config = { matcher: ["/((?!_next|img|favicon|robots.txt|sitemap.xml|.*\\..*).*)"] };
+export const config = { matcher: ["/((?!_next|admin|api|uploads|img|favicon|robots.txt|sitemap.xml|.*\\..*).*)"] };

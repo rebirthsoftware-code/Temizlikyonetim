@@ -1,11 +1,12 @@
 "use client";
 
 import { motion } from "motion/react";
-import { site } from "@/config/site";
+import { useSite } from "./site-context";
 import { ease } from "./motion";
 
 /** Alt bilgideki dev marka yazısı: harfler sırayla yükselir. */
 export default function Wordmark() {
+  const { site } = useSite();
   return (
     <motion.p
       aria-hidden

@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { servicePhotos, serviceSlugs } from "@/config/site";
 import { load, pageMeta, type LangParams } from "@/lib/page";
 import { Arrow, ServiceIcon } from "@/components/icons";
 import { Parallax, Reveal, Unveil } from "@/components/motion";
@@ -13,15 +12,15 @@ export async function generateMetadata({ params }: LangParams): Promise<Metadata
 }
 
 export default async function Services({ params }: LangParams) {
-  const { lang, d } = await load(params);
+  const { lang, d, services } = await load(params);
   const p = d.servicesPage;
+  const two = (n: number) => String(n).padStart(2, "0");
   return (
     <>
       <PageHero eyebrow={p.eyebrow} title={p.title} text={p.text} />
       <section className="wrap grid gap-24 pb-24 md:gap-36 md:pb-36">
-        {serviceSlugs.map((slug, i) => {
+        {services.map(({ slug, photo }, i) => {
           const s = d.services[slug];
-          const photo = servicePhotos[slug];
           const flip = i % 2 === 1;
           return (
             <article key={slug} className="grid items-center gap-8 md:grid-cols-2 md:gap-16">
@@ -47,7 +46,7 @@ export default async function Services({ params }: LangParams) {
                 </Unveil>
               </Link>
               <Reveal delay={0.1}>
-                <span className="text-sm text-gold [font-variant-numeric:tabular-nums]">0{i + 1} / 0{serviceSlugs.length}</span>
+                <span className="text-sm text-gold [font-variant-numeric:tabular-nums]">{two(i + 1)} / {two(services.length)}</span>
                 <h2 className="mt-3 text-[clamp(38px,5.4vw,76px)]">{s.name}</h2>
                 <p className="mt-5 max-w-[48ch] text-muted">{s.intro}</p>
                 <Link href={`/${lang}/services/${slug}`} className="btn btn-ghost mt-8">

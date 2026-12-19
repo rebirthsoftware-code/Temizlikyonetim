@@ -1,5 +1,4 @@
-import { site } from "@/config/site";
-import { getLegal } from "@/i18n/legal";
+import { getLegal } from "@/content";
 import { load, pageMeta, type LangParams } from "@/lib/page";
 import LegalBody from "@/components/LegalBody";
 import { PageHero } from "@/components/sections";
@@ -11,7 +10,7 @@ export async function generateMetadata({ params }: LangParams) {
 }
 
 export default async function Page({ params }: LangParams) {
-  const { lang } = await load(params);
+  const { lang, site } = await load(params);
   const l = await getLegal(lang);
   return (
     <>

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { serviceSlugs, site } from "@/config/site";
 import { load, pageMeta, type LangParams } from "@/lib/page";
 import { waLink } from "@/lib/wa";
 import MessageBuilder from "@/components/MessageBuilder";
@@ -13,10 +12,10 @@ export async function generateMetadata({ params }: LangParams): Promise<Metadata
 }
 
 export default async function Contact({ params }: LangParams) {
-  const { d } = await load(params);
+  const { d, site, services } = await load(params);
   const p = d.contactPage;
   const info = [
-    { k: p.phone, v: site.phoneText, href: waLink(d.wa.general), ltr: true },
+    { k: p.phone, v: site.phoneText, href: waLink(site.whatsapp, d.wa.general), ltr: true },
     ...(site.area ? [{ k: p.area, v: site.area }] : []),
     ...(site.hours ? [{ k: p.hours, v: site.hours }] : []),
   ];
@@ -54,7 +53,7 @@ export default async function Contact({ params }: LangParams) {
           <h2 className="text-[clamp(32px,4vw,52px)]">{p.builderTitle}</h2>
           <p className="mb-9 mt-4 max-w-[44ch] text-muted">{p.builderText}</p>
           <MessageBuilder
-            services={serviceSlugs.map((s) => ({ id: s, label: d.services[s].name }))}
+            services={services.map((s) => ({ id: s.slug, label: d.services[s.slug].name }))}
             types={[
               { id: "std", label: d.common.standard },
               { id: "eco", label: d.common.eco },

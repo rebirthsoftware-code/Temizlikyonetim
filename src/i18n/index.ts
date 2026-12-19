@@ -1,4 +1,8 @@
-import type { Dict } from "./tr";
+import type { Dict as Base } from "./tr";
+
+export type ServiceText = Base["services"]["home"];
+/** Hizmet metinleri panelden eklenebildiği için anahtarları serbesttir. */
+export type Dict = Omit<Base, "services"> & { services: Record<string, ServiceText> };
 
 export const locales = ["tr", "en", "ru", "de", "ar"] as const;
 export type Locale = (typeof locales)[number];
@@ -12,7 +16,7 @@ export const localeNames: Record<Locale, string> = {
   ar: "العربية",
 };
 
-const loaders: Record<Locale, () => Promise<Dict>> = {
+const loaders: Record<Locale, () => Promise<Base>> = {
   tr: () => import("./tr").then((m) => m.default),
   en: () => import("./en").then((m) => m.default),
   ru: () => import("./ru").then((m) => m.default),
@@ -22,5 +26,5 @@ const loaders: Record<Locale, () => Promise<Dict>> = {
 
 export const isLocale = (v: string): v is Locale => (locales as readonly string[]).includes(v);
 export const dirOf = (l: Locale) => (l === "ar" ? "rtl" : "ltr");
-export const getDict = (l: Locale): Promise<Dict> => loaders[l]();
-export type { Dict };
+/** Koddaki varsayılan metinler. Sayfalar birleştirilmiş hâlini @/content üzerinden okur. */
+export const baseDict = (l: Locale): Promise<Dict> => loaders[l]();

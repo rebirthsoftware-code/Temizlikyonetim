@@ -4,13 +4,14 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "motion/react";
-import { servicePhotos, type ServiceSlug } from "@/config/site";
+import { useSite } from "./site-context";
 import { Arrow, ServiceIcon } from "./icons";
 
-type Card = { slug: ServiceSlug; name: string; short: string; href: string };
+type Card = { slug: string; name: string; short: string; href: string };
 
 /** Hizmetler: masaüstünde sayfa sabitlenir, kaydırdıkça kartlar yatay akar. Telefonda parmakla yana kaydırılır. */
 export default function Gallery({ cards, head, cursor }: { cards: Card[]; head: React.ReactNode; cursor: string }) {
+  const { photos: servicePhotos } = useSite();
   const section = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const [dist, setDist] = useState(0);
@@ -64,7 +65,7 @@ export default function Gallery({ cards, head, cursor }: { cards: Card[]; head: 
                     <ServiceIcon slug={c.slug} className="h-28 w-28" />
                   )}
                   <span className="absolute bottom-4 start-4 rounded-full bg-paper/90 px-3 py-1 text-xs font-semibold text-deep [font-variant-numeric:tabular-nums]">
-                    0{i + 1}
+                    {String(i + 1).padStart(2, "0")}
                   </span>
                 </div>
                 <div className="mt-5 flex items-start justify-between gap-4">

@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { locales } from "@/i18n";
-import { servicePhotos, serviceSlugs, type ServiceSlug } from "@/config/site";
+import { getContent } from "@/content";
 import { load, pageMeta } from "@/lib/page";
 import Bubbles from "@/components/Bubbles";
 import MessageBuilder from "@/components/MessageBuilder";
@@ -12,26 +12,29 @@ import { Lines, Parallax, Reveal, Stagger, StaggerItem, Unveil } from "@/compone
 
 type Props = { params: Promise<{ lang: string; slug: string }> };
 
-export const generateStaticParams = () => locales.flatMap((lang) => serviceSlugs.map((slug) => ({ lang, slug })));
-
-const isSlug = (v: string): v is ServiceSlug => (serviceSlugs as readonly string[]).includes(v);
+/* Panelden eklenen yeni hizmetlerin sayfası ilk ziyarette üretilir. */
+export const dynamicParams = true;
+export async function generateStaticParams() {
+  const { services } = await getContent();
+  return locales.flatMap((lang) => services.map(({ slug }) => ({ lang, slug })));
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const { lang, d } = await load(params);
-  if (!isSlug(slug)) return {};
+  const { lang, d, services } = await load(params);
+  if (!services.some((s) => s.slug === slug)) return {};
   return pageMeta(lang, `/services/${slug}`, d.services[slug].name, d.services[slug].short);
 }
 
 export default async function Service({ params }: Props) {
   const { slug } = await params;
-  const { lang, d } = await load(params);
-  if (!isSlug(slug)) notFound();
+  const { lang, d, services } = await load(params);
+  const index = services.findIndex((x) => x.slug === slug);
+  if (index < 0) notFound();
   const s = d.services[slug];
   const p = d.servicesPage;
-  const photo = servicePhotos[slug];
-  const index = serviceSlugs.indexOf(slug);
-  const next = serviceSlugs[(index + 1) % serviceSlugs.length];
+  const photo = services[index].photo;
+  const next = services[(index + 1) % services.length].slug;
 
   return (
     <>
@@ -40,7 +43,7 @@ export default async function Service({ params }: Props) {
         <div className="wrap relative">
           <Reveal y={12}>
             <Link href={`/${lang}/services`} className="eyebrow link-line">
-              {p.eyebrow} · 0{index + 1}
+              {p.eyebrow} · {String(index + 1).padStart(2, "0")}
             </Link>
           </Reveal>
           <h1 className="mt-6 text-[clamp(50px,10vw,150px)]">

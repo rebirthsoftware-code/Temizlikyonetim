@@ -1,4 +1,3 @@
-import { asset } from "@/lib/asset";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "@fontsource-variable/onest";
@@ -12,7 +11,6 @@ import "@fontsource/tajawal/700.css";
 import "@fontsource/amiri/400.css";
 import "../globals.css";
 import { dirOf, locales } from "@/i18n";
-import { site } from "@/config/site";
 import { load, type LangParams } from "@/lib/page";
 import { navItems } from "@/lib/nav";
 import { waLink } from "@/lib/wa";
@@ -21,11 +19,12 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Cursor from "@/components/Cursor";
 import Preloader from "@/components/Preloader";
-import { getLegal } from "@/i18n/legal";
+import { getLegal } from "@/content";
 import { ScrollProgress } from "@/components/motion";
 import { WhatsAppIcon } from "@/components/icons";
 
-export const dynamicParams = false;
+/* Geçersiz dil adresleri load() içinde 404 olur. */
+export const dynamicParams = true;
 export const generateStaticParams = () => locales.map((lang) => ({ lang }));
 /* İçerik güvenlik politikası. GitHub Pages yanıt başlığı gönderemediği için <meta> olarak da yazılır;
    Vercel'de aynı politika next.config.mjs içindeki başlıklarla gelir. */
@@ -33,7 +32,7 @@ const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
+  "img-src 'self' data: blob: https://*.public.blob.vercel-storage.com",
   "font-src 'self' data:",
   "connect-src 'self'",
   "object-src 'none'",
@@ -44,22 +43,25 @@ const csp = [
 export const viewport: Viewport = { themeColor: "#2b3418" };
 
 export async function generateMetadata({ params }: LangParams): Promise<Metadata> {
-  const { d } = await load(params);
+  const { d, site, images } = await load(params);
   return {
     metadataBase: new URL(site.url),
     title: { default: d.meta.title, template: `%s | ${site.brand}` },
     description: d.meta.description,
-    icons: { icon: asset("/img/logo-mark.png") },
+    icons: { icon: images.logoMark },
     referrer: "strict-origin-when-cross-origin",
   };
 }
 
 export default async function RootLayout({ children, params }: { children: ReactNode } & LangParams) {
-  const { lang, d } = await load(params);
+  const { lang, d, site, images, services, theme } = await load(params);
   const items = navItems(lang, d);
+  const photos = Object.fromEntries(services.map((s) => [s.slug, s.photo]));
+  /* Panelden değiştirilen renkler tema değişkenlerinin üzerine yazılır. */
+  const colors = Object.fromEntries(Object.entries(theme).map(([k, v]) => [`--color-${k}`, v])) as React.CSSProperties;
   const legal = await getLegal(lang);
   return (
-    <html lang={lang} dir={dirOf(lang)}>
+    <html lang={lang} dir={dirOf(lang)} style={colors}>
       <head>
         <meta httpEquiv="Content-Security-Policy" content={csp} />
         <noscript>
@@ -67,7 +69,7 @@ export default async function RootLayout({ children, params }: { children: React
         </noscript>
       </head>
       <body>
-        <Providers>
+        <Providers value={{ site, images, photos }}>
           <Preloader />
           <Cursor />
           <ScrollProgress />
@@ -80,7 +82,7 @@ export default async function RootLayout({ children, params }: { children: React
           <main>{children}</main>
           <Footer lang={lang} dict={d} items={items} legal={legal.nav} />
           <a
-            href={waLink(d.wa.general)}
+            href={waLink(site.whatsapp, d.wa.general)}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={d.common.whatsapp}

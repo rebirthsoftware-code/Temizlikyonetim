@@ -1,13 +1,12 @@
 "use client";
 
-import { asset } from "@/lib/asset";
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { locales, localeNames, type Locale } from "@/i18n";
-import { site } from "@/config/site";
+import { useSite } from "./site-context";
 import { waLink } from "@/lib/wa";
 import { WhatsAppIcon } from "./icons";
 import { ease } from "./motion";
@@ -25,6 +24,7 @@ export default function Header({
   labels: { menu: string; close: string; language: string; whatsapp: string };
   waMessage: string;
 }) {
+  const { site, images } = useSite();
   const pathname = usePathname().replace(/\/$/, "") || "/";
   const [open, setOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
@@ -64,7 +64,7 @@ export default function Header({
       >
         <div className="wrap flex h-[76px] items-center justify-between gap-2 sm:gap-4">
           <Link href={`/${lang}`} className="flex flex-none items-center gap-2 sm:gap-3" aria-label={site.brand}>
-            <Image src={asset("/img/logo-mark.png")} alt="" width={300} height={178} priority className="h-8 w-auto sm:h-10" />
+            <Image src={images.logoMark} alt="" width={300} height={178} priority className="h-8 w-auto sm:h-10" />
             <span className="font-display text-[21px] font-medium tracking-[0.14em] text-deep sm:text-[26px] sm:tracking-[0.16em]">{site.brand}</span>
           </Link>
 
@@ -94,7 +94,7 @@ export default function Header({
               >
                 <svg viewBox="0 0 24 24" aria-hidden className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.5">
                   <circle cx="12" cy="12" r="9" />
-                  <path d="M3 12h18M12 3c2.6 2.8 3.9 5.8 3.9 9s-1.3 6.2-3.9 9c-2.6-2.6-2.8-3.9-5.8-3.9-9S9.4 5.8 12 3z" />
+                  <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3c-2.5 2.6-3.8 5.6-3.8 9s1.3 6.4 3.8 9" />
                 </svg>
                 <span className="hidden xl:inline">{localeNames[lang]}</span>
                 <span className="uppercase tracking-wider xl:hidden">{lang}</span>
@@ -131,7 +131,7 @@ export default function Header({
             </div>
 
             <a
-              href={waLink(waMessage)}
+              href={waLink(site.whatsapp, waMessage)}
               target="_blank"
               rel="noopener noreferrer"
               className="btn !min-h-11 !px-5 !py-2 max-md:!hidden"
@@ -195,7 +195,7 @@ export default function Header({
                   </Link>
                 ))}
               </div>
-              <a href={waLink(waMessage)} target="_blank" rel="noopener noreferrer" className="btn btn-light mt-8 self-start">
+              <a href={waLink(site.whatsapp, waMessage)} target="_blank" rel="noopener noreferrer" className="btn btn-light mt-8 self-start">
                 <WhatsAppIcon />
                 <span>{labels.whatsapp}</span>
               </a>

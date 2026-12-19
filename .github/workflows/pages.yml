@@ -29,6 +29,10 @@ jobs:
       - run: npm ci
       # Statik dışa aktarımda sunucu yönlendirmesi çalışmaz; kök adresi scripts/pages-postbuild.mjs yönlendirir.
       - run: rm -f src/middleware.ts
+      # Yönetim paneli sunucu ister; GitHub Pages yayını panelsiz, varsayılan içerikle derlenir.
+      - run: rm -rf src/app/admin src/app/api
+      - run: sed -i 's/^export const dynamicParams = true;/export const dynamicParams = false;/' "src/app/[lang]/layout.tsx" "src/app/[lang]/services/[slug]/page.tsx"
+      - run: sed -i 's/^export const revalidate = 3600;/export const dynamic = "force-static";/' src/app/sitemap.ts src/app/robots.ts
       - run: npm run build
       - run: node scripts/pages-postbuild.mjs
       - uses: actions/upload-pages-artifact@v3
