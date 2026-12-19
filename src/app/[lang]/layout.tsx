@@ -1,3 +1,4 @@
+import { asset } from "@/lib/asset";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "@fontsource-variable/onest";
@@ -31,7 +32,7 @@ export async function generateMetadata({ params }: LangParams): Promise<Metadata
     metadataBase: new URL(site.url),
     title: { default: d.meta.title, template: `%s | ${site.brand}` },
     description: d.meta.description,
-    icons: { icon: "/img/logo-mark.png" },
+    icons: { icon: asset("/img/logo-mark.png") },
   };
 }
 

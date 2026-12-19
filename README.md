@@ -17,6 +17,12 @@ npm run dev      # http://localhost:3000
 npm run build    # yayın derlemesi
 ```
 
+## GitHub Pages'te yayınlama
+
+Her gönderimde `.github/workflows/pages.yml` siteyi derleyip GitHub Pages'e yükler.
+Bir kez yapılacak ayar: depoda **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+Adres: `https://<kullanıcı>.github.io/<depo>/`
+
 ## Vercel'de yayınlama
 
 1. [vercel.com/new](https://vercel.com/new) adresinde bu GitHub deposunu seçin.

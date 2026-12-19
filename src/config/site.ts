@@ -1,3 +1,5 @@
+import { asset } from "@/lib/asset";
+
 /* Yayına almadan önce burayı doldurun. */
 export const site = {
   brand: "ECORA",
@@ -21,11 +23,11 @@ export type ServiceSlug = (typeof serviceSlugs)[number];
 
 /** Hizmet fotoğrafları (public/img). Fotoğrafı olmayan hizmette çizim görünür. */
 export const servicePhotos: Record<ServiceSlug, string | null> = {
-  home: "/img/s1.jpg",
-  villa: "/img/s2.jpg",
-  yacht: "/img/s3.jpg",
-  hotel: "/img/s4.jpg",
+  home: asset("/img/s1.jpg"),
+  villa: asset("/img/s2.jpg"),
+  yacht: asset("/img/s3.jpg"),
+  hotel: asset("/img/s4.jpg"),
   construction: null,
-  upholstery: "/img/s6.jpg",
-  carpet: "/img/s7.jpg",
+  upholstery: asset("/img/s6.jpg"),
+  carpet: asset("/img/s7.jpg"),
 };

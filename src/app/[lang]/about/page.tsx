@@ -1,3 +1,4 @@
+import { asset } from "@/lib/asset";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { localeNames, locales } from "@/i18n";
@@ -22,7 +23,7 @@ export default async function About({ params }: LangParams) {
         <div className="md:sticky md:top-28 md:self-start">
           <Unveil className="arch relative mx-auto aspect-[4/5] w-full max-w-[420px] overflow-hidden bg-sage">
             <Parallax amount={36} className="absolute -inset-y-[12%] inset-x-0">
-              <Image src="/img/s2.jpg" alt="" fill sizes="(min-width: 768px) 420px, 90vw" className="object-cover" />
+              <Image src={asset("/img/s2.jpg")} alt="" fill sizes="(min-width: 768px) 420px, 90vw" className="object-cover" />
             </Parallax>
           </Unveil>
         </div>
@@ -38,7 +39,7 @@ export default async function About({ params }: LangParams) {
             ))}
           </div>
           <Reveal className="mt-14 flex justify-start">
-            <Image src="/img/logo.png" alt={`${site.brand}, ${site.tagline}`} width={900} height={394} className="h-auto w-[280px]" />
+            <Image src={asset("/img/logo.png")} alt={`${site.brand}, ${site.tagline}`} width={900} height={394} className="h-auto w-[280px]" />
           </Reveal>
         </div>
       </section>

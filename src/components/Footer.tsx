@@ -1,3 +1,4 @@
+import { asset } from "@/lib/asset";
 import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/config/site";
@@ -27,7 +28,7 @@ export default function Footer({
     <footer className="border-t border-line bg-cream">
       <div className="wrap grid gap-12 py-16 md:grid-cols-[1.3fr_1fr_1fr]">
         <div>
-          <Image src="/img/logo.png" alt={`${site.brand}, ${site.tagline}`} width={900} height={394} className="h-auto w-[240px]" />
+          <Image src={asset("/img/logo.png")} alt={`${site.brand}, ${site.tagline}`} width={900} height={394} className="h-auto w-[240px]" />
           <p className="mt-5 max-w-[30ch] text-[15px] text-muted">{dict.footer.note}</p>
         </div>
         <div>

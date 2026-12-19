@@ -1,3 +1,4 @@
+import { asset } from "@/lib/asset";
 import Image from "next/image";
 import Link from "next/link";
 import { serviceSlugs } from "@/config/site";
@@ -57,7 +58,7 @@ export default async function Home({ params }: LangParams) {
           <div className="relative mx-auto w-full max-w-[440px] lg:max-w-none">
             <Unveil delay={0.35} className="arch relative aspect-[4/5] overflow-hidden bg-sage">
               <Parallax amount={40} className="absolute -inset-y-[12%] inset-x-0">
-                <Image src="/img/hero.jpg" alt="" fill priority sizes="(min-width: 1024px) 460px, 90vw" className="object-cover" />
+                <Image src={asset("/img/hero.jpg")} alt="" fill priority sizes="(min-width: 1024px) 460px, 90vw" className="object-cover" />
               </Parallax>
             </Unveil>
             <div aria-hidden className="absolute -bottom-8 -start-6 grid h-[136px] w-[136px] place-items-center rounded-full bg-paper shadow-xl md:-start-12 md:h-[160px] md:w-[160px]">
@@ -69,7 +70,7 @@ export default async function Home({ params }: LangParams) {
                   <textPath href="#badge">ECORA · CLEAN HOME · GREEN LIVING · </textPath>
                 </text>
               </svg>
-              <Image src="/img/logo-mark.png" alt="" width={300} height={178} className="h-auto w-[58px]" />
+              <Image src={asset("/img/logo-mark.png")} alt="" width={300} height={178} className="h-auto w-[58px]" />
             </div>
           </div>
         </div>
@@ -163,7 +164,7 @@ export default async function Home({ params }: LangParams) {
       <section className="wrap pb-24 md:pb-36">
         <SectionHead eyebrow={h.compare.eyebrow} title={h.compare.title} text={h.compare.text} />
         <Reveal className="mt-12">
-          <Compare src="/img/s1.jpg" before={h.compare.before} after={h.compare.after} />
+          <Compare src={asset("/img/s1.jpg")} before={h.compare.before} after={h.compare.after} />
           <p className="mt-3 text-xs text-muted">{h.compare.note}</p>
         </Reveal>
       </section>

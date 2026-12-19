@@ -1,5 +1,6 @@
 "use client";
 
+import { asset } from "@/lib/asset";
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -24,7 +25,7 @@ export default function Header({
   labels: { menu: string; close: string; language: string; whatsapp: string };
   waMessage: string;
 }) {
-  const pathname = usePathname();
+  const pathname = usePathname().replace(/\/$/, "") || "/";
   const [open, setOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -66,7 +67,7 @@ export default function Header({
       >
         <div className="wrap flex h-[76px] items-center justify-between gap-4">
           <Link href={`/${lang}`} className="flex items-center gap-3" aria-label={site.brand}>
-            <Image src="/img/logo-mark.png" alt="" width={300} height={178} priority className="h-10 w-auto" />
+            <Image src={asset("/img/logo-mark.png")} alt="" width={300} height={178} priority className="h-10 w-auto" />
             <span className="font-display text-[26px] font-medium tracking-[0.16em] text-deep">{site.brand}</span>
           </Link>
 
