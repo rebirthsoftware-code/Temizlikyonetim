@@ -62,10 +62,10 @@ export default function Header({
           scrolled && !open ? "bg-paper/85 shadow-[0_1px_0_var(--color-line)] backdrop-blur-md" : ""
         }`}
       >
-        <div className="wrap flex h-[76px] items-center justify-between gap-4">
-          <Link href={`/${lang}`} className="flex items-center gap-3" aria-label={site.brand}>
-            <Image src={asset("/img/logo-mark.png")} alt="" width={300} height={178} priority className="h-10 w-auto" />
-            <span className="font-display text-[26px] font-medium tracking-[0.16em] text-deep">{site.brand}</span>
+        <div className="wrap flex h-[76px] items-center justify-between gap-2 sm:gap-4">
+          <Link href={`/${lang}`} className="flex flex-none items-center gap-2 sm:gap-3" aria-label={site.brand}>
+            <Image src={asset("/img/logo-mark.png")} alt="" width={300} height={178} priority className="h-8 w-auto sm:h-10" />
+            <span className="font-display text-[21px] font-medium tracking-[0.14em] text-deep sm:text-[26px] sm:tracking-[0.16em]">{site.brand}</span>
           </Link>
 
           <nav className="hidden items-center gap-8 text-[15px] font-medium lg:flex">
@@ -82,16 +82,23 @@ export default function Header({
           </nav>
 
           <div className="flex items-center gap-2">
-            <div className="relative hidden sm:block">
+            <div className="relative">
               <button
                 type="button"
                 onClick={() => setLangOpen((v) => !v)}
                 aria-expanded={langOpen}
                 aria-label={labels.language}
-                className="flex h-11 items-center gap-2 rounded-full border border-line px-4 text-sm font-semibold uppercase tracking-wider text-deep transition-colors hover:border-deep"
+                className={`flex h-11 items-center gap-2 rounded-full border px-3.5 text-sm font-semibold text-deep transition-colors sm:px-4 ${
+                  open ? "border-paper/40 bg-paper" : "border-olive/40 bg-sage hover:border-deep"
+                }`}
               >
-                {lang}
-                <svg viewBox="0 0 12 12" aria-hidden className={`h-3 w-3 transition-transform ${langOpen ? "rotate-180" : ""}`}>
+                <svg viewBox="0 0 24 24" aria-hidden className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.5">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M3 12h18M12 3c2.6 2.8 3.9 5.8 3.9 9s-1.3 6.2-3.9 9c-2.6-2.6-2.8-3.9-5.8-3.9-9S9.4 5.8 12 3z" />
+                </svg>
+                <span className="hidden xl:inline">{localeNames[lang]}</span>
+                <span className="uppercase tracking-wider xl:hidden">{lang}</span>
+                <svg viewBox="0 0 12 12" aria-hidden className={`h-3 w-3 transition-transform max-[339px]:hidden ${langOpen ? "rotate-180" : ""}`}>
                   <path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" />
                 </svg>
               </button>
@@ -127,7 +134,7 @@ export default function Header({
               href={waLink(waMessage)}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn hidden !min-h-11 !px-5 !py-2 md:inline-flex"
+              className="btn !min-h-11 !px-5 !py-2 max-md:!hidden"
             >
               <WhatsAppIcon />
               <span>{labels.whatsapp}</span>
@@ -138,7 +145,7 @@ export default function Header({
               onClick={() => setOpen((v) => !v)}
               aria-expanded={open}
               aria-label={open ? labels.close : labels.menu}
-              className="relative grid h-11 w-11 place-items-center rounded-full border border-line lg:hidden"
+              className="relative grid h-11 w-11 flex-none place-items-center rounded-full border border-line lg:hidden"
             >
               <span className={`absolute h-px w-5 bg-deep transition-transform duration-300 ${open ? "rotate-45" : "-translate-y-1"}`} />
               <span className={`absolute h-px w-5 bg-deep transition-transform duration-300 ${open ? "-rotate-45" : "translate-y-1"}`} />
