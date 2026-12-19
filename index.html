@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temizlik firması web sitesi</title>
+<meta name="claude:search" content="Bir temizlik firması için tek sayfalık, beş dilli (Türkçe, İngilizce, Rusça, Almanca, Arapça) web sitesi. Ziyaretçi dil seçer, hizmet sekmelerinde gezer, isterse Standart ya da Eco temizlik türünü işaretler ve her düğmeden hazır mesajla WhatsApp'a yazar; sitede rezervasyon formu yoktur. Zeytin yeşili ve beyaz, sade ve şık bir açılış sayfası; Eco bölümünde büyük bir 0 kimyasal vurgusu, sonda sık sorulan sorular var.">
+<meta name="description" content="Ev, villa, yat ve otel temizliği; inşaat sonrası temizlik, koltuk ve halı yıkama. Standart ya da kimyasalsız Eco temizlik. Teklif ve randevu için WhatsApp'tan yazın.">
+<meta name="theme-color" content="#39431F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%2366753A'/%3E%3Cg fill='%23fff' transform='translate(8 8)'%3E%3Cellipse cx='8.2' cy='9' rx='2.4' ry='5' transform='rotate(-38 8.2 9)'/%3E%3Cellipse cx='15.8' cy='9' rx='2.4' ry='5' transform='rotate(38 15.8 9)'/%3E%3Cellipse cx='12' cy='17' rx='2.2' ry='4.2'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Forum&family=Onest:wght@400;500;600&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: beyaz zemin, zeytin mürekkebi. Antik harfli başlıklar, ince çizgiler, kemerli pencereler (hero ve hizmet panelleri aynı kemeri paylaşır). Tek cesur an: Eco bölümündeki dev 0. Tek tema (açık), bilinçli. */
+:root{--paper:#fff;--tint:#F3F5EA;--olive:#66753A;--olive-deep:#39431F;--ink:#20251A;--muted:#666C58;--line:#DADFCB;--zero:#E4EBCB;
+--display:"Forum","Amiri",Georgia,serif;--body:"Onest","Tajawal",system-ui,sans-serif;color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--body)}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance;line-height:1.05}
+[dir="rtl"] h1,[dir="rtl"] h2,[dir="rtl"] h3{line-height:1.3}
+p{margin:0}a{color:inherit}img{max-width:100%}
+section[id]{scroll-margin-top:76px}
+.wrap{max-width:1120px;margin-inline:auto;padding-inline:20px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--olive)}
+[dir="rtl"] .eyebrow{letter-spacing:0;font-size:15px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:14px 26px;border-radius:999px;border:1.5px solid var(--olive-deep);background:var(--olive-deep);color:#fff;font:600 16px/1.2 var(--body);text-decoration:none;cursor:pointer;transition:transform .18s,background .18s}
+.btn:hover{background:var(--olive);border-color:var(--olive);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--olive-deep)}.btn.ghost:hover{background:var(--tint);border-color:var(--olive-deep)}
+.btn.light{background:#fff;border-color:#fff;color:var(--olive-deep)}.btn.light:hover{background:var(--zero);border-color:var(--zero)}
+.btn svg,.ico{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid var(--olive);outline-offset:3px}
+.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.lang{background:var(--olive-deep);color:#fff}
+.lang .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding-block:10px}
+.lang-label{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
+.lang-list{display:flex;flex-wrap:wrap;gap:6px}
+.lang-list button{min-height:36px;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;font:500 14px/1 var(--body);cursor:pointer}
+.lang-list button:hover{border-color:#fff}
+.lang-list button[aria-pressed="true"]{background:#fff;color:var(--olive-deep);border-color:#fff;font-weight:600}
+.lang :focus-visible{outline-color:#fff}
+</style>
+<div class="lang" role="region" aria-label="Select your language">
+  <div class="wrap">
+    <span class="lang-label">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>
+      Select your language
+    </span>
+    <div class="lang-list">
+      <button type="button" data-lang="tr" lang="tr" aria-pressed="true">Türkçe</button>
+      <button type="button" data-lang="en" lang="en" aria-pressed="false">English</button>
+      <button type="button" data-lang="ru" lang="ru" aria-pressed="false">Русский</button>
+      <button type="button" data-lang="de" lang="de" aria-pressed="false">Deutsch</button>
+      <button type="button" data-lang="ar" lang="ar" aria-pressed="false">العربية</button>
+    </div>
+  </div>
+</div>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
+.brand-mark{width:40px;height:40px;flex:none;border-radius:50%;background:var(--olive);display:grid;place-items:center}
+.brand-mark svg{width:24px;height:24px;fill:#fff}
+.brand-name{font:400 22px/1.1 var(--display);overflow-wrap:anywhere}
+.top .btn{min-height:42px;padding:9px 18px;font-size:15px}
+.nav{display:none;gap:26px;font-size:15px;font-weight:500}
+.nav a{text-decoration:none;color:var(--muted);padding-block:6px;border-bottom:1.5px solid transparent;transition:color .18s,border-color .18s}
+.nav a:hover{color:var(--olive-deep);border-color:var(--olive)}
+@media (min-width:960px){.nav{display:flex}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Ana sayfa">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><ellipse cx="8.2" cy="9" rx="2.4" ry="5" transform="rotate(-38 8.2 9)"/><ellipse cx="15.8" cy="9" rx="2.4" ry="5" transform="rotate(38 15.8 9)"/><ellipse cx="12" cy="17" rx="2.2" ry="4.2"/></svg>
+      </span>
+      <span class="brand-name" data-brand>Firma Adı</span>
+    </a>
+    <nav class="nav" aria-label="Bölümler">
+      <a href="#temizlik" data-i18n="types_eyebrow">Temizlik seçenekleri</a>
+      <a href="#hizmetler" data-i18n="svc_eyebrow">Hizmetler</a>
+      <a href="#nasil" data-i18n="steps_eyebrow">Nasıl çalışır</a>
+      <a href="#sorular" data-i18n="faq_eyebrow">Sık sorulanlar</a>
+    </nav>
+    <a class="btn" data-wa="general" href="https://wa.me/905000000000" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.7-5.2A8.5 8.5 0 1 1 21 12z"/></svg>
+      <span>WhatsApp</span>
+    </a>
+  </div>
+</header>
+
+<style>
+.hero{padding-block:44px 40px}
+.hero .wrap{display:grid;gap:36px}
+.hero-copy{display:grid;gap:20px;justify-items:start}
+.hero h1{font-size:clamp(42px,10.5vw,84px);letter-spacing:-.01em}
+[dir="rtl"] .hero h1{letter-spacing:0;font-size:clamp(38px,9vw,72px)}
+.hero-sub{max-width:34em;color:var(--muted);font-size:18px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.hero-note{font-size:14px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.hero-note::before{content:"";width:22px;height:1px;background:var(--olive);flex:none}
+.arch{position:relative;aspect-ratio:4/5;max-height:560px;width:100%;border-radius:999px 999px 20px 20px;overflow:hidden;
+background:radial-gradient(circle at 68% 26%,#fff 0 8%,transparent 8.4%),radial-gradient(120% 58% at 12% 104%,var(--olive) 0 50%,transparent 50.4%),radial-gradient(130% 52% at 96% 108%,var(--olive-deep) 0 50%,transparent 50.4%),linear-gradient(#DDE5C6,#F3F5EA 62%)}
+.spark{position:absolute;background:#fff;clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);animation:twinkle 3.6s ease-in-out infinite}
+.spark:nth-child(1){width:34px;height:34px;top:40%;left:26%}
+.spark:nth-child(2){width:20px;height:20px;top:22%;left:40%;animation-delay:1.1s}
+.spark:nth-child(3){width:26px;height:26px;top:52%;left:66%;animation-delay:2.2s}
+@keyframes twinkle{0%,100%{opacity:.95;transform:scale(1)}50%{opacity:.35;transform:scale(.6) rotate(20deg)}}
+.arch.has-photo .spark{display:none}
+.hero-copy>*{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.hero-copy>:nth-child(2){animation-delay:.08s}.hero-copy>:nth-child(3){animation-delay:.16s}.hero-copy>:nth-child(4){animation-delay:.24s}.hero-copy>:nth-child(5){animation-delay:.32s}
+.arch{animation:rise .9s .2s cubic-bezier(.2,.7,.2,1) both}
+.facts{list-style:none;margin:0;padding:18px 0 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 28px;font-size:15px;color:var(--muted);grid-column:1/-1}
+.facts li{display:flex;align-items:center;gap:10px}
+.facts li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--olive);flex:none}
+@media (min-width:860px){.hero{padding-block:72px 56px}.hero .wrap{grid-template-columns:1.25fr .75fr;align-items:center;gap:56px}.facts{justify-content:space-between}}
+</style>
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <p class="eyebrow" data-i18n="hero_eyebrow">Ev · Villa · Yat · Otel</p>
+      <h1 data-i18n="hero_title">Tertemiz bir mekân, tek mesaj uzağınızda.</h1>
+      <p class="hero-sub" data-i18n="hero_sub">Evden yata, villadan otele profesyonel temizlik. Form doldurmak yok: WhatsApp'tan yazın, ihtiyacınızı konuşalım.</p>
+      <div class="hero-actions">
+        <a class="btn" data-wa="general" href="https://wa.me/905000000000" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.7-5.2A8.5 8.5 0 1 1 21 12z"/></svg>
+          <span data-i18n="cta">WhatsApp'tan yazın</span>
+        </a>
+        <a class="btn ghost" href="#hizmetler"><span data-i18n="hero_cta2">Hizmetleri görün</span></a>
+      </div>
+      <p class="hero-note" data-i18n="hero_note">Teklif ve randevu yalnızca WhatsApp üzerinden.</p>
+    </div>
+    <div class="arch" data-photo="hero" aria-hidden="true">
+      <i class="spark"></i><i class="spark"></i><i class="spark"></i>
+    </div>
+    <ul class="facts">
+      <li data-i18n="f1">7 hizmet</li>
+      <li data-i18n="f2">Standart ve Eco seçenekleri</li>
+      <li data-i18n="f3">5 dilde iletişim</li>
+      <li data-i18n="f4">Form yok, yalnızca WhatsApp</li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.types{padding-block:32px 64px}
+.types-head{display:grid;gap:12px;margin-bottom:28px}
+.types h2,.svc h2,.steps h2,.faq h2{font-size:clamp(32px,7vw,54px)}
+.std{border-top:1px solid var(--line);padding-block:28px 36px;display:grid;gap:16px;justify-items:start}
+.std h3,.eco h3{font-size:clamp(30px,6.4vw,44px)}
+.std p{max-width:38em;color:var(--muted)}
+.eco{background:var(--olive-deep);color:#fff;border-radius:28px;padding:32px 24px 36px;display:grid;gap:24px;overflow:hidden}
+.zero{display:flex;align-items:flex-end;gap:14px;color:var(--zero)}
+.zero b{font:400 clamp(190px,52vw,330px)/.74 var(--display);letter-spacing:-.04em}
+.zero span{font:400 clamp(26px,6vw,40px)/1.05 var(--display);padding-bottom:.35em}
+.eco-copy{display:grid;gap:16px;justify-items:start}
+.eco-copy p{max-width:34em;color:#E7ECD8}
+.eco :focus-visible{outline-color:#fff}
+@media (min-width:860px){.eco{grid-template-columns:auto 1fr;align-items:end;gap:56px;padding:56px}.std{grid-template-columns:1fr 1.4fr auto;align-items:center;gap:40px}}
+</style>
+<section class="types" id="temizlik">
+  <div class="wrap">
+    <div class="types-head">
+      <p class="eyebrow" data-i18n="types_eyebrow">Temizlik seçenekleri</p>
+      <h2 data-i18n="types_title">Size uygun temizliği seçin.</h2>
+    </div>
+    <article class="std">
+      <h3 data-i18n="std_title">Standart Temizlik</h3>
+      <p data-i18n="std_text">Profesyonel ürün ve ekipmanla yapılan, alışık olduğunuz kapsamlı temizlik. Her mekân ve her hizmet için uygundur.</p>
+      <a class="btn ghost" data-wa="std" href="https://wa.me/905000000000" target="_blank" rel="noopener"><span data-i18n="std_cta">Standart temizlik için yazın</span></a>
+    </article>
+    <article class="eco">
+      <p class="zero"><b>0</b><span data-i18n="eco_zero">kimyasal</span></p>
+      <div class="eco-copy">
+        <h3 data-i18n="eco_title">Eco Temizlik</h3>
+        <p data-i18n="eco_text">Hiçbir kimyasal temizlik ürünü kullanmıyoruz. Mekânınızda kimyasal kalıntısı ve kokusu kalmaz.</p>
+        <a class="btn light" data-wa="eco" href="https://wa.me/905000000000" target="_blank" rel="noopener"><span data-i18n="eco_cta">Eco temizlik için yazın</span></a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+.svc{background:var(--tint);padding-block:56px 64px}
+.svc-head{display:grid;gap:12px;margin-bottom:24px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.tabs button,.pick button{min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font:500 15px/1.2 var(--body);cursor:pointer;transition:background .18s,color .18s,border-color .18s}
+.tabs button:hover,.pick button:hover{border-color:var(--olive)}
+.tabs button[aria-selected="true"]{background:var(--olive-deep);border-color:var(--olive-deep);color:#fff}
+.panel{background:#fff;border-radius:24px;overflow:hidden;display:grid}
+.panel[hidden]{display:none}
+.panel:not([hidden]) .panel-copy>*{animation:rise .45s cubic-bezier(.2,.7,.2,1) both}
+.panel-art{position:relative;aspect-ratio:16/10;background:linear-gradient(160deg,#E3EACD,#F3F5EA);display:grid;place-items:center;color:var(--olive)}
+.win{width:40%;max-width:210px;aspect-ratio:4/5;border-radius:999px 999px 14px 14px;background:#fff;display:grid;place-items:center;box-shadow:0 18px 40px rgba(57,67,31,.14)}
+.win svg{width:58%;height:auto;fill:none;stroke:currentColor;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+.panel-art.has-photo .win{display:none}
+.panel-copy{padding:26px 24px 30px;display:grid;gap:14px;justify-items:start;align-content:center}
+.panel-copy h3{font-size:clamp(30px,6.4vw,44px)}
+.panel-copy p{color:var(--muted);max-width:32em}
+.pick{display:grid;gap:8px;padding-top:6px;border-top:1px solid var(--line);width:100%}
+.pick-label{font-size:13px;font-weight:600;color:var(--muted);padding-top:12px}
+.pick-list{display:flex;flex-wrap:wrap;gap:8px}
+.pick button{min-height:40px;padding:8px 16px;font-size:14px;display:inline-flex;align-items:center;gap:8px}
+.pick button::before{content:"";width:14px;height:14px;border-radius:50%;border:1.5px solid var(--olive);flex:none;transition:background .18s,box-shadow .18s}
+.pick button[aria-pressed="true"]{border-color:var(--olive-deep);background:var(--tint);font-weight:600}
+.pick button[aria-pressed="true"]::before{background:var(--olive-deep);border-color:var(--olive-deep);box-shadow:inset 0 0 0 3px var(--tint)}
+@media (min-width:860px){.panel{grid-template-columns:1fr 1fr}.panel-art{aspect-ratio:auto;min-height:400px}.panel-copy{padding:48px}}
+</style>
+<section class="svc" id="hizmetler">
+  <div class="wrap">
+    <div class="svc-head">
+      <p class="eyebrow" data-i18n="svc_eyebrow">Hizmetler</p>
+      <h2 data-i18n="svc_title">Neyi temizleyelim?</h2>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Hizmetler" data-i18n-aria="svc_eyebrow">
+      <button type="button" role="tab" id="tab-s1" aria-controls="panel-s1" aria-selected="true" data-i18n="s1_t">Ev temizliği</button>
+      <button type="button" role="tab" id="tab-s2" aria-controls="panel-s2" aria-selected="false" tabindex="-1" data-i18n="s2_t">Villa temizliği</button>
+      <button type="button" role="tab" id="tab-s3" aria-controls="panel-s3" aria-selected="false" tabindex="-1" data-i18n="s3_t">Yacht temizliği</button>
+      <button type="button" role="tab" id="tab-s4" aria-controls="panel-s4" aria-selected="false" tabindex="-1" data-i18n="s4_t">Otel temizliği</button>
+      <button type="button" role="tab" id="tab-s5" aria-controls="panel-s5" aria-selected="false" tabindex="-1" data-i18n="s5_t">İnşaat sonrası temizlik</button>
+      <button type="button" role="tab" id="tab-s6" aria-controls="panel-s6" aria-selected="false" tabindex="-1" data-i18n="s6_t">Koltuk yıkama</button>
+      <button type="button" role="tab" id="tab-s7" aria-controls="panel-s7" aria-selected="false" tabindex="-1" data-i18n="s7_t">Halı yıkama</button>
+    </div>
+
+    <div class="panel" role="tabpanel" id="panel-s1" aria-labelledby="tab-s1">
+      <div class="panel-art" data-photo="s1"><span class="win"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/></svg></span></div>
+      <div class="panel-copy">
+        <h3 data-i18n="s1_t">Ev temizliği</h3>
+        <p data-i18n="s1_d">Daire ve müstakil evler için düzenli ya da tek seferlik temizlik.</p>
+        <a class="btn" data-wa="s1" href="https://wa.me/905000000000" target="_blank" rel="noopener"><span data-i18n="svc_cta">Bu hizmet için yazın</span></a>
+      </div>
+    </div>
+    <div class="panel" role="tabpanel" id="panel-s2" aria-labelledby="tab-s2" hidden>
+      <div class="panel-art" data-photo="s2"><span class="win"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12l7-6 7 6M4 11v7h10v-7M8 18v-4h2v4M17 18V9h4v9M2 21.5c1.7-1.2 3.3-1.2 5 0s3.3 1.2 5 0 3.3-1.2 5 0 3.3 1.2 5 0"/></svg></span></div>
+      <div class="panel-copy">
+        <h3 data-i18n="s2_t">Villa temizliği</h3>
+        <p data-i18n="s2_d">Geniş yaşam alanları, terasları ve dış mekânlarıyla villanızın tamamı.</p>
+        <a class="btn" data-wa="s2" href="https://wa.me/905000000000" target="_blank" rel="noopener"><span data-i18n="svc_cta">Bu hizmet için yazın</span></a>
+      </div>
+    </div>
+    <div class="panel" role="tabpanel" id="panel-s3" aria-labelledby="tab-s3" hidden>
+      <div class="panel-art" data-photo="s3"><span class="win"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16h18l-3 4H6zM12 3v13M12 5l6 9h-6M12 8l-4.5 6H12"/></svg></span></div>
+      <div class="panel-copy">
+        <h3 data-i18n="s3_t">Yacht temizliği</h3>
+        <p data-i18n="s3_d">Güverte, kabinler ve iç yüzeyleriyle yatınızın temizliği.</p>
+        <a class="btn" data-wa="s3" href="https://wa.me/905000000000" target="_blank" rel="noopener"><span data-i18n="svc_cta">Bu hizmet için yazın</span></a>
+      </div>
+    </div>
+    <div class="panel" role="tabpanel" id="panel-s4" aria-labelledby="tab-s4" hidden>
+      <div class="panel-art" data-photo="s4"><span class="win"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V4h10v17M14 10h6v11M2 21h20M7 8h1M10 8h1M7 12h1M10 12h1M7 16h1M10 16h1M17 14h1M17 17.5h1"/></svg></span></div>
+      <div class="panel-copy">
+        <h3 data-i18n="s4_t">Otel temizliği</h3>
+        <p data-i18n="s4_d">Odalar ve ortak alanlar için sezon öncesi ve sezon içi temizlik.</p>
+        <a class="btn" data-wa="s4" href="https://wa.me/905000000000" target="_blank" rel="noopener"><span data-i18n="svc_cta">Bu hizmet için yazın</span></a>
+      </div>
+    </div>
+    <div class="panel" role="tabpanel" id="panel-s5" aria-labelledby="tab-s5" hidden>
+      <div class="panel-art" data-photo="s5"><span class="win"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h13v5H4zM17 6.5h3V12h-8v3M10.5 15h3v6h-3z"/></svg></span></div>
+      <div class="panel-copy">
+        <h3 data-i18n="s5_t">İnşaat sonrası temizlik</h3>
+        <p data-i18n="s5_d">Tadilat ve inşaat sonrası toz, boya ve harç kalıntılarının temizliği.</p>
+        <a class="btn" data-wa="s5" href="https://wa.me/905000000000" target="_blank" rel="noopener"><span data-i18n="svc_cta">Bu hizmet için yazın</span></a>
+      </div>
+    </div>
+    <div class="panel" role="tabpanel" id="panel-s6" aria-labelledby="tab-s6" hidden>
+      <div class="panel-art" data-photo="s6"><span class="win"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3zM6 18v2M18 18v2"/></svg></span></div>
+      <div class="panel-copy">
+        <h3 data-i18n="s6_t">Koltuk yıkama</h3>
+        <p data-i18n="s6_d">Koltuk, kanepe ve döşemeli mobilyalarınızın yıkanması.</p>
+        <a class="btn" data-wa="s6" href="https://wa.me/905000000000" target="_blank" rel="noopener"><span data-i18n="svc_cta">Bu hizmet için yazın</span></a>
+      </div>
+    </div>
+    <div class="panel" role="tabpanel" id="panel-s7" aria-labelledby="tab-s7" hidden>
+      <div class="panel-art" data-photo="s7"><span class="win"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h12v14H6zM9 8h6v8H9zM8 3v2M12 3v2M16 3v2M8 19v2M12 19v2M16 19v2"/></svg></span></div>
+      <div class="panel-copy">
+        <h3 data-i18n="s7_t">Halı yıkama</h3>
+        <p data-i18n="s7_d">Halılarınızın derinlemesine yıkanması.</p>
+        <a class="btn" data-wa="s7" href="https://wa.me/905000000000" target="_blank" rel="noopener"><span data-i18n="svc_cta">Bu hizmet için yazın</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.steps{padding-block:64px}
+.steps-head{display:grid;gap:12px;margin-bottom:28px}
+.steps ol{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.steps li{border-top:1px solid var(--line);padding-block:22px;display:grid;grid-template-columns:64px 1fr;gap:6px 12px;align-items:start}
+.steps li b{font:400 54px/.9 var(--display);color:var(--olive);grid-row:span 2}
+.steps li h3{font-size:26px;align-self:end}
+.steps li p{color:var(--muted)}
+@media (min-width:860px){.steps ol{grid-template-columns:repeat(3,1fr);gap:40px}.steps li{grid-template-columns:1fr;gap:12px}.steps li b{font-size:76px;grid-row:auto}}
+</style>
+<section class="steps" id="nasil">
+  <div class="wrap">
+    <div class="steps-head">
+      <p class="eyebrow" data-i18n="steps_eyebrow">Nasıl çalışır</p>
+      <h2 data-i18n="steps_title">Üç adımda temizlik.</h2>
+    </div>
+    <ol>
+      <li><b>1</b><h3 data-i18n="st1_t">WhatsApp'tan yazın</h3><p data-i18n="st1_d">Hangi hizmeti, nerede ve ne zaman istediğinizi yazın.</p></li>
+      <li><b>2</b><h3 data-i18n="st2_t">Teklifinizi alın</h3><p data-i18n="st2_d">Detayları konuşalım, size net bir fiyat verelim.</p></li>
+      <li><b>3</b><h3 data-i18n="st3_t">Biz gelelim</h3><p data-i18n="st3_d">Anlaştığımız gün ve saatte ekibimiz kapınızda.</p></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.faq{padding-block:0 64px}
+.faq-head{display:grid;gap:12px;margin-bottom:28px}
+.faq dl{margin:0;display:grid;gap:0 56px}
+.faq dl>div{border-top:1px solid var(--line);padding-block:22px;display:grid;gap:8px;align-content:start}
+.faq dt{font:400 26px/1.15 var(--display)}
+[dir="rtl"] .faq dt{line-height:1.4}
+.faq dd{margin:0;color:var(--muted);max-width:36em}
+@media (min-width:860px){.faq dl{grid-template-columns:1fr 1fr}}
+</style>
+<section class="faq" id="sorular">
+  <div class="wrap">
+    <div class="faq-head">
+      <p class="eyebrow" data-i18n="faq_eyebrow">Sık sorulanlar</p>
+      <h2 data-i18n="faq_title">Merak ettikleriniz.</h2>
+    </div>
+    <dl>
+      <div><dt data-i18n="q1">Fiyat nasıl belirlenir?</dt><dd data-i18n="a1">Fiyat; hizmete, mekânın büyüklüğüne ve durumuna göre değişir. WhatsApp'tan birkaç detay, varsa fotoğraf gönderin; size net bir fiyat verelim.</dd></div>
+      <div><dt data-i18n="q2">Nasıl randevu alırım?</dt><dd data-i18n="a2">Sitede form yok. WhatsApp'tan yazmanız yeterli; gün ve saati birlikte belirleriz.</dd></div>
+      <div><dt data-i18n="q3">Standart ile Eco temizliğin farkı ne?</dt><dd data-i18n="a3">Standart temizlikte profesyonel temizlik ürünleri kullanılır. Eco temizlikte hiçbir kimyasal temizlik ürünü kullanılmaz.</dd></div>
+      <div><dt data-i18n="q4">Birden fazla hizmeti birlikte isteyebilir miyim?</dt><dd data-i18n="a4">Evet. Örneğin ev temizliğiyle birlikte halı ya da koltuk yıkama isteyebilirsiniz; mesajınızda belirtmeniz yeterli.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<style>
+.final{padding-block:0 72px}
+.final-box{border:1px solid var(--line);border-radius:28px;padding:36px 24px;display:grid;gap:18px;justify-items:start;background:linear-gradient(120deg,#fff 40%,var(--tint))}
+.final h2{font-size:clamp(34px,8vw,64px)}
+.final p{color:var(--muted)}
+footer{border-top:1px solid var(--line);padding-block:28px 96px;font-size:14px;color:var(--muted)}
+footer .wrap{display:grid;gap:6px}
+footer strong{font:400 22px/1.2 var(--display);color:var(--ink)}
+footer [hidden]{display:none}
+.fab{position:fixed;inset-inline-end:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--olive-deep);color:#fff;display:grid;place-items:center;box-shadow:0 10px 26px rgba(32,37,26,.28);transition:transform .18s}
+.fab:hover{transform:scale(1.06)}.fab svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (min-width:860px){.final-box{padding:64px}}
+</style>
+<section class="final">
+  <div class="wrap">
+    <div class="final-box">
+      <h2 data-i18n="final_title">Yazın, gerisini biz halledelim.</h2>
+      <p data-i18n="final_sub">Sorularınız ve teklif için bize WhatsApp'tan ulaşın.</p>
+      <a class="btn" data-wa="general" href="https://wa.me/905000000000" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.7-5.2A8.5 8.5 0 1 1 21 12z"/></svg>
+        <span data-i18n="cta">WhatsApp'tan yazın</span>
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <strong data-brand>Firma Adı</strong>
+    <span>WhatsApp: <span dir="ltr" data-phone>+90 5XX XXX XX XX</span></span>
+    <span data-extra="area" hidden><span data-i18n="area_label">Hizmet bölgesi</span>: <span data-extra-value></span></span>
+    <span data-extra="hours" hidden><span data-i18n="hours_label">Çalışma saatleri</span>: <span data-extra-value></span></span>
+    <span data-i18n="foot_note">Tüm talepler WhatsApp üzerinden alınır.</span>
+    <span>© <span data-year>2026</span> <span data-brand>Firma Adı</span></span>
+  </div>
+</footer>
+
+<a class="fab" data-wa="general" href="https://wa.me/905000000000" target="_blank" rel="noopener" aria-label="WhatsApp'tan yazın" data-i18n-aria="cta">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.7-5.2A8.5 8.5 0 1 1 21 12z"/></svg>
+</a>
+
+<script>
+/* ====== AYARLAR: yayına almadan önce burayı doldurun ====== */
+const CONFIG = {
+  brand: "Firma Adı",                 // firma adı
+  whatsapp: "905000000000",           // WhatsApp numarası: ülke koduyla, + ve boşluk olmadan
+  phoneText: "+90 5XX XXX XX XX",     // sayfada görünecek yazılışı
+  area: "",                           // isteğe bağlı: hizmet bölgesi, ör. "Bodrum ve çevresi" (boşsa görünmez)
+  hours: "",                          // isteğe bağlı: çalışma saatleri, ör. "Her gün 08.00-20.00" (boşsa görünmez)
+  // İsteğe bağlı fotoğraflar: dosya yolunu yazın (ör. "foto/ev.jpg"). Boş kalanlarda çizim görünür.
+  photos: { hero: "", s1: "", s2: "", s3: "", s4: "", s5: "", s6: "", s7: "" }
+};
+
+/* ====== METİNLER: her dil için aynı anahtarlar ====== */
+const I18N = {
+  tr: {
+    hero_eyebrow: "Ev · Villa · Yat · Otel",
+    hero_title: "Tertemiz bir mekân, tek mesaj uzağınızda.",
+    hero_sub: "Evden yata, villadan otele profesyonel temizlik. Form doldurmak yok: WhatsApp'tan yazın, ihtiyacınızı konuşalım.",
+    cta: "WhatsApp'tan yazın",
+    hero_cta2: "Hizmetleri görün",
+    hero_note: "Teklif ve randevu yalnızca WhatsApp üzerinden.",
+    f1: "7 hizmet", f2: "Standart ve Eco seçenekleri", f3: "5 dilde iletişim", f4: "Form yok, yalnızca WhatsApp",
+    types_eyebrow: "Temizlik seçenekleri",
+    types_title: "Size uygun temizliği seçin.",
+    std_title: "Standart Temizlik",
+    std_text: "Profesyonel ürün ve ekipmanla yapılan, alışık olduğunuz kapsamlı temizlik. Her mekân ve her hizmet için uygundur.",
+    std_cta: "Standart temizlik için yazın",
+    eco_title: "Eco Temizlik",
+    eco_zero: "kimyasal",
+    eco_text: "Hiçbir kimyasal temizlik ürünü kullanmıyoruz. Mekânınızda kimyasal kalıntısı ve kokusu kalmaz.",
+    eco_cta: "Eco temizlik için yazın",
+    svc_eyebrow: "Hizmetler",
+    svc_title: "Neyi temizleyelim?",
+    s1_t: "Ev temizliği", s1_d: "Daire ve müstakil evler için düzenli ya da tek seferlik temizlik.",
+    s2_t: "Villa temizliği", s2_d: "Geniş yaşam alanları, terasları ve dış mekânlarıyla villanızın tamamı.",
+    s3_t: "Yacht temizliği", s3_d: "Güverte, kabinler ve iç yüzeyleriyle yatınızın temizliği.",
+    s4_t: "Otel temizliği", s4_d: "Odalar ve ortak alanlar için sezon öncesi ve sezon içi temizlik.",
+    s5_t: "İnşaat sonrası temizlik", s5_d: "Tadilat ve inşaat sonrası toz, boya ve harç kalıntılarının temizliği.",
+    s6_t: "Koltuk yıkama", s6_d: "Koltuk, kanepe ve döşemeli mobilyalarınızın yıkanması.",
+    s7_t: "Halı yıkama", s7_d: "Halılarınızın derinlemesine yıkanması.",
+    svc_cta: "Bu hizmet için yazın",
+    pick_label: "Temizlik türü (isteğe bağlı, mesajınıza eklenir)",
+    steps_eyebrow: "Nasıl çalışır",
+    steps_title: "Üç adımda temizlik.",
+    st1_t: "WhatsApp'tan yazın", st1_d: "Hangi hizmeti, nerede ve ne zaman istediğinizi yazın.",
+    st2_t: "Teklifinizi alın", st2_d: "Detayları konuşalım, size net bir fiyat verelim.",
+    st3_t: "Biz gelelim", st3_d: "Anlaştığımız gün ve saatte ekibimiz kapınızda.",
+    faq_eyebrow: "Sık sorulanlar",
+    faq_title: "Merak ettikleriniz.",
+    q1: "Fiyat nasıl belirlenir?", a1: "Fiyat; hizmete, mekânın büyüklüğüne ve durumuna göre değişir. WhatsApp'tan birkaç detay, varsa fotoğraf gönderin; size net bir fiyat verelim.",
+    q2: "Nasıl randevu alırım?", a2: "Sitede form yok. WhatsApp'tan yazmanız yeterli; gün ve saati birlikte belirleriz.",
+    q3: "Standart ile Eco temizliğin farkı ne?", a3: "Standart temizlikte profesyonel temizlik ürünleri kullanılır. Eco temizlikte hiçbir kimyasal temizlik ürünü kullanılmaz.",
+    q4: "Birden fazla hizmeti birlikte isteyebilir miyim?", a4: "Evet. Örneğin ev temizliğiyle birlikte halı ya da koltuk yıkama isteyebilirsiniz; mesajınızda belirtmeniz yeterli.",
+    final_title: "Yazın, gerisini biz halledelim.",
+    final_sub: "Sorularınız ve teklif için bize WhatsApp'tan ulaşın.",
+    area_label: "Hizmet bölgesi", hours_label: "Çalışma saatleri",
+    foot_note: "Tüm talepler WhatsApp üzerinden alınır.",
+    msg_general: "Merhaba, temizlik hizmetiniz hakkında bilgi almak istiyorum.",
+    msg_service: "Merhaba, {s} hakkında bilgi almak istiyorum."
+  },
+  en: {
+    hero_eyebrow: "Home · Villa · Yacht · Hotel",
+    hero_title: "A spotless place is one message away.",
+    hero_sub: "Professional cleaning for homes, villas, yachts and hotels. No forms to fill in. Message us on WhatsApp and tell us what you need.",
+    cta: "Message us on WhatsApp",
+    hero_cta2: "See the services",
+    hero_note: "Quotes and appointments are handled on WhatsApp only.",
+    f1: "7 services", f2: "Standard and Eco options", f3: "We reply in 5 languages", f4: "No forms, only WhatsApp",
+    types_eyebrow: "Cleaning options",
+    types_title: "Choose the cleaning that suits you.",
+    std_title: "Standard Cleaning",
+    std_text: "The thorough cleaning you know, done with professional products and equipment. Suitable for every space and every service.",
+    std_cta: "Ask about Standard Cleaning",
+    eco_title: "Eco Cleaning",
+    eco_zero: "chemicals",
+    eco_text: "We use no chemical cleaning products at all. No chemical residue or smell is left in your space.",
+    eco_cta: "Ask about Eco Cleaning",
+    svc_eyebrow: "Services",
+    svc_title: "What shall we clean?",
+    s1_t: "Home cleaning", s1_d: "Regular or one-off cleaning for apartments and houses.",
+    s2_t: "Villa cleaning", s2_d: "Your whole villa, with its living areas, terraces and outdoor spaces.",
+    s3_t: "Yacht cleaning", s3_d: "The deck, cabins and interior surfaces of your yacht.",
+    s4_t: "Hotel cleaning", s4_d: "Rooms and common areas, before and during the season.",
+    s5_t: "Post-construction cleaning", s5_d: "Dust, paint and plaster residue removed after building or renovation work.",
+    s6_t: "Upholstery cleaning", s6_d: "Washing of sofas, armchairs and upholstered furniture.",
+    s7_t: "Carpet cleaning", s7_d: "Deep washing for your carpets and rugs.",
+    svc_cta: "Ask about this service",
+    pick_label: "Cleaning type (optional, added to your message)",
+    steps_eyebrow: "How it works",
+    steps_title: "Clean in three steps.",
+    st1_t: "Message us on WhatsApp", st1_d: "Tell us which service you need, where and when.",
+    st2_t: "Get your quote", st2_d: "We talk through the details and give you a clear price.",
+    st3_t: "We come to you", st3_d: "Our team arrives on the day and time we agreed.",
+    faq_eyebrow: "Common questions",
+    faq_title: "Good to know.",
+    q1: "How is the price set?", a1: "It depends on the service and on the size and condition of the place. Send us a few details on WhatsApp, with photos if you have them, and we will give you a clear price.",
+    q2: "How do I book?", a2: "There is no form on this site. Just message us on WhatsApp and we will agree on a day and time together.",
+    q3: "What is the difference between Standard and Eco?", a3: "Standard Cleaning uses professional cleaning products. Eco Cleaning uses no chemical cleaning products at all.",
+    q4: "Can I ask for several services at once?", a4: "Yes. For example, you can add carpet or upholstery cleaning to a home cleaning. Just mention it in your message.",
+    final_title: "Send a message. We'll take care of the rest.",
+    final_sub: "Reach us on WhatsApp for questions and quotes.",
+    area_label: "Service area", hours_label: "Working hours",
+    foot_note: "All requests are taken on WhatsApp.",
+    msg_general: "Hello, I'd like information about your cleaning services.",
+    msg_service: "Hello, I'd like information about this service: {s}."
+  },
+  ru: {
+    hero_eyebrow: "Дом · Вилла · Яхта · Отель",
+    hero_title: "Безупречная чистота на расстоянии одного сообщения.",
+    hero_sub: "Профессиональная уборка домов, вилл, яхт и отелей. Никаких форм: напишите нам в WhatsApp и расскажите, что вам нужно.",
+    cta: "Написать в WhatsApp",
+    hero_cta2: "Посмотреть услуги",
+    hero_note: "Расчёт стоимости и запись только через WhatsApp.",
+    f1: "7 услуг", f2: "Стандартная и эко-уборка", f3: "Общаемся на 5 языках", f4: "Без форм, только WhatsApp",
+    types_eyebrow: "Варианты уборки",
+    types_title: "Выберите подходящую уборку.",
+    std_title: "Стандартная уборка",
+    std_text: "Привычная тщательная уборка с профессиональными средствами и оборудованием. Подходит для любого помещения и любой услуги.",
+    std_cta: "Спросить о стандартной уборке",
+    eco_title: "Эко-уборка",
+    eco_zero: "химии",
+    eco_text: "Мы не используем никаких химических чистящих средств. В вашем помещении не остаётся ни следов, ни запаха химии.",
+    eco_cta: "Спросить об эко-уборке",
+    svc_eyebrow: "Услуги",
+    svc_title: "Что нужно убрать?",
+    s1_t: "Уборка дома", s1_d: "Регулярная или разовая уборка квартир и домов.",
+    s2_t: "Уборка вилл", s2_d: "Вся вилла: жилые зоны, террасы и прилегающая территория.",
+    s3_t: "Уборка яхт", s3_d: "Палуба, каюты и внутренние поверхности вашей яхты.",
+    s4_t: "Уборка отелей", s4_d: "Номера и общие зоны перед сезоном и в течение сезона.",
+    s5_t: "Уборка после ремонта", s5_d: "Удаляем пыль, следы краски и штукатурки после строительства и ремонта.",
+    s6_t: "Чистка мягкой мебели", s6_d: "Чистка диванов, кресел и другой мягкой мебели.",
+    s7_t: "Чистка ковров", s7_d: "Глубокая чистка ваших ковров.",
+    svc_cta: "Спросить об этой услуге",
+    pick_label: "Тип уборки (по желанию, добавится в сообщение)",
+    steps_eyebrow: "Как это работает",
+    steps_title: "Чистота за три шага.",
+    st1_t: "Напишите в WhatsApp", st1_d: "Расскажите, какая услуга нужна, где и когда.",
+    st2_t: "Получите расчёт", st2_d: "Обсудим детали и назовём точную цену.",
+    st3_t: "Мы приезжаем", st3_d: "Команда приедет в согласованный день и час.",
+    faq_eyebrow: "Частые вопросы",
+    faq_title: "Коротко о главном.",
+    q1: "Как рассчитывается цена?", a1: "Цена зависит от услуги, площади и состояния помещения. Пришлите в WhatsApp несколько деталей и, если есть, фото, и мы назовём точную цену.",
+    q2: "Как записаться?", a2: "На сайте нет форм. Просто напишите нам в WhatsApp, и мы вместе выберем день и время.",
+    q3: "Чем стандартная уборка отличается от эко-уборки?", a3: "При стандартной уборке используются профессиональные чистящие средства. При эко-уборке не используются никакие химические чистящие средства.",
+    q4: "Можно ли заказать несколько услуг сразу?", a4: "Да. Например, к уборке дома можно добавить чистку ковров или мягкой мебели. Просто укажите это в сообщении.",
+    final_title: "Напишите нам. Остальное мы возьмём на себя.",
+    final_sub: "По вопросам и за расчётом стоимости пишите нам в WhatsApp.",
+    area_label: "Район обслуживания", hours_label: "Часы работы",
+    foot_note: "Все заявки принимаются через WhatsApp.",
+    msg_general: "Здравствуйте! Хочу узнать подробнее о ваших услугах по уборке.",
+    msg_service: "Здравствуйте! Хочу узнать подробнее об услуге: {s}."
+  },
+  de: {
+    hero_eyebrow: "Haus · Villa · Yacht · Hotel",
+    hero_title: "Makellose Sauberkeit, nur eine Nachricht entfernt.",
+    hero_sub: "Professionelle Reinigung für Häuser, Villen, Yachten und Hotels. Kein Formular: Schreiben Sie uns auf WhatsApp und sagen Sie uns, was Sie brauchen.",
+    cta: "Auf WhatsApp schreiben",
+    hero_cta2: "Leistungen ansehen",
+    hero_note: "Angebote und Termine ausschließlich über WhatsApp.",
+    f1: "7 Leistungen", f2: "Standard- und Öko-Reinigung", f3: "Wir antworten in 5 Sprachen", f4: "Kein Formular, nur WhatsApp",
+    types_eyebrow: "Reinigungsarten",
+    types_title: "Wählen Sie die passende Reinigung.",
+    std_title: "Standardreinigung",
+    std_text: "Die gründliche Reinigung, die Sie kennen, mit professionellen Mitteln und Geräten. Geeignet für jeden Raum und jede Leistung.",
+    std_cta: "Standardreinigung anfragen",
+    eco_title: "Öko-Reinigung",
+    eco_zero: "Chemie",
+    eco_text: "Wir verwenden keinerlei chemische Reinigungsmittel. In Ihren Räumen bleiben weder Rückstände noch Geruch von Chemie zurück.",
+    eco_cta: "Öko-Reinigung anfragen",
+    svc_eyebrow: "Leistungen",
+    svc_title: "Was dürfen wir reinigen?",
+    s1_t: "Hausreinigung", s1_d: "Regelmäßige oder einmalige Reinigung für Wohnungen und Häuser.",
+    s2_t: "Villenreinigung", s2_d: "Ihre gesamte Villa mit Wohnbereichen, Terrassen und Außenflächen.",
+    s3_t: "Yachtreinigung", s3_d: "Deck, Kabinen und Innenflächen Ihrer Yacht.",
+    s4_t: "Hotelreinigung", s4_d: "Zimmer und Gemeinschaftsbereiche, vor und während der Saison.",
+    s5_t: "Bauendreinigung", s5_d: "Staub, Farb- und Putzreste nach Bau- oder Renovierungsarbeiten.",
+    s6_t: "Polsterreinigung", s6_d: "Reinigung von Sofas, Sesseln und Polstermöbeln.",
+    s7_t: "Teppichreinigung", s7_d: "Tiefenreinigung für Ihre Teppiche.",
+    svc_cta: "Diese Leistung anfragen",
+    pick_label: "Reinigungsart (optional, wird in Ihre Nachricht übernommen)",
+    steps_eyebrow: "So funktioniert es",
+    steps_title: "Sauber in drei Schritten.",
+    st1_t: "Auf WhatsApp schreiben", st1_d: "Sagen Sie uns, welche Leistung Sie wo und wann brauchen.",
+    st2_t: "Angebot erhalten", st2_d: "Wir klären die Details und nennen Ihnen einen klaren Preis.",
+    st3_t: "Wir kommen zu Ihnen", st3_d: "Unser Team ist am vereinbarten Tag zur vereinbarten Zeit da.",
+    faq_eyebrow: "Häufige Fragen",
+    faq_title: "Gut zu wissen.",
+    q1: "Wie wird der Preis berechnet?", a1: "Der Preis hängt von der Leistung sowie von Größe und Zustand der Räume ab. Schicken Sie uns auf WhatsApp ein paar Angaben und, falls vorhanden, Fotos. Dann nennen wir Ihnen einen klaren Preis.",
+    q2: "Wie vereinbare ich einen Termin?", a2: "Auf dieser Seite gibt es kein Formular. Schreiben Sie uns einfach auf WhatsApp, Tag und Uhrzeit legen wir gemeinsam fest.",
+    q3: "Was ist der Unterschied zwischen Standard und Öko?", a3: "Bei der Standardreinigung kommen professionelle Reinigungsmittel zum Einsatz. Bei der Öko-Reinigung verwenden wir keinerlei chemische Reinigungsmittel.",
+    q4: "Kann ich mehrere Leistungen zusammen anfragen?", a4: "Ja. Zur Hausreinigung können Sie zum Beispiel eine Teppich- oder Polsterreinigung dazunehmen. Erwähnen Sie es einfach in Ihrer Nachricht.",
+    final_title: "Schreiben Sie uns. Den Rest erledigen wir.",
+    final_sub: "Für Fragen und Angebote erreichen Sie uns auf WhatsApp.",
+    area_label: "Einsatzgebiet", hours_label: "Arbeitszeiten",
+    foot_note: "Alle Anfragen laufen über WhatsApp.",
+    msg_general: "Hallo, ich hätte gern Informationen zu Ihren Reinigungsleistungen.",
+    msg_service: "Hallo, ich hätte gern Informationen zu dieser Leistung: {s}."
+  },
+  ar: {
+    hero_eyebrow: "منزل · فيلا · يخت · فندق",
+    hero_title: "نظافة مثالية على بُعد رسالة واحدة.",
+    hero_sub: "تنظيف احترافي للمنازل والفلل واليخوت والفنادق. لا حاجة لملء أي نموذج: راسلنا على واتساب وأخبرنا بما تحتاج.",
+    cta: "راسلنا على واتساب",
+    hero_cta2: "تصفّح الخدمات",
+    hero_note: "عروض الأسعار والمواعيد عبر واتساب فقط.",
+    f1: "7 خدمات", f2: "خياران: قياسي وبيئي", f3: "نتواصل بـ5 لغات", f4: "بلا نماذج، واتساب فقط",
+    types_eyebrow: "خيارات التنظيف",
+    types_title: "اختر التنظيف المناسب لك.",
+    std_title: "التنظيف القياسي",
+    std_text: "التنظيف الشامل الذي تعرفه، بمنتجات ومعدات احترافية. مناسب لكل مكان ولكل خدمة.",
+    std_cta: "استفسر عن التنظيف القياسي",
+    eco_title: "التنظيف البيئي",
+    eco_zero: "مواد كيميائية",
+    eco_text: "لا نستخدم أي منتجات تنظيف كيميائية على الإطلاق. لا تبقى في مكانك أي آثار أو روائح كيميائية.",
+    eco_cta: "استفسر عن التنظيف البيئي",
+    svc_eyebrow: "الخدمات",
+    svc_title: "ماذا ننظف لك؟",
+    s1_t: "تنظيف المنازل", s1_d: "تنظيف دوري أو لمرة واحدة للشقق والمنازل.",
+    s2_t: "تنظيف الفلل", s2_d: "فيلتك كاملةً: مساحات المعيشة والتراسات والمساحات الخارجية.",
+    s3_t: "تنظيف اليخوت", s3_d: "سطح اليخت والكبائن والأسطح الداخلية.",
+    s4_t: "تنظيف الفنادق", s4_d: "الغرف والمساحات المشتركة قبل الموسم وخلاله.",
+    s5_t: "تنظيف ما بعد البناء", s5_d: "إزالة الغبار وآثار الدهان والجص بعد أعمال البناء أو الترميم.",
+    s6_t: "غسيل الكنب", s6_d: "غسيل الكنب والمقاعد والأثاث المنجّد.",
+    s7_t: "غسيل السجاد", s7_d: "غسيل عميق لسجادك.",
+    svc_cta: "استفسر عن هذه الخدمة",
+    pick_label: "نوع التنظيف (اختياري، يُضاف إلى رسالتك)",
+    steps_eyebrow: "كيف نعمل",
+    steps_title: "نظافة في ثلاث خطوات.",
+    st1_t: "راسلنا على واتساب", st1_d: "أخبرنا بالخدمة التي تحتاجها وأين ومتى.",
+    st2_t: "احصل على عرض السعر", st2_d: "نناقش التفاصيل ونعطيك سعرًا واضحًا.",
+    st3_t: "نأتي إليك", st3_d: "يصل فريقنا في اليوم والوقت المتفق عليهما.",
+    faq_eyebrow: "الأسئلة الشائعة",
+    faq_title: "ما يهمّك معرفته.",
+    q1: "كيف يُحدَّد السعر؟", a1: "يختلف السعر حسب الخدمة ومساحة المكان وحالته. أرسل لنا بعض التفاصيل على واتساب، مع صور إن وُجدت، ونعطيك سعرًا واضحًا.",
+    q2: "كيف أحجز موعدًا؟", a2: "لا يوجد نموذج في الموقع. يكفي أن تراسلنا على واتساب ونحدد اليوم والوقت معًا.",
+    q3: "ما الفرق بين التنظيف القياسي والبيئي؟", a3: "في التنظيف القياسي نستخدم منتجات تنظيف احترافية. في التنظيف البيئي لا نستخدم أي منتجات تنظيف كيميائية.",
+    q4: "هل يمكنني طلب أكثر من خدمة معًا؟", a4: "نعم. يمكنك مثلًا إضافة غسيل السجاد أو الكنب إلى تنظيف المنزل. يكفي أن تذكر ذلك في رسالتك.",
+    final_title: "راسلنا، والباقي علينا.",
+    final_sub: "للاستفسارات وعروض الأسعار تواصل معنا عبر واتساب.",
+    area_label: "منطقة الخدمة", hours_label: "ساعات العمل",
+    foot_note: "جميع الطلبات تُستقبل عبر واتساب.",
+    msg_general: "مرحبًا، أودّ الحصول على معلومات عن خدمات التنظيف لديكم.",
+    msg_service: "مرحبًا، أودّ الحصول على معلومات عن هذه الخدمة: {s}."
+  }
+};
+
+const LANGS = Object.keys(I18N);
+const $$ = (s) => Array.from(document.querySelectorAll(s));
+let currentLang = "tr";
+let cleanType = "";   // "", "std" ya da "eco": hizmet mesajına eklenir
+
+/* Her hizmet paneline Standart / Eco seçimi ekle (isteğe bağlı) */
+$$(".panel-copy").forEach((copy) => {
+  const box = document.createElement("div");
+  box.className = "pick";
+  box.setAttribute("role", "group");
+  box.innerHTML =
+    '<span class="pick-label" data-i18n="pick_label"></span>' +
+    '<div class="pick-list">' +
+    '<button type="button" data-type="std" aria-pressed="false" data-i18n="std_title"></button>' +
+    '<button type="button" data-type="eco" aria-pressed="false" data-i18n="eco_title"></button>' +
+    "</div>";
+  copy.insertBefore(box, copy.querySelector(".btn"));
+});
+
+function waLink(lang, key) {
+  const t = I18N[lang];
+  const names = { std: t.std_title, eco: t.eco_title };
+  let service = names[key] || t[key + "_t"];
+  if (service && !names[key] && cleanType) service += " (" + names[cleanType] + ")";
+  const text = service ? t.msg_service.replace("{s}", service) : t.msg_general;
+  return "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(text);
+}
+
+function refreshLinks() {
+  $$("[data-wa]").forEach((a) => { a.href = waLink(currentLang, a.dataset.wa); });
+  $$("[data-type]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.type === cleanType)));
+}
+
+function setLang(lang) {
+  if (!I18N[lang]) lang = "tr";
+  currentLang = lang;
+  const t = I18N[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  $$("[data-i18n]").forEach((el) => { const v = t[el.dataset.i18n]; if (v) el.textContent = v; });
+  $$("[data-i18n-aria]").forEach((el) => { const v = t[el.dataset.i18nAria]; if (v) el.setAttribute("aria-label", v); });
+  $$("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  refreshLinks();
+  try { localStorage.setItem("site-lang", lang); } catch (e) {}
+}
+
+function firstLang() {
+  try { const s = localStorage.getItem("site-lang"); if (s && I18N[s]) return s; } catch (e) {}
+  const nav = (navigator.languages || [navigator.language || "tr"]).map((l) => l.slice(0, 2).toLowerCase());
+  return nav.find((l) => LANGS.includes(l)) || "tr";
+}
+
+/* Standart / Eco seçimi: aynı düğmeye ikinci dokunuş seçimi kaldırır */
+$$("[data-type]").forEach((b) => b.addEventListener("click", () => {
+  cleanType = cleanType === b.dataset.type ? "" : b.dataset.type;
+  refreshLinks();
+}));
+
+/* Hizmet sekmeleri */
+const tabs = $$('[role="tab"]');
+function selectTab(tab, focus) {
+  tabs.forEach((t) => {
+    const on = t === tab;
+    t.setAttribute("aria-selected", String(on));
+    t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+  });
+  if (focus) tab.focus();
+}
+tabs.forEach((tab, i) => {
+  tab.addEventListener("click", () => selectTab(tab));
+  tab.addEventListener("keydown", (e) => {
+    const rtl = document.documentElement.dir === "rtl";
+    let next = -1;
+    if (e.key === "ArrowRight") next = i + (rtl ? -1 : 1);
+    else if (e.key === "ArrowLeft") next = i + (rtl ? 1 : -1);
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = tabs.length - 1;
+    else return;
+    e.preventDefault();
+    selectTab(tabs[(next + tabs.length) % tabs.length], true);
+  });
+});
+
+/* Fotoğraflar: CONFIG.photos içinde yolu yazılan alanlarda çizimin yerine fotoğraf görünür */
+$$("[data-photo]").forEach((el) => {
+  const src = CONFIG.photos && CONFIG.photos[el.dataset.photo];
+  if (!src) return;
+  const img = new Image();
+  img.className = "photo";
+  img.alt = "";
+  img.loading = "lazy";
+  img.onload = () => { el.appendChild(img); el.classList.add("has-photo"); };
+  img.src = src;
+});
+
+/* Footer'daki isteğe bağlı satırlar */
+$$("[data-extra]").forEach((el) => {
+  const v = CONFIG[el.dataset.extra];
+  if (!v) return;
+  el.querySelector("[data-extra-value]").textContent = v;
+  el.hidden = false;
+});
+
+$$("[data-lang]").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang)));
+$$("[data-brand]").forEach((el) => { el.textContent = CONFIG.brand; });
+$$("[data-phone]").forEach((el) => { el.textContent = CONFIG.phoneText; });
+$$("[data-year]").forEach((el) => { el.textContent = new Date().getFullYear(); });
+if (CONFIG.brand && CONFIG.brand !== "Firma Adı") document.title = CONFIG.brand;
+setLang(firstLang());
+</script>
+</body>
+</html>
