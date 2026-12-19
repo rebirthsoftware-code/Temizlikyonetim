@@ -41,8 +41,8 @@ export const servicePhotos: Record<ServiceSlug, string | null> = {
   villa: asset("/img/s2.jpg"),
   yacht: asset("/img/s3.jpg"),
   hotel: asset("/img/s4.jpg"),
-  construction: asset("/img/s5.jpg"),
+  construction: null,
   upholstery: asset("/img/s6.jpg"),
   carpet: asset("/img/s7.jpg"),
-  window: asset("/img/s8.jpg"),
+  window: null,
 };
