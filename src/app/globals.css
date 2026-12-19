@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+/* Plan: logonun krem zemini, koyu zeytin mürekkep ve ince altın çizgiler.
+   Cormorant Garamond ile çok büyük başlıklar, Onest ile sakin gövde metni.
+   Kemerli fotoğraf pencereleri ve dev "0" sitenin iki imzası. */
+@theme {
+  --color-paper: #faf7ee;
+  --color-cream: #f1edde;
+  --color-ink: #1f2416;
+  --color-muted: #636a55;
+  --color-olive: #5e6e36;
+  --color-deep: #2b3418;
+  --color-gold: #b6955a;
+  --color-sage: #e4ebcb;
+  --color-line: #dcd8c4;
+  --font-display: "Cormorant Garamond", "Amiri", Georgia, serif;
+  --font-body: "Onest Variable", "Tajawal", system-ui, sans-serif;
+  --ease-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  color-scheme: light;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3 {
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
+::selection {
+  background: var(--color-deep);
+  color: var(--color-sage);
+}
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 48px);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-olive);
+}
+.eyebrow::before {
+  content: "";
+  width: 32px;
+  height: 1px;
+  background: var(--color-gold);
+}
+[dir="rtl"] .eyebrow {
+  letter-spacing: 0;
+  font-size: 14px;
+}
+.on-dark .eyebrow {
+  color: var(--color-sage);
+}
+
+.arch {
+  border-radius: 999px 999px 24px 24px;
+}
+
+/* Düğmeler: üzerine gelince alttan dolan renk */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 14px 28px;
+  border-radius: 999px;
+  border: 1px solid var(--color-deep);
+  background: var(--color-deep);
+  color: #fff;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.2;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color 0.4s var(--ease-soft), border-color 0.4s var(--ease-soft);
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-gold);
+  transform: translateY(101%);
+  border-radius: 50% 50% 0 0;
+  transition: transform 0.5s var(--ease-soft), border-radius 0.5s var(--ease-soft);
+}
+.btn:hover::before {
+  transform: translateY(0);
+  border-radius: 0;
+}
+.btn:hover {
+  border-color: var(--color-gold);
+  color: var(--color-deep);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--color-deep);
+}
+.btn-ghost::before {
+  background: var(--color-deep);
+}
+.btn-ghost:hover {
+  color: #fff;
+  border-color: var(--color-deep);
+}
+.btn-light {
+  background: var(--color-paper);
+  border-color: var(--color-paper);
+  color: var(--color-deep);
+}
+
+/* Altı çizilen bağlantı */
+.link-line {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.4s var(--ease-soft);
+  padding-bottom: 2px;
+}
+[dir="rtl"] .link-line {
+  background-position: 100% 100%;
+}
+.link-line:hover,
+.link-line[aria-current="page"] {
+  background-size: 100% 1px;
+}
+
+/* Kayan yazı */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 38s linear infinite;
+}
+[dir="rtl"] .marquee-track {
+  animation-direction: reverse;
+}
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin-slow {
+  animation: spin-slow 22s linear infinite;
+}
+
+/* "Önce" katmanındaki toz dokusu */
+.dust {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .45  0 0 0 0 .4  0 0 0 0 .3  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .spin-slow {
+    animation: none;
+  }
+  .btn::before {
+    transition: none;
+  }
+}
