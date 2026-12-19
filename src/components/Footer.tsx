@@ -9,9 +9,9 @@ import Wordmark from "./Wordmark";
 const credits = [
   ["Bruno Acampora", "CC BY-SA 3.0", "Villa_Miragalli_infinity_swimminh_pool.jpg"],
   ["Jkrona, alternate-immobilien.de", "CC BY-SA 4.0", "Alternate_Art_%26_Design.jpg"],
-  ["rheins", "CC BY 3.0", "Swimming_Pool_of_Lembongan_Cliff_Villas_-_2015.03_-_panoramio.jpg"],
-  ["NataliaSpatar", "public domain", "Galileo_while_sailing_in_Bodrum.jpg"],
   ["BaonguyenCaravelas", "CC BY-SA 4.0", "Caravelle_Saigon_-_Signature_Studio_Room.jpg"],
+  ["Dustfreeworld", "CC BY-SA 4.0", "A_shop_under_renovation,_with_debris_of_construction_materials_all_around,_Tai_Po,_Hong_Kong.jpg"],
+  ["Andrés Nieto Porras", "CC BY-SA 2.0", "Cleaning_windows.jpg"],
   ["Shixart1985", "CC BY 2.0", "Cozy_living_room_setting_with_a_yellow_sofa_and_a_coffee_table_adorned_with_cups_and_a_flower_pot.jpg"],
   ["Shixart1985", "CC BY 2.0", "Modern_living_room_with_stylish_furniture_and_a_view_of_the_outdoors_in_a_cozy_apartment_setting.jpg"],
 ];
