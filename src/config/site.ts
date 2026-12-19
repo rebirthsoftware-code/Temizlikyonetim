@@ -32,7 +32,7 @@ export const site = {
   url: "https://ecora.vercel.app",
 };
 
-export const serviceSlugs = ["home", "villa", "yacht", "hotel", "construction", "upholstery", "carpet"] as const;
+export const serviceSlugs = ["home", "villa", "yacht", "hotel", "construction", "upholstery", "carpet", "window"] as const;
 export type ServiceSlug = (typeof serviceSlugs)[number];
 
 /** Hizmet fotoğrafları (public/img). Fotoğrafı olmayan hizmette çizim görünür. */
@@ -44,4 +44,5 @@ export const servicePhotos: Record<ServiceSlug, string | null> = {
   construction: null,
   upholstery: asset("/img/s6.jpg"),
   carpet: asset("/img/s7.jpg"),
+  window: null,
 };

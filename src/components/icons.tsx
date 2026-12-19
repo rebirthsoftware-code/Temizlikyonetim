@@ -33,6 +33,7 @@ const paths: Record<ServiceSlug, string> = {
   construction: "M4 4h13v5H4zM17 6.5h3V12h-8v3M10.5 15h3v6h-3z",
   upholstery: "M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3zM6 18v2M18 18v2",
   carpet: "M6 5h12v14H6zM9 8h6v8H9zM8 3v2M12 3v2M16 3v2M8 19v2M12 19v2M16 19v2",
+  window: "M4 3h16v18H4zM12 3v18M4 12h16M6.5 8.5l2.5-2.5M14.5 9.5l3-3M15 17.5l2-2",
 };
 
 export function ServiceIcon({ slug, className = "h-10 w-10" }: { slug: ServiceSlug; className?: string }) {

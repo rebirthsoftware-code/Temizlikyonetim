@@ -48,7 +48,7 @@ const de: Dict = {
       title: "Sauberes Zuhause, grünes Leben.",
       text: "ECORA reinigt jeden Ort, an dem Sie leben und Gäste empfangen, mit Sorgfalt. Wählen Sie die professionelle Reinigung, die Sie kennen, oder die Öko-Reinigung ohne ein einziges chemisches Produkt. Unser Team arbeitet in beiden Fällen mit derselben Gründlichkeit.",
     },
-    facts: ["7 Leistungen", "Standard und Öko zur Wahl", "Kommunikation in 5 Sprachen", "Kein Formular, nur WhatsApp"],
+    facts: ["8 Leistungen", "Standard und Öko zur Wahl", "Kommunikation in 5 Sprachen", "Kein Formular, nur WhatsApp"],
     types: {
       eyebrow: "Reinigungsoptionen",
       title: "Wählen Sie die Reinigung, die zu Ihnen passt.",
@@ -62,7 +62,7 @@ const de: Dict = {
     services: {
       eyebrow: "Leistungen",
       title: "Was sollen wir reinigen?",
-      text: "Sieben Leistungen, ein Team. Wählen Sie eine Leistung und sehen Sie die Details.",
+      text: "Acht Leistungen, ein Team. Wählen Sie eine Leistung und sehen Sie die Details.",
     },
     why: {
       eyebrow: "Warum ECORA",
@@ -100,7 +100,7 @@ const de: Dict = {
   servicesPage: {
     eyebrow: "Leistungen",
     title: "Die richtige Reinigung für jeden Ort.",
-    text: "Wir bieten sieben Leistungen an, von Ihrem Zuhause bis zu Ihrer Yacht, von Ihrem Hotel bis zu Ihrem gerade fertiggestellten Bau. Jede ist als Standard- oder Öko-Reinigung möglich.",
+    text: "Wir bieten acht Leistungen an, von Ihrem Zuhause bis zu Ihrer Yacht, von Ihrem Hotel bis zu Ihrem gerade fertiggestellten Bau. Jede ist als Standard- oder Öko-Reinigung möglich.",
     includes: "Was wir machen",
     suited: "Für wen",
     typesTitle: "Standard oder Öko?",
@@ -213,6 +213,21 @@ const de: Dict = {
         "Anwendung passend zur Teppichart",
       ],
       suited: "Wohnungen und Häuser, Villen, Hotels und Büros.",
+    },
+    window: {
+      name: "Fensterreinigung",
+      short: "Streifenfreie Reinigung von Fenstern, Glasfassaden und Glasflächen.",
+      intro:
+        "Sauberes Glas verändert das Licht und den Ausblick eines Raumes. Wir reinigen Fenster, Rahmen und Glasflächen von innen und außen, ohne Streifen und Flecken.",
+      includes: [
+        "Fensterscheiben innen und außen",
+        "Reinigung von Rahmen, Profilen und Fensterbänken",
+        "Glasbalkone und Wintergartenverglasung",
+        "Glasgeländer und Duschkabinen",
+        "Spiegel und Glastrennwände",
+        "Schaufenster und Eingangsverglasung",
+      ],
+      suited: "Wohnungen, Villen, Hotels, Büros und Geschäfte.",
     },
   },
   ecoPage: {

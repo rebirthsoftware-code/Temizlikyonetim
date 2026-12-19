@@ -48,7 +48,7 @@ const en: Dict = {
       title: "Clean home, green living.",
       text: "ECORA cleans every place where you live and host with care. Choose the professional cleaning you know, or Eco cleaning with not a single chemical product. Our team works with the same attention either way.",
     },
-    facts: ["7 services", "Standard and Eco options", "Communication in 5 languages", "No forms, only WhatsApp"],
+    facts: ["8 services", "Standard and Eco options", "Communication in 5 languages", "No forms, only WhatsApp"],
     types: {
       eyebrow: "Cleaning options",
       title: "Choose the cleaning that suits you.",
@@ -62,7 +62,7 @@ const en: Dict = {
     services: {
       eyebrow: "Services",
       title: "What shall we clean?",
-      text: "Seven services, one team. Pick a service to see its details.",
+      text: "Eight services, one team. Pick a service to see its details.",
     },
     why: {
       eyebrow: "Why ECORA",
@@ -100,7 +100,7 @@ const en: Dict = {
   servicesPage: {
     eyebrow: "Services",
     title: "The right cleaning for every space.",
-    text: "We offer seven services, from your home to your yacht and from your hotel to your newly finished building. Each one can be done as Standard or Eco.",
+    text: "We offer eight services, from your home to your yacht and from your hotel to your newly finished building. Each one can be done as Standard or Eco.",
     includes: "What we do",
     suited: "Who it is for",
     typesTitle: "Standard or Eco?",
@@ -213,6 +213,21 @@ const en: Dict = {
         "Treatment suited to the carpet type",
       ],
       suited: "Homes, villas, hotels and offices.",
+    },
+    window: {
+      name: "Window cleaning",
+      short: "Streak-free cleaning of windows, glass façades and glass surfaces.",
+      intro:
+        "Clean glass changes the light and the view of a space. We clean windows, frames and glass surfaces inside and out, leaving no streaks or marks.",
+      includes: [
+        "Window panes wiped inside and out",
+        "Frames, joinery and sills cleaned",
+        "Glass balconies and conservatory glazing",
+        "Glass railings and shower screens",
+        "Mirrors and glass partitions",
+        "Shopfront and entrance glass",
+      ],
+      suited: "Homes, villas, hotels, offices and shops.",
     },
   },
   ecoPage: {

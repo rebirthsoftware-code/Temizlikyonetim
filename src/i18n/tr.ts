@@ -46,7 +46,7 @@ const tr = {
       title: "Temiz ev, yeşil yaşam.",
       text: "ECORA, yaşadığınız ve ağırladığınız her mekânı özenle temizler. İster alışık olduğunuz profesyonel temizliği, ister tek bir kimyasal ürün kullanılmayan Eco temizliği seçin; ekibimiz aynı titizlikle çalışır.",
     },
-    facts: ["7 hizmet", "Standart ve Eco seçenekleri", "5 dilde iletişim", "Form yok, yalnızca WhatsApp"],
+    facts: ["8 hizmet", "Standart ve Eco seçenekleri", "5 dilde iletişim", "Form yok, yalnızca WhatsApp"],
     types: {
       eyebrow: "Temizlik seçenekleri",
       title: "Size uygun temizliği seçin.",
@@ -60,7 +60,7 @@ const tr = {
     services: {
       eyebrow: "Hizmetler",
       title: "Neyi temizleyelim?",
-      text: "Yedi hizmet, tek ekip. Bir hizmet seçin, detayına gidin.",
+      text: "Sekiz hizmet, tek ekip. Bir hizmet seçin, detayına gidin.",
     },
     why: {
       eyebrow: "Neden ECORA",
@@ -98,7 +98,7 @@ const tr = {
   servicesPage: {
     eyebrow: "Hizmetler",
     title: "Her mekân için doğru temizlik.",
-    text: "Evinizden yatınıza, otelinizden yeni biten inşaatınıza kadar yedi hizmet sunuyoruz. Her biri Standart ya da Eco seçeneğiyle yapılabilir.",
+    text: "Evinizden yatınıza, otelinizden yeni biten inşaatınıza kadar sekiz hizmet sunuyoruz. Her biri Standart ya da Eco seçeneğiyle yapılabilir.",
     includes: "Neler yapılır",
     suited: "Kimler için",
     typesTitle: "Standart mı, Eco mu?",
@@ -211,6 +211,21 @@ const tr = {
         "Halı türüne uygun uygulama",
       ],
       suited: "Evler, villalar, oteller ve ofisler.",
+    },
+    window: {
+      name: "Cam temizliği",
+      short: "Pencere, cam cephe ve cam yüzeylerin iz bırakmadan temizliği.",
+      intro:
+        "Temiz cam, mekânın ışığını ve manzarasını değiştirir. Pencereleri, doğramaları ve cam yüzeyleri içten ve dıştan, iz ve leke bırakmadan temizleriz.",
+      includes: [
+        "Pencere camlarının içten ve dıştan silinmesi",
+        "Çerçeve, doğrama ve pervazların temizliği",
+        "Cam balkon ve kış bahçesi camları",
+        "Cam korkuluk ve duş kabini camları",
+        "Ayna ve cam bölmeler",
+        "Vitrin ve giriş camları",
+      ],
+      suited: "Evler, villalar, oteller, ofisler ve mağazalar.",
     },
   },
   ecoPage: {
