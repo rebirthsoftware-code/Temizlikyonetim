@@ -96,16 +96,19 @@ export default function Liquid({ tone = "light" }: { tone?: "light" | "dark" }) 
       mouse.ty = 1 - (e.clientY - rect.top) / rect.height;
     };
 
-    const ro = new ResizeObserver(resize);
-    ro.observe(canvas);
-    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
-    io.observe(canvas);
+    /* Eski tarayıcılarda bu gözlemciler yoktur; o zaman pencere boyutu dinlenir. */
+    const ro = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(resize);
+    if (ro) ro.observe(canvas);
+    else window.addEventListener("resize", resize);
+    const io = typeof IntersectionObserver === "undefined" ? null : new IntersectionObserver(([e]) => (visible = e.isIntersecting));
+    if (io) io.observe(canvas);
     window.addEventListener("pointermove", onMove, { passive: true });
     if (!reduce) raf = requestAnimationFrame((n) => frame(n));
     return () => {
       cancelAnimationFrame(raf);
-      ro.disconnect();
-      io.disconnect();
+      if (ro) ro.disconnect();
+      else window.removeEventListener("resize", resize);
+      if (io) io.disconnect();
       window.removeEventListener("pointermove", onMove);
     };
   }, [tone]);

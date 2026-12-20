@@ -16,7 +16,7 @@ export const siteDefaults = {
   /** Yasal bilgiler sayfasında gösterilen işletme bilgileri. Boş kalan satır sitede görünmez. */
   legal: { owner: "", address: "", taxOffice: "", taxNo: "", mersis: "", email: "", kep: "" },
   /** Yasal metinlerin son güncellenme tarihi (GG.AA.YYYY) */
-  legalUpdated: "19.12.2026",
+  legalUpdated: "20.12.2026",
   /** Sitenin yayındaki adresi (SEO için) */
   url: "https://ecora.vercel.app",
 };

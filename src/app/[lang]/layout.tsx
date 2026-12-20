@@ -41,6 +41,13 @@ const csp = [
   "form-action 'none'",
 ].join("; ");
 
+const failsafe =
+  "(function(){try{if(window.top!==window.self)window.top.location=window.self.location}catch(e){}var d=document.documentElement;function f(){if(!window.__ecoraReady&&d.className.indexOf('fallback')<0)d.className+=' fallback'}" +
+  "window.addEventListener('error',function(e){if(e&&e.message)f()});setTimeout(f,6000)})()";
+const noJs =
+  ".preloader,.curtain{display:none!important}[style*=\"opacity:0\"]{opacity:1!important}" +
+  "[style*=\"translateY\"],[style*=\"scale\"]{transform:none!important}[style*=\"clip-path\"]{clip-path:none!important}";
+
 export const viewport: Viewport = { themeColor: "#2b3418" };
 
 export async function generateMetadata({ params }: LangParams): Promise<Metadata> {
@@ -65,8 +72,12 @@ export default async function RootLayout({ children, params }: { children: React
     <html lang={lang} dir={dirOf(lang)} style={colors}>
       <head>
         <meta httpEquiv="Content-Security-Policy" content={csp} />
+        {/* Betikler yüklenemez ya da eski bir tarayıcıda hata verirse sayfa açılış perdesinde takılı kalmasın:
+            birkaç saniye içinde çalışmadıysa içerik animasyonsuz gösterilir (kurallar globals.css içinde).
+            İlk satır, sitenin başka bir sayfanın içine gömülmesini (clickjacking) engeller. */}
+        <script dangerouslySetInnerHTML={{ __html: failsafe }} />
         <noscript>
-          <style>{".preloader{display:none!important}"}</style>
+          <style>{noJs}</style>
         </noscript>
       </head>
       <body>

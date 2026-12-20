@@ -210,3 +210,23 @@ h3 {
     transition: none;
   }
 }
+
+/* Yedek görünüm: betikler çalışmadıysa (layout içindeki zamanlayıcı html'e "fallback" sınıfı ekler)
+   açılış perdesi kalkar ve animasyonla gizlenmiş içerik doğrudan gösterilir. */
+html.fallback {
+  overflow: auto !important;
+}
+html.fallback .preloader,
+html.fallback .curtain {
+  display: none !important;
+}
+html.fallback [style*="opacity:0"] {
+  opacity: 1 !important;
+}
+html.fallback [style*="translateY"],
+html.fallback [style*="scale"] {
+  transform: none !important;
+}
+html.fallback [style*="clip-path"] {
+  clip-path: none !important;
+}

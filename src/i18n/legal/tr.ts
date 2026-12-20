@@ -116,7 +116,7 @@ const tr = {
       },
       {
         h: "Görseller",
-        p: ["Sitedeki fotoğraflar temsilîdir ve verilen hizmetlerin sonucunu göstermez. Fotoğrafların kaynak ve lisans bilgileri sayfa altında yer alır."],
+        p: ["Sitedeki fotoğraflar temsilîdir ve verilen hizmetlerin sonucunu göstermez. Fotoğrafların kaynak ve lisans bilgileri sayfa altında yer alır. Bazı görseller yapay zekâ ile üretilmiştir."],
       },
       {
         h: "Fikri haklar",

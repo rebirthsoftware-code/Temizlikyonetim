@@ -53,9 +53,10 @@ Fotoğraflar Wikimedia Commons'tan alınmıştır ve temsilîdir. Lisansları ge
 
 ## Yasal sayfalar ve güvenlik
 
-- İşletme bilgileri (unvan, adres, vergi dairesi/no, MERSİS, e-posta, KEP) `src/config/site.ts` içindeki `legal` alanına yazılır; dolu olan satırlar **Yasal bilgiler** sayfasında görünür.
+- İşletme bilgileri (unvan, adres, vergi dairesi/no, MERSİS, e-posta, KEP) `src/content/model.ts` içindeki `siteDefaults.legal` alanına (ya da yönetim panelinden) yazılır; dolu olan satırlar **Yasal bilgiler** sayfasında görünür.
 - Yasal metinler `src/i18n/legal/` klasöründedir. Taslaktır; yayından önce bir hukukçuya gösterin.
 - Site çerez kullanmaz, form ve üçüncü taraf betik içermez.
+- Eski telefon tarayıcıları: betikler `package.json` içindeki `browserslist` hedeflerine göre dönüştürülür, CSS katmanları düz kurallara çevrilir. Betikler hiç çalışmazsa sayfa 6 saniye sonra animasyonsuz yedek görünüme geçer (`layout.tsx` ve `globals.css`).
 - Güvenlik başlıkları (CSP, HSTS, X-Frame-Options vb.) `next.config.mjs` içindedir ve Vercel'de geçerlidir. GitHub Pages yanıt başlığı gönderemez; orada yalnızca sayfadaki `<meta>` içerik güvenlik politikası çalışır.
 
 ## Yönetim paneli (`/admin`)
@@ -76,7 +77,7 @@ Panel yalnızca Vercel'de çalışır; GitHub Pages yayını panelsiz ve koddaki
 - Marka adı, slogan, WhatsApp numarası, bölge, çalışma saatleri, Instagram, işletme (yasal) bilgileri
 - Açılış fotoğrafı, logo ve diğer site görselleri
 - Hizmetler: ekleme, silme, sıralama, gizleme, fotoğraf ve beş dilde metin
-- Tüm sayfa metinleri, sık sorulan sorular ve yasal metinler (beş dilde)
+- Tüm sayfa metinleri ve yasal metinler (beş dilde)
 - Sitenin ana renkleri
 
 Kaydedilen değişiklik birkaç saniye içinde yayına girer. Veritabanında yalnızca varsayılandan farklı alanlar tutulur; depo boşaltılırsa site koddaki içeriğe döner.

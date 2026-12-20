@@ -116,7 +116,7 @@ const en: LegalDict = {
       },
       {
         h: "Images",
-        p: ["The photographs on the site are illustrative and do not show the results of the services provided. Source and licence information for the photographs is given at the bottom of the page."],
+        p: ["The photographs on the site are illustrative and do not show the results of the services provided. Source and licence information for the photographs is given at the bottom of the page. Some images were generated with artificial intelligence."],
       },
       {
         h: "Intellectual property rights",

@@ -157,15 +157,18 @@ export default function Bubbles({ tone = "light", count = 16, leaves: leafN }: {
     };
 
     resize();
-    const ro = new ResizeObserver(resize);
-    ro.observe(canvas);
-    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
-    io.observe(canvas);
+    /* Eski tarayıcılarda bu gözlemciler yoktur; o zaman pencere boyutu dinlenir. */
+    const ro = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(resize);
+    if (ro) ro.observe(canvas);
+    else window.addEventListener("resize", resize);
+    const io = typeof IntersectionObserver === "undefined" ? null : new IntersectionObserver(([e]) => (visible = e.isIntersecting));
+    if (io) io.observe(canvas);
     if (!reduce) raf = requestAnimationFrame(tick);
     return () => {
       cancelAnimationFrame(raf);
-      ro.disconnect();
-      io.disconnect();
+      if (ro) ro.disconnect();
+      else window.removeEventListener("resize", resize);
+      if (io) io.disconnect();
     };
   }, [tone, count, leafN]);
 

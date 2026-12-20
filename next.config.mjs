@@ -31,6 +31,8 @@ const securityHeaders = [
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
+  /* Eski telefon tarayıcıları için: bu paketler de hedef tarayıcı listesine göre dönüştürülür. */
+  transpilePackages: ["motion", "framer-motion", "motion-dom", "motion-utils", "lenis"],
   images: {
     formats: ["image/avif", "image/webp"],
     unoptimized: pages,

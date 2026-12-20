@@ -8,15 +8,24 @@ import { SiteProvider, type SiteValue } from "./site-context";
 /** Yumuşak kaydırma (Lenis) ve "hareketi azalt" tercihine saygı. */
 export default function Providers({ children, value }: { children: ReactNode; value: SiteValue }) {
   useEffect(() => {
+    /* Sayfa çalıştı: layout içindeki yedek görünüm zamanlayıcısı devre dışı kalır. */
+    (window as unknown as { __ecoraReady?: boolean }).__ecoraReady = true;
+    document.documentElement.classList.remove("fallback");
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const lenis = new Lenis({ duration: 1.1, anchors: true });
-    let raf = requestAnimationFrame(function loop(t) {
-      lenis.raf(t);
-      raf = requestAnimationFrame(loop);
-    });
+    let lenis: Lenis | null = null;
+    let raf = 0;
+    try {
+      lenis = new Lenis({ duration: 1.1, anchors: true });
+      raf = requestAnimationFrame(function loop(t) {
+        lenis?.raf(t);
+        raf = requestAnimationFrame(loop);
+      });
+    } catch {
+      /* Yumuşak kaydırma çalışmazsa olağan kaydırma kalır. */
+    }
     return () => {
       cancelAnimationFrame(raf);
-      lenis.destroy();
+      lenis?.destroy();
     };
   }, []);
   return (

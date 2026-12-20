@@ -116,7 +116,7 @@ const de: LegalDict = {
       },
       {
         h: "Bilder",
-        p: ["Die Fotos auf der Website sind Symbolbilder und zeigen nicht das Ergebnis der erbrachten Dienstleistungen. Quellen- und Lizenzangaben zu den Fotos stehen am Seitenende."],
+        p: ["Die Fotos auf der Website sind Symbolbilder und zeigen nicht das Ergebnis der erbrachten Dienstleistungen. Quellen- und Lizenzangaben zu den Fotos stehen am Seitenende. Einige Bilder wurden mit künstlicher Intelligenz erzeugt."],
       },
       {
         h: "Geistiges Eigentum",
