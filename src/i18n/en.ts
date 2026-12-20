@@ -52,7 +52,7 @@ const en: Dict = {
     },
     options: {
       std: { t: "Standard Cleaning", d: "Comprehensive cleaning with professional products and methods." },
-      eco: { t: "Eco Cleaning", d: "Environmentally conscious products and a more sustainable approach to cleaning." },
+      eco: { t: "Eco Cleaning", d: "Environmentally conscious products and a chemical-free approach to cleaning." },
     },
     types: {
       eyebrow: "Cleaning options",

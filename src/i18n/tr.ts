@@ -50,7 +50,7 @@ const tr = {
     },
     options: {
       std: { t: "Standart Temizlik", d: "Profesyonel ürünler ve yöntemlerle kapsamlı temizlik." },
-      eco: { t: "Eco Temizlik", d: "Çevreye duyarlı ürünler ve daha sürdürülebilir temizlik yaklaşımı." },
+      eco: { t: "Eco Temizlik", d: "Çevreye duyarlı ürünler ve kimyasalsız temizlik yaklaşımı." },
     },
     types: {
       eyebrow: "Temizlik seçenekleri",
