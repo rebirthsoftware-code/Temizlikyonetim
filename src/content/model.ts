@@ -25,19 +25,19 @@ export type Site = typeof siteDefaults;
 export type ServiceMeta = { slug: string; photo: string | null; hidden?: boolean };
 export const defaultServices: ServiceMeta[] = [
   { slug: "home", photo: "/img/s1.jpg" },
-  { slug: "villa", photo: "/img/s2.jpg" },
-  { slug: "yacht", photo: "/img/s3.jpg" },
+  { slug: "villa", photo: "/img/villa-v2.jpg" },
+  { slug: "yacht", photo: "/img/yacht-v2.jpg" },
   { slug: "hotel", photo: "/img/s4.jpg" },
   { slug: "construction", photo: "/img/s5.jpg" },
-  { slug: "upholstery", photo: "/img/s6.jpg" },
+  { slug: "upholstery", photo: "/img/upholstery-v2.jpg" },
   { slug: "carpet", photo: "/img/s7.jpg" },
   { slug: "window", photo: null },
 ];
 
 export const defaultImages = {
   hero: "/img/hero.jpg",
-  expand: "/img/s3.jpg",
-  about: "/img/s2.jpg",
+  expand: "/img/yacht-v2.jpg",
+  about: "/img/villa-v2.jpg",
   logo: "/img/logo.png",
   logoMark: "/img/logo-mark.png",
 };
