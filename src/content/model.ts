@@ -28,11 +28,11 @@ export const defaultServices: ServiceMeta[] = [
   { slug: "home", photo: "/img/s1.jpg" },
   { slug: "yacht", photo: "/img/yacht-v2.jpg" },
   { slug: "hotel", photo: "/img/s4.jpg" },
-  { slug: "office", photo: null },
+  { slug: "office", photo: "/img/office.jpg" },
   { slug: "construction", photo: "/img/s5.jpg" },
   { slug: "upholstery", photo: "/img/upholstery-v2.jpg" },
   { slug: "carpet", photo: "/img/s7.jpg" },
-  { slug: "window", photo: null },
+  { slug: "window", photo: "/img/window.jpg" },
 ];
 
 export const defaultImages = {
