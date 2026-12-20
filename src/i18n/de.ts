@@ -48,7 +48,10 @@ const de: Dict = {
       title: "Sauberes Zuhause, grünes Leben.",
       text: "ECORA reinigt jeden Ort, an dem Sie leben und Gäste empfangen, mit Sorgfalt. Wählen Sie die professionelle Reinigung, die Sie kennen, oder die Öko-Reinigung ohne ein einziges chemisches Produkt. Unser Team arbeitet in beiden Fällen mit derselben Gründlichkeit.",
     },
-    facts: ["8 Leistungen", "Standard und Öko zur Wahl", "Kommunikation in 5 Sprachen", "Kein Formular, nur WhatsApp"],
+    options: {
+      std: { t: "Standard Cleaning", d: "Umfassende Reinigung mit professionellen Produkten und Methoden." },
+      eco: { t: "Eco Cleaning", d: "Umweltbewusste Produkte und ein nachhaltigerer Reinigungsansatz." },
+    },
     types: {
       eyebrow: "Reinigungsoptionen",
       title: "Wählen Sie die Reinigung, die zu Ihnen passt.",
@@ -100,7 +103,7 @@ const de: Dict = {
   servicesPage: {
     eyebrow: "Leistungen",
     title: "Die richtige Reinigung für jeden Ort.",
-    text: "Wir bieten acht Leistungen an, von Ihrem Zuhause bis zu Ihrer Yacht, von Ihrem Hotel bis zu Ihrem gerade fertiggestellten Bau. Jede ist als Standard- oder Öko-Reinigung möglich.",
+    text: "Wir bieten neun Leistungen an, von Ihrem Zuhause bis zu Ihrer Yacht, von Ihrem Hotel bis zu Ihrem gerade fertiggestellten Bau. Jede ist als Standard- oder Öko-Reinigung möglich.",
     includes: "Was wir machen",
     suited: "Für wen",
     typesTitle: "Standard oder Öko?",
@@ -111,7 +114,7 @@ const de: Dict = {
   services: {
     home: {
       name: "Hausreinigung",
-      short: "Regelmäßige oder einmalige Reinigung für Wohnungen und Einfamilienhäuser.",
+      short: "Regelmäßige oder einmalige professionelle Reinigung für Ihre Wohnräume, abgestimmt auf Ihren Bedarf.",
       intro:
         "Wir reinigen jeden Raum Ihres Zuhauses mit derselben Sorgfalt. Sie können eine regelmäßige Reinigung wöchentlich oder monatlich anfragen oder uns einmalig rufen, etwa vor einem Umzug oder bevor Gäste kommen.",
       includes: [
@@ -126,7 +129,7 @@ const de: Dict = {
     },
     villa: {
       name: "Villenreinigung",
-      short: "Ihre gesamte Villa mit ihren großzügigen Wohnbereichen, Terrassen und Außenanlagen.",
+      short: "Detaillierte, sorgfältige und professionelle Reinigung für Luxusvillen und freistehende Wohnhäuser.",
       intro:
         "Villen bedeuten mehr Fläche und mehr Details. Wir behandeln Innenräume, Terrassen und Außenbereiche in einem einzigen Plan und machen Ihre Villa bereit für den Saisonstart oder für Ihre Gäste.",
       includes: [
@@ -141,7 +144,7 @@ const de: Dict = {
     },
     yacht: {
       name: "Yachtreinigung",
-      short: "Reinigung Ihrer Yacht mit Deck, Kabinen und Innenflächen.",
+      short: "Professionelle Reinigung der Innen- und Außenbereiche von Yachten und Booten, geeignet für empfindliche Oberflächen.",
       intro:
         "Die Oberflächen einer Yacht sind empfindlich, und die auf See verwendeten Materialien brauchen besondere Sorgfalt. Wir reinigen Ihre Yacht vom Deck bis zu den Kabinen, vor oder nach einer Fahrt.",
       includes: [
@@ -156,7 +159,7 @@ const de: Dict = {
     },
     hotel: {
       name: "Hotelreinigung",
-      short: "Reinigung von Zimmern und Gemeinschaftsbereichen vor und während der Saison.",
+      short: "Reinigungslösungen für Hotelzimmer und Gemeinschaftsbereiche, bei denen Hygiene, Ordnung und Gästezufriedenheit im Mittelpunkt stehen.",
       intro:
         "Der erste Eindruck eines Gastes beginnt mit der Sauberkeit. Vor der Saisoneröffnung bereiten wir Ihr Haus von Grund auf vor, und während der Saison unterstützen wir Sie bei Zimmern und Gemeinschaftsbereichen.",
       includes: [
@@ -171,7 +174,7 @@ const de: Dict = {
     },
     construction: {
       name: "Bauendreinigung",
-      short: "Beseitigung von Staub, Farb- und Mörtelresten nach Renovierung und Bau.",
+      short: "Gründliche Entfernung von Staub, Rückständen und Schmutz nach Renovierung und Bau.",
       intro:
         "Wenn Bau oder Renovierung abgeschlossen sind, ist der Ort noch nicht bezugsfertig. Wir entfernen Feinstaub sowie Farb- und Mörtelreste und übergeben die Räume bezugsfertig.",
       includes: [
@@ -186,7 +189,7 @@ const de: Dict = {
     },
     upholstery: {
       name: "Polsterreinigung",
-      short: "Waschen Ihrer Sessel, Sofas und Polstermöbel.",
+      short: "Professionelle Wäsche und Tiefenreinigung für Sofas und Polstermöbel, passend zum Stoff.",
       intro:
         "Sofas werden jeden Tag benutzt, aber selten gründlich gereinigt. Wir waschen Ihre Sessel, Sofas und Polstermöbel vor Ort und reinigen sie passend zum Stoff.",
       includes: [
@@ -201,7 +204,7 @@ const de: Dict = {
     },
     carpet: {
       name: "Teppichreinigung",
-      short: "Gründliches Waschen Ihrer Teppiche.",
+      short: "Tiefenreinigung und Pflege mit Verfahren, die zur Struktur und Beschaffenheit Ihrer Teppiche passen.",
       intro:
         "Teppiche halten Staub und Schmutz zwischen ihren Fasern fest. Wir waschen Ihre Teppiche gründlich und konzentrieren uns darauf, Flecken und Gerüche zu entfernen.",
       includes: [
@@ -214,9 +217,24 @@ const de: Dict = {
       ],
       suited: "Wohnungen und Häuser, Villen, Hotels und Büros.",
     },
+    office: {
+      name: "Büroreinigung",
+      short: "Regelmäßige, hygienische und professionelle Reinigung für Arbeitsbereiche und gemeinsam genutzte Flächen.",
+      intro:
+        "Ein sauberes Büro macht für Mitarbeitende und Besucher einen Unterschied. Wir reinigen Arbeitsbereiche, Besprechungsräume und Gemeinschaftsflächen, ohne Ihren Arbeitsalltag zu stören.",
+      includes: [
+        "Schreibtische, Arbeitsflächen und Gerätebereiche",
+        "Besprechungsräume und Empfang",
+        "Küche und Pausenbereiche",
+        "Hygienische Reinigung von Toiletten und Waschbecken",
+        "Böden saugen und wischen",
+        "Türgriffe, Schalter und häufig berührte Flächen",
+      ],
+      suited: "Büros, Agenturen, Praxen und Coworking-Flächen.",
+    },
     window: {
       name: "Fensterreinigung",
-      short: "Streifenfreie Reinigung von Fenstern, Glasfassaden und Glasflächen.",
+      short: "Professionelle Reinigung von Glasflächen, großen Fenstern und schwer erreichbaren Verglasungen.",
       intro:
         "Sauberes Glas verändert das Licht und den Ausblick eines Raumes. Wir reinigen Fenster, Rahmen und Glasflächen von innen und außen, ohne Streifen und Flecken.",
       includes: [

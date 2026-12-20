@@ -8,7 +8,7 @@ import Liquid from "@/components/Liquid";
 import VelocityMarquee from "@/components/VelocityMarquee";
 import WaButton from "@/components/WaButton";
 import { Arrow } from "@/components/icons";
-import { DrawLine, Lines, Magnetic, Parallax, Reveal, ScrollWords, Stagger, StaggerItem, Unveil } from "@/components/motion";
+import { DrawLine, Lines, Magnetic, Parallax, Reveal, Stagger, StaggerItem, Unveil } from "@/components/motion";
 import { FinalCta, SectionHead } from "@/components/sections";
 
 export default async function Home({ params }: LangParams) {
@@ -83,17 +83,26 @@ export default async function Home({ params }: LangParams) {
         <Reveal y={12}>
           <p className="eyebrow">{h.intro.eyebrow}</p>
         </Reveal>
-        <ScrollWords
-          text={`${h.intro.title} ${h.intro.text}`}
-          className="mt-8 max-w-[26ch] font-display text-[clamp(30px,4.6vw,68px)] font-medium leading-[1.08] rtl:leading-[1.5] md:max-w-[30ch]"
-        />
-        <Stagger className="mt-14 grid gap-x-10 gap-y-4 border-t border-line pt-8 sm:grid-cols-2 lg:grid-cols-4">
-          {h.facts.map((f) => (
-            <StaggerItem key={f} className="flex items-center gap-3 text-[15px] text-muted">
-              <span className="h-1.5 w-1.5 flex-none rounded-full bg-gold" />
-              {f}
-            </StaggerItem>
-          ))}
+        <Reveal y={16}>
+          <p className="mt-8 max-w-[26ch] font-display text-[clamp(30px,4.6vw,68px)] font-medium leading-[1.08] rtl:leading-[1.5] md:max-w-[30ch]">
+            {h.intro.title} {h.intro.text}
+          </p>
+        </Reveal>
+        <Stagger className="mt-14 grid gap-x-16 gap-y-10 border-t border-line pt-10 sm:grid-cols-2">
+          <StaggerItem>
+            <h3 className="font-display text-[clamp(26px,2.6vw,38px)] font-medium leading-tight">{h.options.std.t}</h3>
+            <p className="mt-3 max-w-[38ch] text-[16px] leading-relaxed text-muted">{h.options.std.d}</p>
+          </StaggerItem>
+          <StaggerItem>
+            <h3 className="flex items-center gap-3 font-display text-[clamp(26px,2.6vw,38px)] font-medium leading-tight">
+              {h.options.eco.t}
+              <svg viewBox="0 0 24 24" aria-hidden className="h-[0.8em] w-[0.8em] flex-none text-olive" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M20 4C10 4 5 9 5 15c0 1.6.5 3 1.2 4C13 19 20 14 20 4z" fill="currentColor" fillOpacity=".18" />
+                <path d="M4 20c2.5-5 6.5-9 12-12" />
+              </svg>
+            </h3>
+            <p className="mt-3 max-w-[38ch] text-[16px] leading-relaxed text-muted">{h.options.eco.d}</p>
+          </StaggerItem>
         </Stagger>
       </section>
 

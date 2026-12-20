@@ -46,7 +46,10 @@ const tr = {
       title: "Temiz ev, yeşil yaşam.",
       text: "ECORA, yaşadığınız ve ağırladığınız her mekânı özenle temizler. İster alışık olduğunuz profesyonel temizliği, ister tek bir kimyasal ürün kullanılmayan Eco temizliği seçin; ekibimiz aynı titizlikle çalışır.",
     },
-    facts: ["8 hizmet", "Standart ve Eco seçenekleri", "5 dilde iletişim", "Form yok, yalnızca WhatsApp"],
+    options: {
+      std: { t: "Standard Cleaning", d: "Profesyonel ürünler ve yöntemlerle kapsamlı temizlik." },
+      eco: { t: "Eco Cleaning", d: "Çevreye duyarlı ürünler ve daha sürdürülebilir temizlik yaklaşımı." },
+    },
     types: {
       eyebrow: "Temizlik seçenekleri",
       title: "Size uygun temizliği seçin.",
@@ -98,7 +101,7 @@ const tr = {
   servicesPage: {
     eyebrow: "Hizmetler",
     title: "Her mekân için doğru temizlik.",
-    text: "Evinizden yatınıza, otelinizden yeni biten inşaatınıza kadar sekiz hizmet sunuyoruz. Her biri Standart ya da Eco seçeneğiyle yapılabilir.",
+    text: "Evinizden yatınıza, otelinizden yeni biten inşaatınıza kadar dokuz hizmet sunuyoruz. Her biri Standart ya da Eco seçeneğiyle yapılabilir.",
     includes: "Neler yapılır",
     suited: "Kimler için",
     typesTitle: "Standart mı, Eco mu?",
@@ -109,7 +112,7 @@ const tr = {
   services: {
     home: {
       name: "Ev temizliği",
-      short: "Daire ve müstakil evler için düzenli ya da tek seferlik temizlik.",
+      short: "Günlük yaşam alanları için düzenli veya tek seferlik, ihtiyaçlarınıza özel profesyonel temizlik.",
       intro:
         "Evinizin her odasını aynı özenle temizleriz. Haftalık ya da aylık düzenli temizlik isteyebilir, taşınma öncesi ya da misafir öncesi gibi durumlar için tek seferlik de çağırabilirsiniz.",
       includes: [
@@ -124,7 +127,7 @@ const tr = {
     },
     villa: {
       name: "Villa temizliği",
-      short: "Geniş yaşam alanları, terasları ve dış mekânlarıyla villanızın tamamı.",
+      short: "Lüks villalar ve müstakil yaşam alanları için detaylı, özenli ve profesyonel temizlik hizmeti.",
       intro:
         "Villalar daha fazla alan ve daha fazla ayrıntı demektir. İç mekânları, terasları ve dış alanları tek bir plan içinde ele alır, sezon açılışı ya da misafir öncesi için villanızı hazır hale getiririz.",
       includes: [
@@ -139,7 +142,7 @@ const tr = {
     },
     yacht: {
       name: "Yat temizliği",
-      short: "Güverte, kabinler ve iç yüzeyleriyle yatınızın temizliği.",
+      short: "Yat ve teknelerin iç ve dış yaşam alanlarına özel, hassas yüzeylere uygun profesyonel temizlik.",
       intro:
         "Bir yatın yüzeyleri hassastır ve denizde kullanılan malzemeler ayrı özen ister. Güverteden kabinlere kadar yatınızı sefer öncesinde ya da sonrasında temizleriz.",
       includes: [
@@ -154,7 +157,7 @@ const tr = {
     },
     hotel: {
       name: "Otel temizliği",
-      short: "Odalar ve ortak alanlar için sezon öncesi ve sezon içi temizlik.",
+      short: "Otel odaları ve ortak alanlar için hijyen, düzen ve misafir memnuniyetini ön planda tutan temizlik çözümleri.",
       intro:
         "Misafirin ilk izlenimi temizlikle başlar. Sezon açılışından önce tesisinizi baştan sona hazırlar, sezon içinde de odalar ve ortak alanlar için destek veririz.",
       includes: [
@@ -169,7 +172,7 @@ const tr = {
     },
     construction: {
       name: "İnşaat sonrası temizlik",
-      short: "Tadilat ve inşaat sonrası toz, boya ve harç kalıntılarının temizliği.",
+      short: "Tadilat ve inşaat sonrasında oluşan toz, kalıntı ve kirlerin detaylı şekilde temizlenmesi.",
       intro:
         "İnşaat ya da tadilat bittiğinde mekân henüz yaşamaya hazır değildir. İnce tozu, boya ve harç kalıntılarını temizler, mekânı taşınmaya hazır halde teslim ederiz.",
       includes: [
@@ -184,7 +187,7 @@ const tr = {
     },
     upholstery: {
       name: "Koltuk yıkama",
-      short: "Koltuk, kanepe ve döşemeli mobilyalarınızın yıkanması.",
+      short: "Koltuk ve döşemeli mobilyalar için kumaş yapısına uygun profesyonel yıkama ve derinlemesine temizlik.",
       intro:
         "Koltuklar her gün kullanılır, ama nadiren derinlemesine temizlenir. Koltuk, kanepe ve döşemeli mobilyalarınızı yerinde yıkar, kumaşına uygun şekilde temizleriz.",
       includes: [
@@ -199,7 +202,7 @@ const tr = {
     },
     carpet: {
       name: "Halı yıkama",
-      short: "Halılarınızın derinlemesine yıkanması.",
+      short: "Halıların dokusuna ve özelliklerine uygun yöntemlerle derinlemesine temizlik ve bakım.",
       intro:
         "Halılar tozu ve kiri liflerinin arasında tutar. Halılarınızı derinlemesine yıkar, lekeleri ve kokuyu gidermeye odaklanırız.",
       includes: [
@@ -212,9 +215,24 @@ const tr = {
       ],
       suited: "Evler, villalar, oteller ve ofisler.",
     },
+    office: {
+      name: "Ofis temizliği",
+      short: "Çalışma alanları ve ortak kullanım noktaları için düzenli, hijyenik ve profesyonel temizlik.",
+      intro:
+        "Temiz bir ofis, hem çalışanlar hem de ziyaretçiler için fark yaratır. Çalışma alanlarını, toplantı odalarını ve ortak kullanım noktalarını mesai düzeninizi aksatmadan temizleriz.",
+      includes: [
+        "Masalar, çalışma yüzeyleri ve ekipman çevresi",
+        "Toplantı odaları ve karşılama alanı",
+        "Mutfak ve dinlenme alanları",
+        "Tuvalet ve lavaboların hijyenik temizliği",
+        "Zeminlerin süpürülmesi ve silinmesi",
+        "Kapı kolları, düğmeler ve sık dokunulan yüzeyler",
+      ],
+      suited: "Ofisler, ajanslar, muayenehaneler ve ortak çalışma alanları.",
+    },
     window: {
       name: "Cam temizliği",
-      short: "Pencere, cam cephe ve cam yüzeylerin iz bırakmadan temizliği.",
+      short: "Cam yüzeyler, geniş pencereler ve ulaşılması zor cam alanlar için profesyonel temizlik hizmeti.",
       intro:
         "Temiz cam, mekânın ışığını ve manzarasını değiştirir. Pencereleri, doğramaları ve cam yüzeyleri içten ve dıştan, iz ve leke bırakmadan temizleriz.",
       includes: [

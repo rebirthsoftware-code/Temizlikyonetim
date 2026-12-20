@@ -24,10 +24,11 @@ export type Site = typeof siteDefaults;
 
 export type ServiceMeta = { slug: string; photo: string | null; hidden?: boolean };
 export const defaultServices: ServiceMeta[] = [
-  { slug: "home", photo: "/img/s1.jpg" },
   { slug: "villa", photo: "/img/villa-v2.jpg" },
+  { slug: "home", photo: "/img/s1.jpg" },
   { slug: "yacht", photo: "/img/yacht-v2.jpg" },
   { slug: "hotel", photo: "/img/s4.jpg" },
+  { slug: "office", photo: null },
   { slug: "construction", photo: "/img/s5.jpg" },
   { slug: "upholstery", photo: "/img/upholstery-v2.jpg" },
   { slug: "carpet", photo: "/img/s7.jpg" },

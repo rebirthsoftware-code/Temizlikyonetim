@@ -31,6 +31,7 @@ const paths: Record<string, string> = {
   construction: "M4 4h13v5H4zM17 6.5h3V12h-8v3M10.5 15h3v6h-3z",
   upholstery: "M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3zM6 18v2M18 18v2",
   carpet: "M6 5h12v14H6zM9 8h6v8H9zM8 3v2M12 3v2M16 3v2M8 19v2M12 19v2M16 19v2",
+  office: "M4 21V4h10v17M14 9h6v12M2 21h20M7.5 8h3M7.5 12h3M7.5 16h3M17 13v0M17 17v0",
   window: "M4 3h16v18H4zM12 3v18M4 12h16M6.5 8.5l2.5-2.5M14.5 9.5l3-3M15 17.5l2-2",
 };
 

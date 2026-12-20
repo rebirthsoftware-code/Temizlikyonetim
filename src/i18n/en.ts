@@ -48,7 +48,10 @@ const en: Dict = {
       title: "Clean home, green living.",
       text: "ECORA cleans every place where you live and host with care. Choose the professional cleaning you know, or Eco cleaning with not a single chemical product. Our team works with the same attention either way.",
     },
-    facts: ["8 services", "Standard and Eco options", "Communication in 5 languages", "No forms, only WhatsApp"],
+    options: {
+      std: { t: "Standard Cleaning", d: "Comprehensive cleaning with professional products and methods." },
+      eco: { t: "Eco Cleaning", d: "Environmentally conscious products and a more sustainable approach to cleaning." },
+    },
     types: {
       eyebrow: "Cleaning options",
       title: "Choose the cleaning that suits you.",
@@ -100,7 +103,7 @@ const en: Dict = {
   servicesPage: {
     eyebrow: "Services",
     title: "The right cleaning for every space.",
-    text: "We offer eight services, from your home to your yacht and from your hotel to your newly finished building. Each one can be done as Standard or Eco.",
+    text: "We offer nine services, from your home to your yacht and from your hotel to your newly finished building. Each one can be done as Standard or Eco.",
     includes: "What we do",
     suited: "Who it is for",
     typesTitle: "Standard or Eco?",
@@ -111,7 +114,7 @@ const en: Dict = {
   services: {
     home: {
       name: "Home cleaning",
-      short: "Regular or one-off cleaning for apartments and houses.",
+      short: "Regular or one-off professional cleaning for everyday living spaces, tailored to your needs.",
       intro:
         "We clean every room of your home with the same care. You can ask for regular weekly or monthly cleaning, or call us for a one-off clean, for example before a move or before guests arrive.",
       includes: [
@@ -126,7 +129,7 @@ const en: Dict = {
     },
     villa: {
       name: "Villa cleaning",
-      short: "Your whole villa, with its spacious living areas, terraces and outdoor spaces.",
+      short: "Detailed, careful and professional cleaning for luxury villas and detached living spaces.",
       intro:
         "Villas mean more space and more detail. We cover the interiors, terraces and outdoor areas in a single plan and get your villa ready for the start of the season or for your guests.",
       includes: [
@@ -141,7 +144,7 @@ const en: Dict = {
     },
     yacht: {
       name: "Yacht cleaning",
-      short: "Cleaning of your yacht, including the deck, cabins and interior surfaces.",
+      short: "Professional cleaning for the interior and exterior living areas of yachts and boats, suited to delicate surfaces.",
       intro:
         "A yacht's surfaces are delicate, and marine materials need special care. We clean your yacht from deck to cabins, before or after a trip.",
       includes: [
@@ -156,7 +159,7 @@ const en: Dict = {
     },
     hotel: {
       name: "Hotel cleaning",
-      short: "Pre-season and in-season cleaning for rooms and common areas.",
+      short: "Cleaning solutions for hotel rooms and common areas that put hygiene, order and guest satisfaction first.",
       intro:
         "A guest's first impression starts with cleanliness. We prepare your property from top to bottom before the season opens and support you with rooms and common areas during the season.",
       includes: [
@@ -171,7 +174,7 @@ const en: Dict = {
     },
     construction: {
       name: "Post-construction cleaning",
-      short: "Cleaning of dust, paint and mortar residue after renovation and construction.",
+      short: "Thorough removal of the dust, residue and dirt left after renovation and construction.",
       intro:
         "When construction or renovation ends, the space is not yet ready to live in. We remove the fine dust and the paint and mortar residue, and hand the space over ready to move in.",
       includes: [
@@ -186,7 +189,7 @@ const en: Dict = {
     },
     upholstery: {
       name: "Upholstery cleaning",
-      short: "Washing of your armchairs, sofas and upholstered furniture.",
+      short: "Professional washing and deep cleaning for sofas and upholstered furniture, suited to the fabric.",
       intro:
         "Sofas are used every day but rarely cleaned in depth. We wash your armchairs, sofas and upholstered furniture on site and clean them in a way that suits the fabric.",
       includes: [
@@ -201,7 +204,7 @@ const en: Dict = {
     },
     carpet: {
       name: "Carpet cleaning",
-      short: "Deep washing of your carpets.",
+      short: "Deep cleaning and care with methods suited to the texture and characteristics of your carpets.",
       intro:
         "Carpets hold dust and dirt between their fibres. We wash your carpets in depth and focus on removing stains and odours.",
       includes: [
@@ -214,9 +217,24 @@ const en: Dict = {
       ],
       suited: "Homes, villas, hotels and offices.",
     },
+    office: {
+      name: "Office cleaning",
+      short: "Regular, hygienic and professional cleaning for workspaces and shared areas.",
+      intro:
+        "A clean office makes a difference for both staff and visitors. We clean workspaces, meeting rooms and shared areas without disrupting your working day.",
+      includes: [
+        "Desks, work surfaces and around equipment",
+        "Meeting rooms and reception area",
+        "Kitchen and break areas",
+        "Hygienic cleaning of toilets and washbasins",
+        "Floors vacuumed and mopped",
+        "Door handles, switches and frequently touched surfaces",
+      ],
+      suited: "Offices, agencies, practices and co-working spaces.",
+    },
     window: {
       name: "Window cleaning",
-      short: "Streak-free cleaning of windows, glass façades and glass surfaces.",
+      short: "Professional cleaning for glass surfaces, large windows and hard-to-reach glazing.",
       intro:
         "Clean glass changes the light and the view of a space. We clean windows, frames and glass surfaces inside and out, leaving no streaks or marks.",
       includes: [
