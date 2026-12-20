@@ -200,7 +200,7 @@ const en: Dict = {
     upholstery: {
       name: "Upholstery cleaning",
       short: "Professional washing and deep cleaning for sofas and upholstered furniture, suited to the fabric.",
-      lead: "",
+      lead: "With everyday use, sofas and upholstered furniture can gather dust, dirt and stains over time. With cleaning methods suited to the fabric and the piece itself, ECORA helps your sofas look cleaner, fresher and better cared for.",
       intro:
         "Sofas are used every day but rarely cleaned in depth. We wash your armchairs, sofas and upholstered furniture on site and clean them in a way that suits the fabric.",
       includes: [

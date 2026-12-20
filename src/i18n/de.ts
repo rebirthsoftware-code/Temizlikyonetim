@@ -200,7 +200,7 @@ const de: Dict = {
     upholstery: {
       name: "Polsterreinigung",
       short: "Professionelle Wäsche und Tiefenreinigung für Sofas und Polstermöbel, passend zum Stoff.",
-      lead: "",
+      lead: "Sofas und Polstermöbel können im täglichen Gebrauch mit der Zeit Staub, Schmutz und Flecken aufnehmen. Mit Reinigungsverfahren, die zum Stoff und zum jeweiligen Möbelstück passen, hilft ECORA, dass Ihre Polster sauberer, frischer und gepflegter aussehen.",
       intro:
         "Sofas werden jeden Tag benutzt, aber selten gründlich gereinigt. Wir waschen Ihre Sessel, Sofas und Polstermöbel vor Ort und reinigen sie passend zum Stoff.",
       includes: [

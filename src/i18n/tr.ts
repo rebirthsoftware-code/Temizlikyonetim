@@ -198,7 +198,7 @@ const tr = {
     upholstery: {
       name: "Koltuk yıkama",
       short: "Koltuk ve döşemeli mobilyalar için kumaş yapısına uygun profesyonel yıkama ve derinlemesine temizlik.",
-      lead: "",
+      lead: "Koltuklar ve döşemeli mobilyalar günlük kullanımda zamanla toz, kir ve lekeleri bünyesinde biriktirebilir. ECORA, kumaşın yapısına ve ürünün özelliklerine uygun temizlik yöntemleriyle koltuklarınızın daha temiz, ferah ve bakımlı görünmesine yardımcı olur.",
       intro:
         "Koltuklar her gün kullanılır, ama nadiren derinlemesine temizlenir. Koltuk, kanepe ve döşemeli mobilyalarınızı yerinde yıkar, kumaşına uygun şekilde temizleriz.",
       includes: [
