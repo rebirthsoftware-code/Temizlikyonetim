@@ -79,7 +79,7 @@ export default async function About({ params }: LangParams) {
         </Stagger>
       </section>
 
-      <FinalCta title={d.home.final.title} sub={d.home.final.sub} cta={d.common.whatsapp} message={d.wa.general} />
+      <FinalCta title={d.home.final.title} sub={d.home.final.sub} cta={d.home.final.cta} message={d.wa.general} />
     </>
   );
 }

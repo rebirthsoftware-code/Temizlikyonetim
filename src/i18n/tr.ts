@@ -89,8 +89,9 @@ const tr = {
       more: "Süreci ayrıntılı görün",
     },
     final: {
-      title: "Yazın, gerisini biz halledelim.",
-      sub: "Sorularınız ve teklif için bize WhatsApp'tan ulaşın.",
+      title: "Yaşam alanlarınıza hak ettiği özeni gösterelim",
+      sub: "İhtiyaçlarınıza uygun temizlik çözümlerimiz hakkında bilgi alın. Size en uygun hizmeti birlikte planlayalım.",
+      cta: "WhatsApp ile iletişime geçin",
     },
   },
   steps: [
@@ -113,6 +114,7 @@ const tr = {
     home: {
       name: "Ev temizliği",
       short: "Günlük yaşam alanları için düzenli veya tek seferlik, ihtiyaçlarınıza özel profesyonel temizlik.",
+      lead: "",
       intro:
         "Evinizin her odasını aynı özenle temizleriz. Haftalık ya da aylık düzenli temizlik isteyebilir, taşınma öncesi ya da misafir öncesi gibi durumlar için tek seferlik de çağırabilirsiniz.",
       includes: [
@@ -128,6 +130,7 @@ const tr = {
     villa: {
       name: "Villa temizliği",
       short: "Lüks villalar ve müstakil yaşam alanları için detaylı, özenli ve profesyonel temizlik hizmeti.",
+      lead: "Villa ve geniş yaşam alanları için kapsamlı temizlik çözümleri sunar. İhtiyaçlarınıza özel planlama ve profesyonel uygulamalarla yaşam alanlarınızı özenle temizliyoruz.",
       intro:
         "Villalar daha fazla alan ve daha fazla ayrıntı demektir. İç mekânları, terasları ve dış alanları tek bir plan içinde ele alır, sezon açılışı ya da misafir öncesi için villanızı hazır hale getiririz.",
       includes: [
@@ -143,6 +146,7 @@ const tr = {
     yacht: {
       name: "Yat temizliği",
       short: "Yat ve teknelerin iç ve dış yaşam alanlarına özel, hassas yüzeylere uygun profesyonel temizlik.",
+      lead: "",
       intro:
         "Bir yatın yüzeyleri hassastır ve denizde kullanılan malzemeler ayrı özen ister. Güverteden kabinlere kadar yatınızı sefer öncesinde ya da sonrasında temizleriz.",
       includes: [
@@ -158,6 +162,7 @@ const tr = {
     hotel: {
       name: "Otel temizliği",
       short: "Otel odaları ve ortak alanlar için hijyen, düzen ve misafir memnuniyetini ön planda tutan temizlik çözümleri.",
+      lead: "",
       intro:
         "Misafirin ilk izlenimi temizlikle başlar. Sezon açılışından önce tesisinizi baştan sona hazırlar, sezon içinde de odalar ve ortak alanlar için destek veririz.",
       includes: [
@@ -173,6 +178,7 @@ const tr = {
     construction: {
       name: "İnşaat sonrası temizlik",
       short: "Tadilat ve inşaat sonrasında oluşan toz, kalıntı ve kirlerin detaylı şekilde temizlenmesi.",
+      lead: "",
       intro:
         "İnşaat ya da tadilat bittiğinde mekân henüz yaşamaya hazır değildir. İnce tozu, boya ve harç kalıntılarını temizler, mekânı taşınmaya hazır halde teslim ederiz.",
       includes: [
@@ -188,6 +194,7 @@ const tr = {
     upholstery: {
       name: "Koltuk yıkama",
       short: "Koltuk ve döşemeli mobilyalar için kumaş yapısına uygun profesyonel yıkama ve derinlemesine temizlik.",
+      lead: "",
       intro:
         "Koltuklar her gün kullanılır, ama nadiren derinlemesine temizlenir. Koltuk, kanepe ve döşemeli mobilyalarınızı yerinde yıkar, kumaşına uygun şekilde temizleriz.",
       includes: [
@@ -203,6 +210,7 @@ const tr = {
     carpet: {
       name: "Halı yıkama",
       short: "Halıların dokusuna ve özelliklerine uygun yöntemlerle derinlemesine temizlik ve bakım.",
+      lead: "",
       intro:
         "Halılar tozu ve kiri liflerinin arasında tutar. Halılarınızı derinlemesine yıkar, lekeleri ve kokuyu gidermeye odaklanırız.",
       includes: [
@@ -218,6 +226,7 @@ const tr = {
     office: {
       name: "Ofis temizliği",
       short: "Çalışma alanları ve ortak kullanım noktaları için düzenli, hijyenik ve profesyonel temizlik.",
+      lead: "",
       intro:
         "Temiz bir ofis, hem çalışanlar hem de ziyaretçiler için fark yaratır. Çalışma alanlarını, toplantı odalarını ve ortak kullanım noktalarını mesai düzeninizi aksatmadan temizleriz.",
       includes: [
@@ -233,6 +242,7 @@ const tr = {
     window: {
       name: "Cam temizliği",
       short: "Cam yüzeyler, geniş pencereler ve ulaşılması zor cam alanlar için profesyonel temizlik hizmeti.",
+      lead: "",
       intro:
         "Temiz cam, mekânın ışığını ve manzarasını değiştirir. Pencereleri, doğramaları ve cam yüzeyleri içten ve dıştan, iz ve leke bırakmadan temizleriz.",
       includes: [

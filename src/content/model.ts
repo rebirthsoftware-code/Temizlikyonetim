@@ -66,7 +66,7 @@ export type Overrides = {
   legal?: Partial<Record<Locale, Record<string, unknown>>>;
 };
 
-export const blankService = { name: "", short: "", intro: "", includes: [] as string[], suited: "" };
+export const blankService = { name: "", short: "", lead: "", intro: "", includes: [] as string[], suited: "" };
 
 const BLOB_HOST = /^[a-z0-9-]+\.public\.blob\.vercel-storage\.com$/;
 export const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;

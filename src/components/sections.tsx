@@ -28,22 +28,22 @@ export function PageHero({ eyebrow, title, text, children }: { eyebrow: string; 
   );
 }
 
-/** Her sayfanın sonundaki koyu çağrı bölümü. */
+/** Her sayfanın sonundaki çağrı bölümü. */
 export function FinalCta({ title, sub, cta, message }: { title: string; sub: string; cta: string; message: string }) {
   return (
-    <section className="on-dark relative overflow-hidden bg-deep text-paper">
-      <Liquid tone="dark" />
-      <Bubbles tone="dark" count={14} />
+    <section className="relative overflow-hidden border-t border-line">
+      <Liquid />
+      <Bubbles count={6} />
       <div className="wrap relative grid justify-items-center gap-8 py-24 text-center md:py-36">
-        <h2 className="max-w-[14ch] text-[clamp(44px,8.5vw,120px)]">
+        <h2 className="max-w-[18ch] text-[clamp(36px,6vw,84px)] leading-[1.02] rtl:leading-[1.35]">
           <Lines lines={[title]} onView />
         </h2>
         <Reveal delay={0.2}>
-          <p className="max-w-[44ch] text-lg text-sage/90">{sub}</p>
+          <p className="max-w-[46ch] text-lg text-muted">{sub}</p>
         </Reveal>
         <Reveal delay={0.3}>
           <Magnetic>
-            <WaButton message={message} variant="light" className="!min-h-16 !px-10 !text-base">
+            <WaButton message={message} className="!min-h-16 !px-10 !text-base">
               {cta}
             </WaButton>
           </Magnetic>

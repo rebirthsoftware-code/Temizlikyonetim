@@ -50,7 +50,7 @@ export default async function Service({ params }: Props) {
             <Lines lines={[s.name]} delay={0.1} />
           </h1>
           <Reveal delay={0.35}>
-            <p className="mt-7 max-w-[52ch] text-lg text-muted md:text-xl">{s.short}</p>
+            <p className="mt-7 max-w-[52ch] text-lg text-muted md:text-xl">{s.lead || s.short}</p>
           </Reveal>
         </div>
         <div className="wrap relative mt-12 md:mt-16">

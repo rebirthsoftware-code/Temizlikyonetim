@@ -91,8 +91,9 @@ const en: Dict = {
       more: "See the process in detail",
     },
     final: {
-      title: "Message us and we'll take care of the rest.",
-      sub: "Reach us on WhatsApp for your questions and a quote.",
+      title: "Let us give your living spaces the care they deserve",
+      sub: "Find out about the cleaning solutions that fit your needs. Let's plan the right service for you together.",
+      cta: "Get in touch on WhatsApp",
     },
   },
   steps: [
@@ -115,6 +116,7 @@ const en: Dict = {
     home: {
       name: "Home cleaning",
       short: "Regular or one-off professional cleaning for everyday living spaces, tailored to your needs.",
+      lead: "",
       intro:
         "We clean every room of your home with the same care. You can ask for regular weekly or monthly cleaning, or call us for a one-off clean, for example before a move or before guests arrive.",
       includes: [
@@ -130,6 +132,7 @@ const en: Dict = {
     villa: {
       name: "Villa cleaning",
       short: "Detailed, careful and professional cleaning for luxury villas and detached living spaces.",
+      lead: "Comprehensive cleaning solutions for villas and spacious living areas. With planning tailored to your needs and professional methods, we clean your living spaces with care.",
       intro:
         "Villas mean more space and more detail. We cover the interiors, terraces and outdoor areas in a single plan and get your villa ready for the start of the season or for your guests.",
       includes: [
@@ -145,6 +148,7 @@ const en: Dict = {
     yacht: {
       name: "Yacht cleaning",
       short: "Professional cleaning for the interior and exterior living areas of yachts and boats, suited to delicate surfaces.",
+      lead: "",
       intro:
         "A yacht's surfaces are delicate, and marine materials need special care. We clean your yacht from deck to cabins, before or after a trip.",
       includes: [
@@ -160,6 +164,7 @@ const en: Dict = {
     hotel: {
       name: "Hotel cleaning",
       short: "Cleaning solutions for hotel rooms and common areas that put hygiene, order and guest satisfaction first.",
+      lead: "",
       intro:
         "A guest's first impression starts with cleanliness. We prepare your property from top to bottom before the season opens and support you with rooms and common areas during the season.",
       includes: [
@@ -175,6 +180,7 @@ const en: Dict = {
     construction: {
       name: "Post-construction cleaning",
       short: "Thorough removal of the dust, residue and dirt left after renovation and construction.",
+      lead: "",
       intro:
         "When construction or renovation ends, the space is not yet ready to live in. We remove the fine dust and the paint and mortar residue, and hand the space over ready to move in.",
       includes: [
@@ -190,6 +196,7 @@ const en: Dict = {
     upholstery: {
       name: "Upholstery cleaning",
       short: "Professional washing and deep cleaning for sofas and upholstered furniture, suited to the fabric.",
+      lead: "",
       intro:
         "Sofas are used every day but rarely cleaned in depth. We wash your armchairs, sofas and upholstered furniture on site and clean them in a way that suits the fabric.",
       includes: [
@@ -205,6 +212,7 @@ const en: Dict = {
     carpet: {
       name: "Carpet cleaning",
       short: "Deep cleaning and care with methods suited to the texture and characteristics of your carpets.",
+      lead: "",
       intro:
         "Carpets hold dust and dirt between their fibres. We wash your carpets in depth and focus on removing stains and odours.",
       includes: [
@@ -220,6 +228,7 @@ const en: Dict = {
     office: {
       name: "Office cleaning",
       short: "Regular, hygienic and professional cleaning for workspaces and shared areas.",
+      lead: "",
       intro:
         "A clean office makes a difference for both staff and visitors. We clean workspaces, meeting rooms and shared areas without disrupting your working day.",
       includes: [
@@ -235,6 +244,7 @@ const en: Dict = {
     window: {
       name: "Window cleaning",
       short: "Professional cleaning for glass surfaces, large windows and hard-to-reach glazing.",
+      lead: "",
       intro:
         "Clean glass changes the light and the view of a space. We clean windows, frames and glass surfaces inside and out, leaving no streaks or marks.",
       includes: [

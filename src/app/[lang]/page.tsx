@@ -2,14 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { load, type LangParams } from "@/lib/page";
 import Bubbles from "@/components/Bubbles";
-import Expand from "@/components/Expand";
 import Gallery from "@/components/Gallery";
 import Liquid from "@/components/Liquid";
 import VelocityMarquee from "@/components/VelocityMarquee";
 import WaButton from "@/components/WaButton";
 import { Arrow } from "@/components/icons";
-import { DrawLine, Lines, Magnetic, Parallax, Reveal, Stagger, StaggerItem, Unveil } from "@/components/motion";
-import { FinalCta, SectionHead } from "@/components/sections";
+import { Lines, Magnetic, Parallax, Reveal, Stagger, StaggerItem, Unveil } from "@/components/motion";
+import { FinalCta } from "@/components/sections";
 
 export default async function Home({ params }: LangParams) {
   const { lang, d, site, images, services } = await load(params);
@@ -131,58 +130,7 @@ export default async function Home({ params }: LangParams) {
         }
       />
 
-      {/* Büyüyen pencere */}
-      <Expand src={images.expand} kicker={h.intro.eyebrow} title={h.intro.title} />
-
-      {/* Neden ECORA: üst üste binen kartlar */}
-      <section className="wrap py-24 md:py-36">
-        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-          <div className="lg:sticky lg:top-32 lg:self-start">
-            <SectionHead eyebrow={h.why.eyebrow} title={h.why.title} />
-          </div>
-          <div className="grid gap-6">
-            {h.why.items.map((it, i) => (
-              <article
-                key={it.t}
-                style={{ top: `calc(96px + ${i * 22}px)` }}
-                className={`sticky grid min-h-[300px] content-between gap-10 rounded-[28px] border p-8 shadow-[0_-12px_40px_rgba(31,36,22,.06)] md:p-12 ${
-                  i % 2 ? "border-line bg-cream" : "border-sage bg-sage"
-                }`}
-              >
-                <span className="font-display text-[96px] leading-[0.8] text-gold">0{i + 1}</span>
-                <div>
-                  <h3 className="text-[clamp(30px,3.4vw,46px)]">{it.t}</h3>
-                  <p className="mt-3 max-w-[46ch] text-muted">{it.d}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Nasıl çalışır */}
-      <section className="bg-cream py-24 md:py-36">
-        <div className="wrap">
-          <SectionHead eyebrow={h.process.eyebrow} title={h.process.title} />
-          <DrawLine className="mt-14 h-px w-full bg-line" />
-          <Stagger className="grid gap-10 pt-10 md:grid-cols-3">
-            {d.steps.map((s, i) => (
-              <StaggerItem key={s.t}>
-                <span className="font-display text-[88px] leading-none text-olive">{i + 1}</span>
-                <h3 className="mt-3 text-[30px]">{s.t}</h3>
-                <p className="mt-3 max-w-[34ch] text-muted">{s.d}</p>
-              </StaggerItem>
-            ))}
-          </Stagger>
-          <Reveal className="mt-12">
-            <Link href={`/${lang}/process`} className="link-line inline-flex items-center gap-2 font-medium">
-              {h.process.more} <Arrow className="h-4 w-4" />
-            </Link>
-          </Reveal>
-        </div>
-      </section>
-
-      <FinalCta title={h.final.title} sub={h.final.sub} cta={d.common.whatsapp} message={d.wa.general} />
+      <FinalCta title={h.final.title} sub={h.final.sub} cta={h.final.cta} message={d.wa.general} />
     </>
   );
 }
