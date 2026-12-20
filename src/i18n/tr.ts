@@ -214,7 +214,7 @@ const tr = {
     carpet: {
       name: "Halı yıkama",
       short: "Halıların dokusuna ve özelliklerine uygun yöntemlerle derinlemesine temizlik ve bakım.",
-      lead: "",
+      lead: "Halılar, yaşam alanlarının atmosferini tamamlayan önemli detaylardır. Günlük kullanımda zamanla toz, kir ve lekeleri bünyesinde biriktirebilir. ECORA, halının türünü, dokusunu ve ihtiyaçlarını dikkate alarak uygun temizlik yöntemleri uygular.",
       intro:
         "Halılar tozu ve kiri liflerinin arasında tutar. Halılarınızı derinlemesine yıkar, lekeleri ve kokuyu gidermeye odaklanırız.",
       includes: [
@@ -246,7 +246,7 @@ const tr = {
     window: {
       name: "Cam temizliği",
       short: "Cam yüzeyler, geniş pencereler ve ulaşılması zor cam alanlar için profesyonel temizlik hizmeti.",
-      lead: "",
+      lead: "Cam yüzeyler, yaşam alanlarının görünümünü ve ferahlığını doğrudan etkiler. Deniz tuzu, toz, yağmur izleri ve çevresel etkenler zamanla camlarda kir ve lekelerin oluşmasına neden olabilir. ECORA, camın yapısına ve bulunduğu alanın özelliklerine uygun ekipman ve temizlik yöntemleriyle berrak, iz bırakmayan bir görünüm elde etmeyi hedefler.",
       intro:
         "Temiz cam, mekânın ışığını ve manzarasını değiştirir. Pencereleri, doğramaları ve cam yüzeyleri içten ve dıştan, iz ve leke bırakmadan temizleriz.",
       includes: [

@@ -216,7 +216,7 @@ const en: Dict = {
     carpet: {
       name: "Carpet cleaning",
       short: "Deep cleaning and care with methods suited to the texture and characteristics of your carpets.",
-      lead: "",
+      lead: "Carpets are important details that complete the atmosphere of a living space. With everyday use they can gather dust, dirt and stains over time. ECORA applies suitable cleaning methods, taking into account the type, texture and needs of each carpet.",
       intro:
         "Carpets hold dust and dirt between their fibres. We wash your carpets in depth and focus on removing stains and odours.",
       includes: [
@@ -248,7 +248,7 @@ const en: Dict = {
     window: {
       name: "Window cleaning",
       short: "Professional cleaning for glass surfaces, large windows and hard-to-reach glazing.",
-      lead: "",
+      lead: "Glass surfaces directly affect how a living space looks and how airy it feels. Sea salt, dust, rain marks and environmental factors can cause dirt and stains to build up on glass over time. With equipment and cleaning methods suited to the glass and its setting, ECORA aims for a clear, streak-free finish.",
       intro:
         "Clean glass changes the light and the view of a space. We clean windows, frames and glass surfaces inside and out, leaving no streaks or marks.",
       includes: [

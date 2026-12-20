@@ -216,7 +216,7 @@ const de: Dict = {
     carpet: {
       name: "Teppichreinigung",
       short: "Tiefenreinigung und Pflege mit Verfahren, die zur Struktur und Beschaffenheit Ihrer Teppiche passen.",
-      lead: "",
+      lead: "Teppiche sind wichtige Details, die die Atmosphäre eines Wohnraums abrunden. Im täglichen Gebrauch können sie mit der Zeit Staub, Schmutz und Flecken aufnehmen. ECORA wendet passende Reinigungsverfahren an und berücksichtigt dabei Art, Struktur und Bedürfnisse des Teppichs.",
       intro:
         "Teppiche halten Staub und Schmutz zwischen ihren Fasern fest. Wir waschen Ihre Teppiche gründlich und konzentrieren uns darauf, Flecken und Gerüche zu entfernen.",
       includes: [
@@ -248,7 +248,7 @@ const de: Dict = {
     window: {
       name: "Fensterreinigung",
       short: "Professionelle Reinigung von Glasflächen, großen Fenstern und schwer erreichbaren Verglasungen.",
-      lead: "",
+      lead: "Glasflächen prägen unmittelbar das Aussehen und die Helligkeit eines Wohnraums. Meersalz, Staub, Regenspuren und Umwelteinflüsse können mit der Zeit Schmutz und Flecken auf dem Glas hinterlassen. Mit Geräten und Reinigungsverfahren, die zum Glas und zu seiner Umgebung passen, strebt ECORA ein klares, streifenfreies Ergebnis an.",
       intro:
         "Sauberes Glas verändert das Licht und den Ausblick eines Raumes. Wir reinigen Fenster, Rahmen und Glasflächen von innen und außen, ohne Streifen und Flecken.",
       includes: [
