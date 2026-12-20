@@ -7,7 +7,7 @@ import { getContent } from "@/content";
 import { load, pageMeta } from "@/lib/page";
 import Bubbles from "@/components/Bubbles";
 import MessageBuilder from "@/components/MessageBuilder";
-import { Arrow, Check, ServiceIcon } from "@/components/icons";
+import { Arrow, ServiceIcon, Spark } from "@/components/icons";
 import { Lines, Parallax, Reveal, Stagger, StaggerItem, Unveil } from "@/components/motion";
 
 type Props = { params: Promise<{ lang: string; slug: string }> };
@@ -38,12 +38,12 @@ export default async function Service({ params }: Props) {
 
   return (
     <>
-      <section className="relative overflow-hidden pt-[150px] md:pt-[190px]">
+      <section className="relative overflow-hidden pb-20 pt-[150px] md:pb-28 md:pt-[190px]">
         <Bubbles count={10} />
         <div className="wrap relative">
           <Reveal y={12}>
             <Link href={`/${lang}/services`} className="eyebrow link-line">
-              {p.eyebrow} · {String(index + 1).padStart(2, "0")}
+              {p.eyebrow}
             </Link>
           </Reveal>
           <h1 className="mt-6 text-[clamp(50px,10vw,150px)]">
@@ -68,48 +68,24 @@ export default async function Service({ params }: Props) {
             )}
           </Unveil>
           {photo && <p className="mt-3 text-xs text-muted">{d.common.illustrative}</p>}
-        </div>
-      </section>
 
-      <section className="wrap grid gap-14 py-24 md:grid-cols-[1fr_1.1fr] md:gap-20 md:py-36">
-        <div>
-          <Reveal>
-            <p className="font-display text-[clamp(28px,3.4vw,46px)] font-medium leading-[1.12] rtl:leading-[1.5]">{s.intro}</p>
-          </Reveal>
-          <Reveal delay={0.1} className="mt-10 border-t border-line pt-6">
-            <p className="eyebrow">{p.suited}</p>
-            <p className="mt-4 max-w-[44ch] text-muted">{s.suited}</p>
-          </Reveal>
-        </div>
-        <div>
-          <Reveal y={12}>
-            <p className="eyebrow">{p.includes}</p>
-          </Reveal>
-          <Stagger className="mt-6 border-t border-line">
-            {s.includes.map((it) => (
-              <StaggerItem key={it} className="flex items-start gap-4 border-b border-line py-5">
-                <span className="mt-0.5 grid h-7 w-7 flex-none place-items-center rounded-full bg-sage text-deep">
-                  <Check className="h-4 w-4" />
-                </span>
-                <span className="text-[17px]">{it}</span>
-              </StaggerItem>
-            ))}
+          <Stagger className="mt-10 grid gap-4 sm:grid-cols-2 md:mt-14 md:gap-6">
+            <StaggerItem className="rounded-[24px] bg-cream p-6 md:p-8">
+              <Spark className="h-8 w-8 text-olive" />
+              <h2 className="mt-4 font-sans text-[22px] font-semibold md:text-[26px]">{p.cards.std.t}</h2>
+              <p className="mt-2 max-w-[34ch] text-muted">{p.cards.std.d}</p>
+            </StaggerItem>
+            <StaggerItem className="rounded-[24px] bg-sage p-6 md:p-8">
+              <svg viewBox="0 0 24 24" aria-hidden className="h-8 w-8 text-olive" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M20 4C10 4 5 9 5 15c0 1.6.5 3 1.2 4C13 19 20 14 20 4z" />
+                <path d="M4 20c2.5-5 6.5-9 12-12" />
+              </svg>
+              <h2 className="mt-4 font-sans text-[22px] font-semibold md:text-[26px]">{p.cards.eco.t}</h2>
+              <p className="mt-2 max-w-[34ch] text-muted">{p.cards.eco.d}</p>
+            </StaggerItem>
           </Stagger>
-          <p className="mt-4 text-sm text-muted">{p.scopeNote}</p>
-        </div>
-      </section>
 
-      <section className="bg-cream py-24 md:py-32">
-        <div className="wrap grid gap-10 md:grid-cols-2 md:gap-20">
-          <div>
-            <h2 className="text-[clamp(36px,5vw,68px)]">
-              <Lines lines={[p.typesTitle]} onView />
-            </h2>
-            <Reveal delay={0.15}>
-              <p className="mt-6 max-w-[42ch] text-muted">{p.typesText}</p>
-            </Reveal>
-          </div>
-          <Reveal delay={0.1} className="rounded-[28px] bg-paper p-7 md:p-10">
+          <Reveal delay={0.1} className="mt-4 rounded-[24px] border border-line bg-paper p-6 md:mt-6 md:p-10">
             <MessageBuilder
               compact
               initialService={slug}

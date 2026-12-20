@@ -21,7 +21,7 @@ const tr = {
     seeServices: "Hizmetleri görün",
     allServices: "Tüm hizmetler",
     details: "Detayları görün",
-    askService: "Bu hizmet için yazın",
+    askService: "Bize ulaşın",
     learnEco: "Eco temizliği tanıyın",
     scroll: "Kaydırın",
     standard: "Standart Temizlik",
@@ -100,7 +100,7 @@ const tr = {
     { t: "Biz gelelim", d: "Anlaştığımız gün ve saatte ekibimiz kapınızda." },
   ],
   servicesPage: {
-    eyebrow: "Hizmetler",
+    eyebrow: "Hizmetlerimiz",
     title: "Her mekân için doğru temizlik.",
     text: "Evinizden yatınıza, otelinizden yeni biten inşaatınıza kadar dokuz hizmet sunuyoruz. Her biri Standart ya da Eco seçeneğiyle yapılabilir.",
     includes: "Neler yapılır",
@@ -108,13 +108,17 @@ const tr = {
     typesTitle: "Standart mı, Eco mu?",
     typesText: "Bu hizmeti iki şekilde de isteyebilirsiniz. Seçin, mesajınıza ekleyelim.",
     scopeNote: "Kapsam, mekânınıza göre birlikte netleştirilir.",
+    cards: {
+      std: { t: "Standard Cleaning", d: "Profesyonel ürünlerle kapsamlı temizlik." },
+      eco: { t: "Eco Cleaning", d: "Çevreye duyarlı ürünlerle kimyasalsız temizlik." },
+    },
     others: "Diğer hizmetler",
   },
   services: {
     home: {
       name: "Ev temizliği",
       short: "Günlük yaşam alanları için düzenli veya tek seferlik, ihtiyaçlarınıza özel profesyonel temizlik.",
-      lead: "",
+      lead: "Evinizin ihtiyaçlarına uygun profesyonel temizlik çözümleri sunar. Deneyimli ekibimiz, kaliteli ekipmanlarımız ve detaylara verdiğimiz önemle yaşam alanlarınızı temiz, düzenli ve ferah bir ortama dönüştürür.",
       intro:
         "Evinizin her odasını aynı özenle temizleriz. Haftalık ya da aylık düzenli temizlik isteyebilir, taşınma öncesi ya da misafir öncesi gibi durumlar için tek seferlik de çağırabilirsiniz.",
       includes: [
@@ -331,7 +335,7 @@ const tr = {
     builderTitle: "Mesajınızı hazırlayalım",
     builderText: "Hizmeti ve temizlik türünü seçin; WhatsApp mesajınız hazır gelsin.",
     pickService: "Hizmet",
-    pickType: "Temizlik türü (isteğe bağlı)",
+    pickType: "Temizlik türü",
     preview: "Mesajınız",
     send: "WhatsApp'ta aç",
     phone: "WhatsApp",

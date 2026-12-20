@@ -23,7 +23,7 @@ const en: Dict = {
     seeServices: "See our services",
     allServices: "All services",
     details: "See details",
-    askService: "Ask about this service",
+    askService: "Contact us",
     learnEco: "Discover Eco cleaning",
     scroll: "Scroll",
     standard: "Standard Cleaning",
@@ -102,7 +102,7 @@ const en: Dict = {
     { t: "We come to you", d: "Our team is at your door on the agreed day and time." },
   ],
   servicesPage: {
-    eyebrow: "Services",
+    eyebrow: "Our services",
     title: "The right cleaning for every space.",
     text: "We offer nine services, from your home to your yacht and from your hotel to your newly finished building. Each one can be done as Standard or Eco.",
     includes: "What we do",
@@ -110,13 +110,17 @@ const en: Dict = {
     typesTitle: "Standard or Eco?",
     typesText: "You can request this service either way. Choose one and we will add it to your message.",
     scopeNote: "We define the scope together, based on your space.",
+    cards: {
+      std: { t: "Standard Cleaning", d: "Comprehensive cleaning with professional products." },
+      eco: { t: "Eco Cleaning", d: "Chemical-free cleaning with environmentally conscious products." },
+    },
     others: "Other services",
   },
   services: {
     home: {
       name: "Home cleaning",
       short: "Regular or one-off professional cleaning for everyday living spaces, tailored to your needs.",
-      lead: "",
+      lead: "Professional cleaning solutions that fit the needs of your home. With our experienced team, quality equipment and attention to detail, we turn your living spaces into a clean, tidy and fresh environment.",
       intro:
         "We clean every room of your home with the same care. You can ask for regular weekly or monthly cleaning, or call us for a one-off clean, for example before a move or before guests arrive.",
       includes: [
@@ -333,7 +337,7 @@ const en: Dict = {
     builderTitle: "Let's prepare your message",
     builderText: "Choose the service and the type of cleaning, and your WhatsApp message is ready.",
     pickService: "Service",
-    pickType: "Type of cleaning (optional)",
+    pickType: "Type of cleaning",
     preview: "Your message",
     send: "Open in WhatsApp",
     phone: "WhatsApp",

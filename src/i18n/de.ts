@@ -23,7 +23,7 @@ const de: Dict = {
     seeServices: "Leistungen ansehen",
     allServices: "Alle Leistungen",
     details: "Details ansehen",
-    askService: "Zu dieser Leistung schreiben",
+    askService: "Kontaktieren Sie uns",
     learnEco: "Öko-Reinigung kennenlernen",
     scroll: "Scrollen",
     standard: "Standardreinigung",
@@ -102,7 +102,7 @@ const de: Dict = {
     { t: "Wir kommen zu Ihnen", d: "Unser Team steht am vereinbarten Tag zur vereinbarten Uhrzeit vor Ihrer Tür." },
   ],
   servicesPage: {
-    eyebrow: "Leistungen",
+    eyebrow: "Unsere Leistungen",
     title: "Die richtige Reinigung für jeden Ort.",
     text: "Wir bieten neun Leistungen an, von Ihrem Zuhause bis zu Ihrer Yacht, von Ihrem Hotel bis zu Ihrem gerade fertiggestellten Bau. Jede ist als Standard- oder Öko-Reinigung möglich.",
     includes: "Was wir machen",
@@ -110,13 +110,17 @@ const de: Dict = {
     typesTitle: "Standard oder Öko?",
     typesText: "Sie können diese Leistung auf beide Arten anfragen. Wählen Sie aus, und wir fügen es Ihrer Nachricht hinzu.",
     scopeNote: "Den Umfang legen wir gemeinsam fest, passend zu Ihren Räumen.",
+    cards: {
+      std: { t: "Standard Cleaning", d: "Umfassende Reinigung mit professionellen Produkten." },
+      eco: { t: "Eco Cleaning", d: "Reinigung ohne Chemie mit umweltbewussten Produkten." },
+    },
     others: "Weitere Leistungen",
   },
   services: {
     home: {
       name: "Hausreinigung",
       short: "Regelmäßige oder einmalige professionelle Reinigung für Ihre Wohnräume, abgestimmt auf Ihren Bedarf.",
-      lead: "",
+      lead: "Professionelle Reinigungslösungen, die zu den Bedürfnissen Ihres Zuhauses passen. Mit unserem erfahrenen Team, hochwertiger Ausstattung und Liebe zum Detail verwandeln wir Ihre Wohnräume in eine saubere, ordentliche und frische Umgebung.",
       intro:
         "Wir reinigen jeden Raum Ihres Zuhauses mit derselben Sorgfalt. Sie können eine regelmäßige Reinigung wöchentlich oder monatlich anfragen oder uns einmalig rufen, etwa vor einem Umzug oder bevor Gäste kommen.",
       includes: [
@@ -333,7 +337,7 @@ const de: Dict = {
     builderTitle: "Wir bereiten Ihre Nachricht vor",
     builderText: "Wählen Sie die Leistung und die Reinigungsart, und Ihre WhatsApp-Nachricht ist fertig.",
     pickService: "Leistung",
-    pickType: "Reinigungsart (optional)",
+    pickType: "Reinigungsart",
     preview: "Ihre Nachricht",
     send: "In WhatsApp öffnen",
     phone: "WhatsApp",
