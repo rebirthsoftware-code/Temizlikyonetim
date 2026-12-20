@@ -60,9 +60,9 @@ const en: Dict = {
       ecoCta: "Message us for Eco cleaning",
     },
     services: {
-      eyebrow: "Services",
-      title: "What shall we clean?",
-      text: "Eight services, one team. Pick a service to see its details.",
+      eyebrow: "ECORA · Our services",
+      title: "Professional cleaning solutions tailored to every space",
+      text: "From homes to villas and from yachts to hotels, we offer carefully planned cleaning services for different living spaces. Discover the service that fits your needs.",
     },
     why: {
       eyebrow: "Why ECORA",

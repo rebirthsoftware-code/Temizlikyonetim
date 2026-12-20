@@ -52,7 +52,7 @@ export default function Gallery({ cards, head, cursor }: { cards: Card[]; head: 
                 data-cursor={cursor}
                 className="group w-[78vw] max-w-[380px] flex-none snap-start lg:w-[min(27vw,400px)] lg:max-w-none"
               >
-                <div className="arch relative grid h-[52vh] max-h-[520px] min-h-[320px] place-items-center overflow-hidden bg-sage text-olive">
+                <div className="arch relative grid h-[52vh] max-h-[520px] min-h-[300px] lg:h-[44vh] place-items-center overflow-hidden bg-sage text-olive">
                   {photo ? (
                     <Image
                       src={photo}

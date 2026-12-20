@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { load, type LangParams } from "@/lib/page";
-import { serviceMessage } from "@/lib/wa";
 import Bubbles from "@/components/Bubbles";
 import Expand from "@/components/Expand";
 import Gallery from "@/components/Gallery";
@@ -9,7 +8,7 @@ import Liquid from "@/components/Liquid";
 import VelocityMarquee from "@/components/VelocityMarquee";
 import WaButton from "@/components/WaButton";
 import { Arrow } from "@/components/icons";
-import { Counter, DrawLine, Lines, Magnetic, Parallax, Reveal, ScrollWords, Stagger, StaggerItem, Tilt, Unveil } from "@/components/motion";
+import { DrawLine, Lines, Magnetic, Parallax, Reveal, ScrollWords, Stagger, StaggerItem, Unveil } from "@/components/motion";
 import { FinalCta, SectionHead } from "@/components/sections";
 
 export default async function Home({ params }: LangParams) {
@@ -98,55 +97,27 @@ export default async function Home({ params }: LangParams) {
         </Stagger>
       </section>
 
-      {/* Temizlik seçenekleri */}
-      <section className="wrap pb-24 md:pb-36">
-        <SectionHead eyebrow={h.types.eyebrow} title={h.types.title} />
-        <Reveal className="mt-12 grid gap-5 border-y border-line py-9 md:grid-cols-[1fr_1.3fr_auto] md:items-center md:gap-12">
-          <h3 className="text-[clamp(30px,3.6vw,48px)]">{d.common.standard}</h3>
-          <p className="max-w-[50ch] text-muted">{h.types.stdText}</p>
-          <WaButton variant="ghost" message={serviceMessage(d.wa.service, d.common.standard)}>
-            {h.types.stdCta}
-          </WaButton>
-        </Reveal>
-        <Reveal className="mt-8">
-          <Tilt max={3}>
-          <div className="on-dark relative overflow-hidden rounded-[32px] bg-deep text-paper">
-          <Liquid tone="dark" />
-          <Bubbles tone="dark" count={10} />
-          <div className="relative grid gap-8 p-8 md:grid-cols-[auto_1fr] md:items-end md:gap-16 md:p-16">
-            <p className="flex items-end gap-4 text-sage">
-              <Counter from={100} to={0} className="font-display text-[clamp(180px,30vw,400px)] font-medium leading-[0.72] tracking-[-0.04em]" />
-              <span className="pb-[0.3em] font-display text-[clamp(26px,3.4vw,46px)] italic leading-none">{h.types.ecoZero}</span>
-            </p>
-            <div className="grid justify-items-start gap-5">
-              <h3 className="text-[clamp(34px,4.4vw,60px)]">{d.common.eco}</h3>
-              <p className="max-w-[44ch] text-sage/90">{h.types.ecoText}</p>
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-                <WaButton variant="light" message={serviceMessage(d.wa.service, d.common.eco)}>
-                  {h.types.ecoCta}
-                </WaButton>
-                <Link href={`/${lang}/eco`} className="link-line inline-flex items-center gap-2 text-[15px] font-medium">
-                  {d.common.learnEco} <Arrow className="h-4 w-4" />
-                </Link>
-              </div>
-            </div>
-          </div>
-          </div>
-          </Tilt>
-        </Reveal>
-      </section>
-
       {/* Hizmetler: yatay akan galeri */}
       <Gallery
         cards={rows}
         cursor={d.common.details}
         head={
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <SectionHead eyebrow={h.services.eyebrow} title={h.services.title} text={h.services.text} />
-            <Link href={`/${lang}/services`} className="btn btn-ghost">
-              <span>{d.common.allServices}</span>
-              <Arrow />
-            </Link>
+          <div className="grid gap-6 lg:grid-cols-[1.15fr_1fr] lg:items-end lg:gap-16">
+            <div>
+              <Reveal y={12}>
+                <p className="eyebrow">{h.services.eyebrow}</p>
+              </Reveal>
+              <h2 className="mt-4 max-w-[20ch] text-[clamp(30px,3.5vw,54px)] leading-[1.05] rtl:leading-[1.4]">
+                <Lines lines={[h.services.title]} onView />
+              </h2>
+            </div>
+            <Reveal delay={0.1} className="grid justify-items-start gap-5">
+              <p className="max-w-[52ch] text-muted">{h.services.text}</p>
+              <Link href={`/${lang}/services`} className="btn btn-ghost">
+                <span>{d.common.allServices}</span>
+                <Arrow />
+              </Link>
+            </Reveal>
           </div>
         }
       />

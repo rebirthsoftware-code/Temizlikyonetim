@@ -60,9 +60,9 @@ const de: Dict = {
       ecoCta: "Für die Öko-Reinigung schreiben",
     },
     services: {
-      eyebrow: "Leistungen",
-      title: "Was sollen wir reinigen?",
-      text: "Acht Leistungen, ein Team. Wählen Sie eine Leistung und sehen Sie die Details.",
+      eyebrow: "ECORA · Unsere Leistungen",
+      title: "Professionelle Reinigungslösungen für jeden Raum",
+      text: "Von Wohnungen bis zu Villen, von Yachten bis zu Hotels bieten wir sorgfältig geplante Reinigungsleistungen für unterschiedliche Lebensräume. Entdecken Sie die Leistung, die zu Ihrem Bedarf passt.",
     },
     why: {
       eyebrow: "Warum ECORA",

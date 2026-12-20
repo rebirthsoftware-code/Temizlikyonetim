@@ -58,9 +58,9 @@ const tr = {
       ecoCta: "Eco temizlik için yazın",
     },
     services: {
-      eyebrow: "Hizmetler",
-      title: "Neyi temizleyelim?",
-      text: "Sekiz hizmet, tek ekip. Bir hizmet seçin, detayına gidin.",
+      eyebrow: "ECORA · Hizmetlerimiz",
+      title: "Her mekâna özel, profesyonel temizlik çözümleri",
+      text: "Evlerden villalara, yatlardan otellere kadar farklı yaşam alanları için özenle planlanmış temizlik hizmetleri sunuyoruz. İhtiyacınıza uygun hizmeti keşfedin.",
     },
     why: {
       eyebrow: "Neden ECORA",
