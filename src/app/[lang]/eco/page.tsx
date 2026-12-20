@@ -1,12 +1,10 @@
-import Link from "next/link";
 import type { Metadata } from "next";
 import { load, pageMeta, type LangParams } from "@/lib/page";
 import { serviceMessage } from "@/lib/wa";
 import Bubbles from "@/components/Bubbles";
 import WaButton from "@/components/WaButton";
-import { Arrow, Check } from "@/components/icons";
+import { Check } from "@/components/icons";
 import { Counter, Lines, Magnetic, Reveal, Stagger, StaggerItem } from "@/components/motion";
-import { FinalCta } from "@/components/sections";
 
 export async function generateMetadata({ params }: LangParams): Promise<Metadata> {
   const { lang, d } = await load(params);
@@ -79,40 +77,6 @@ export default async function Eco({ params }: LangParams) {
           </Stagger>
         </div>
       </section>
-
-      <section className="wrap py-24 md:py-36">
-        <h2 className="max-w-[18ch] text-[clamp(36px,5vw,68px)]">
-          <Lines lines={[p.compareTitle]} onView />
-        </h2>
-        <Reveal className="mt-12 overflow-x-auto">
-          <table className="w-full min-w-[560px] border-collapse text-start">
-            <thead>
-              <tr className="border-b border-ink/60 text-start">
-                <th className="w-[28%] py-4 text-start" />
-                <th className="py-4 text-start font-display text-[26px] font-medium">{d.common.standard}</th>
-                <th className="py-4 text-start font-display text-[26px] font-medium text-olive">{d.common.eco}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {p.compareRows.map((r) => (
-                <tr key={r.k} className="border-b border-line align-top">
-                  <th className="py-5 pe-6 text-start text-xs font-semibold uppercase tracking-[0.16em] text-muted rtl:tracking-normal">{r.k}</th>
-                  <td className="py-5 pe-6">{r.std}</td>
-                  <td className="py-5">{r.eco}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </Reveal>
-        <Reveal className="mt-10">
-          <Link href={`/${lang}/services`} className="btn btn-ghost">
-            <span>{d.common.seeServices}</span>
-            <Arrow />
-          </Link>
-        </Reveal>
-      </section>
-
-      <FinalCta title={d.home.final.title} sub={d.home.final.sub} cta={p.cta} message={message} />
     </>
   );
 }

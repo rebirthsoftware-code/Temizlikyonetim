@@ -11,7 +11,6 @@ const de: Dict = {
     services: "Leistungen",
     eco: "Öko-Reinigung",
     about: "Über uns",
-    process: "So funktioniert es",
     contact: "Kontakt",
     menu: "Menü",
     close: "Schließen",
@@ -53,43 +52,10 @@ const de: Dict = {
       std: { t: "Standardreinigung", d: "Umfassende Reinigung mit professionellen Produkten und Methoden." },
       eco: { t: "Öko-Reinigung", d: "Umweltbewusste Produkte und ein Reinigungsansatz ohne Chemie." },
     },
-    types: {
-      eyebrow: "Reinigungsoptionen",
-      title: "Wählen Sie die Reinigung, die zu Ihnen passt.",
-      stdText:
-        "Die umfassende Reinigung, die Sie kennen, mit professionellen Produkten und Geräten. Geeignet für jeden Ort und jede Leistung.",
-      stdCta: "Für die Standardreinigung schreiben",
-      ecoZero: "Chemie",
-      ecoText: "Wir verwenden keinerlei chemische Reinigungsmittel. In Ihren Räumen bleiben weder chemische Rückstände noch Chemiegeruch zurück.",
-      ecoCta: "Für die Öko-Reinigung schreiben",
-    },
     services: {
       eyebrow: "ECORA · Unsere Leistungen",
       title: "Professionelle Reinigungslösungen für jeden Raum",
       text: "Von Wohnungen bis zu Villen, von Yachten bis zu Hotels bieten wir sorgfältig geplante Reinigungsleistungen für unterschiedliche Lebensräume. Entdecken Sie die Leistung, die zu Ihrem Bedarf passt.",
-    },
-    why: {
-      eyebrow: "Warum ECORA",
-      title: "Der Unterschied liegt im Detail.",
-      items: [
-        { t: "Sorgfältige Arbeit", d: "Wir geben uns nicht mit den sichtbaren Flächen zufrieden. Ecken, Kanten und leicht übersehene Stellen gehören ebenfalls dazu." },
-        { t: "Klare Preise", d: "Bevor wir beginnen, besprechen wir, was gemacht wird, und den Preis. Später gibt es keine Überraschungen." },
-        { t: "Zwei Optionen", d: "Standard oder Öko. Sie wählen, was zu Ihren Räumen und Ihren Wünschen passt." },
-        { t: "Einfache Kommunikation", d: "Eine einzige WhatsApp-Nachricht genügt. Sie können auf Türkisch, Englisch, Russisch, Deutsch oder Arabisch schreiben." },
-      ],
-    },
-    compare: {
-      eyebrow: "Vorher und nachher",
-      title: "Sehen Sie den Unterschied selbst.",
-      text: "Ziehen Sie die Linie und sehen Sie den Unterschied zwischen vor und nach der Reinigung.",
-      before: "Vorher",
-      after: "Nachher",
-      note: "Das Bild dient nur der Veranschaulichung.",
-    },
-    process: {
-      eyebrow: "So funktioniert es",
-      title: "Reinigung in drei Schritten.",
-      more: "Den Ablauf im Detail ansehen",
     },
     final: {
       title: "Schenken wir Ihren Wohnräumen die Sorgfalt, die sie verdienen",
@@ -97,11 +63,6 @@ const de: Dict = {
       cta: "Per WhatsApp Kontakt aufnehmen",
     },
   },
-  steps: [
-    { t: "Auf WhatsApp schreiben", d: "Schreiben Sie uns, welche Leistung Sie wo und wann wünschen." },
-    { t: "Angebot erhalten", d: "Wir besprechen die Details und nennen Ihnen einen klaren Preis." },
-    { t: "Wir kommen zu Ihnen", d: "Unser Team steht am vereinbarten Tag zur vereinbarten Uhrzeit vor Ihrer Tür." },
-  ],
   servicesPage: {
     eyebrow: "Unsere Leistungen",
     title: "Professionelle Reinigungslösungen für jeden Raum",
@@ -281,12 +242,6 @@ const de: Dict = {
       "Menschen, die Chemiegeruch stört",
       "Menschen, die in der Natur weniger Spuren hinterlassen möchten",
     ],
-    compareTitle: "Der Unterschied zwischen Standard und Öko",
-    compareRows: [
-      { k: "Verwendete Produkte", std: "Professionelle Reinigungsmittel", eco: "Es werden keine chemischen Reinigungsmittel verwendet" },
-      { k: "Geruch nach der Reinigung", std: "Je nach Produkt ist ein leichter Geruch möglich", eco: "Es bleibt kein Chemiegeruch zurück" },
-      { k: "Geeignete Leistungen", std: "Alle Leistungen", eco: "Fragen Sie uns auf WhatsApp, wir prüfen es gemeinsam" },
-    ],
     cta: "Für die Öko-Reinigung schreiben",
   },
   aboutPage: {
@@ -312,28 +267,6 @@ const de: Dict = {
     mission: { t: "Unsere Mission", d: "Mit professionellen Reinigungslösungen für Wohn- und Arbeitsräume sauberere, frischere und komfortablere Umgebungen schaffen." },
     vision: { t: "Unsere Vision", d: "Mit Qualität, Vertrauen und einem umweltbewussten Serviceverständnis eine bevorzugte, verlässliche Marke für Reinigung und die Pflege von Lebensräumen sein." },
   },
-  processPage: {
-    eyebrow: "So funktioniert es",
-    title: "Von der ersten Nachricht zum makellosen Ort.",
-    text: "Kein Formular auf der Website, keine langen Abläufe. Alles beginnt mit einer einzigen WhatsApp-Nachricht.",
-    detail: [
-      "Schreiben Sie uns, welche Leistung Sie wünschen, wo sich der Ort befindet und welcher Zeitpunkt Ihnen passt. Wenn Sie ein paar Fotos haben, erleichtert uns das die Arbeit.",
-      "Wir nennen Ihnen einen klaren Preis, je nach Größe und Zustand des Ortes und der gewählten Reinigungsart. Den Umfang legen wir gemeinsam fest.",
-      "Unser Team kommt am vereinbarten Tag zur vereinbarten Uhrzeit und erledigt die Arbeit. Danach können Sie die Räume gemeinsam mit uns prüfen.",
-    ],
-    faqEyebrow: "Häufige Fragen",
-    faqTitle: "Was Sie wissen möchten.",
-  },
-  faq: [
-    { q: "Wie wird der Preis festgelegt?", a: "Der Preis hängt von der Leistung sowie von der Größe und dem Zustand des Ortes ab. Senden Sie uns auf WhatsApp ein paar Details und, falls vorhanden, Fotos. Dann nennen wir Ihnen einen klaren Preis." },
-    { q: "Wie vereinbare ich einen Termin?", a: "Auf der Website gibt es kein Formular. Schreiben Sie uns einfach auf WhatsApp, und wir legen Tag und Uhrzeit gemeinsam fest." },
-    { q: "Was ist der Unterschied zwischen Standard- und Öko-Reinigung?", a: "Bei der Standardreinigung werden professionelle Reinigungsmittel verwendet. Bei der Öko-Reinigung werden keinerlei chemische Reinigungsmittel verwendet." },
-    { q: "Kann ich mehrere Leistungen zusammen anfragen?", a: "Ja. Sie können zum Beispiel zusammen mit der Hausreinigung eine Teppich- oder Polsterreinigung anfragen. Erwähnen Sie es einfach in Ihrer Nachricht." },
-    { q: "Bieten Sie regelmäßige Reinigung an?", a: "Ja. Sie können die Hausreinigung regelmäßig oder einmalig anfragen. Die Häufigkeit legen wir gemeinsam über WhatsApp fest." },
-    { q: "In welchen Sprachen kann ich schreiben?", a: "Sie können auf Türkisch, Englisch, Russisch, Deutsch oder Arabisch schreiben." },
-    { q: "Muss ich Fotos senden?", a: "Das ist nicht nötig, aber ein paar Fotos des Ortes erleichtern es uns, einen genauen Preis zu nennen." },
-    { q: "Muss ich während der Reinigung vor Ort sein?", a: "Das planen wir nach Ihren Wünschen. Lassen Sie uns die Details auf WhatsApp besprechen." },
-  ],
   contactPage: {
     eyebrow: "Kontakt",
     title: "Eine Nachricht genügt.",

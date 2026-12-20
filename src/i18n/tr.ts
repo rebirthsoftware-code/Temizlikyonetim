@@ -9,7 +9,6 @@ const tr = {
     services: "Hizmetler",
     eco: "Eco temizlik",
     about: "Hakkımızda",
-    process: "Nasıl çalışır",
     contact: "İletişim",
     menu: "Menü",
     close: "Kapat",
@@ -51,43 +50,10 @@ const tr = {
       std: { t: "Standart Temizlik", d: "Profesyonel ürünler ve yöntemlerle kapsamlı temizlik." },
       eco: { t: "Eco Temizlik", d: "Çevreye duyarlı ürünler ve kimyasalsız temizlik yaklaşımı." },
     },
-    types: {
-      eyebrow: "Temizlik seçenekleri",
-      title: "Size uygun temizliği seçin.",
-      stdText:
-        "Profesyonel ürün ve ekipmanla yapılan, alışık olduğunuz kapsamlı temizlik. Her mekân ve her hizmet için uygundur.",
-      stdCta: "Standart temizlik için yazın",
-      ecoZero: "kimyasal",
-      ecoText: "Hiçbir kimyasal temizlik ürünü kullanmıyoruz. Mekânınızda kimyasal kalıntısı ve kokusu kalmaz.",
-      ecoCta: "Eco temizlik için yazın",
-    },
     services: {
       eyebrow: "ECORA · Hizmetlerimiz",
       title: "Her mekâna özel, profesyonel temizlik çözümleri",
       text: "Evlerden villalara, yatlardan otellere kadar farklı yaşam alanları için özenle planlanmış temizlik hizmetleri sunuyoruz. İhtiyacınıza uygun hizmeti keşfedin.",
-    },
-    why: {
-      eyebrow: "Neden ECORA",
-      title: "Fark, ayrıntıda.",
-      items: [
-        { t: "Özenli işçilik", d: "Görünen yüzeylerle yetinmeyiz; köşeler, kenarlar ve gözden kaçan yerler de işin parçasıdır." },
-        { t: "Açık fiyat", d: "İşe başlamadan önce ne yapılacağını ve fiyatı konuşuruz. Sonradan sürpriz çıkmaz." },
-        { t: "İki seçenek", d: "Standart ya da Eco. Mekânınıza ve tercihinize uygun olanı siz seçersiniz." },
-        { t: "Kolay iletişim", d: "Tek bir WhatsApp mesajı yeterli. Türkçe, İngilizce, Rusça, Almanca ve Arapça yazabilirsiniz." },
-      ],
-    },
-    compare: {
-      eyebrow: "Önce ve sonra",
-      title: "Farkı kendiniz görün.",
-      text: "Çizgiyi sürükleyin: temizlik öncesi ve sonrası arasındaki farkı görün.",
-      before: "Önce",
-      after: "Sonra",
-      note: "Görsel temsilîdir.",
-    },
-    process: {
-      eyebrow: "Nasıl çalışır",
-      title: "Üç adımda temizlik.",
-      more: "Süreci ayrıntılı görün",
     },
     final: {
       title: "Yaşam alanlarınıza hak ettiği özeni gösterelim",
@@ -95,11 +61,6 @@ const tr = {
       cta: "WhatsApp ile iletişime geçin",
     },
   },
-  steps: [
-    { t: "WhatsApp'tan yazın", d: "Hangi hizmeti, nerede ve ne zaman istediğinizi yazın." },
-    { t: "Teklifinizi alın", d: "Detayları konuşalım, size net bir fiyat verelim." },
-    { t: "Biz gelelim", d: "Anlaştığımız gün ve saatte ekibimiz kapınızda." },
-  ],
   servicesPage: {
     eyebrow: "Hizmetlerimiz",
     title: "Her mekâna özel, profesyonel temizlik çözümleri",
@@ -279,12 +240,6 @@ const tr = {
       "Kimyasal kokusundan rahatsız olanlar",
       "Doğaya daha az iz bırakmak isteyenler",
     ],
-    compareTitle: "Standart ve Eco arasındaki fark",
-    compareRows: [
-      { k: "Kullanılan ürünler", std: "Profesyonel temizlik ürünleri", eco: "Kimyasal temizlik ürünü kullanılmaz" },
-      { k: "Temizlik sonrası koku", std: "Ürüne bağlı hafif koku olabilir", eco: "Kimyasal kokusu kalmaz" },
-      { k: "Uygun olduğu hizmetler", std: "Tüm hizmetler", eco: "WhatsApp'tan sorun, birlikte değerlendirelim" },
-    ],
     cta: "Eco temizlik için yazın",
   },
   aboutPage: {
@@ -310,28 +265,6 @@ const tr = {
     mission: { t: "Misyonumuz", d: "Yaşam ve çalışma alanlarına profesyonel temizlik çözümleri sunarak daha temiz, ferah ve konforlu ortamlar oluşturmak." },
     vision: { t: "Vizyonumuz", d: "Kalite, güven ve çevreye duyarlı hizmet anlayışımızla temizlik ve yaşam alanı bakımında tercih edilen, güvenilir bir marka olmak." },
   },
-  processPage: {
-    eyebrow: "Nasıl çalışır",
-    title: "İlk mesajdan tertemiz mekâna.",
-    text: "Sitede form yok, uzun süreçler yok. Her şey tek bir WhatsApp mesajıyla başlar.",
-    detail: [
-      "Hangi hizmeti istediğinizi, mekânın nerede olduğunu ve sizin için uygun zamanı yazın. Varsa birkaç fotoğraf göndermeniz işimizi kolaylaştırır.",
-      "Mekânın büyüklüğüne, durumuna ve seçtiğiniz temizlik türüne göre size net bir fiyat veririz. Kapsamı birlikte belirleriz.",
-      "Ekibimiz anlaştığımız gün ve saatte gelir, işi tamamlar. Bitince mekânı birlikte kontrol edebilirsiniz.",
-    ],
-    faqEyebrow: "Sık sorulanlar",
-    faqTitle: "Merak ettikleriniz.",
-  },
-  faq: [
-    { q: "Fiyat nasıl belirlenir?", a: "Fiyat; hizmete, mekânın büyüklüğüne ve durumuna göre değişir. WhatsApp'tan birkaç detay, varsa fotoğraf gönderin; size net bir fiyat verelim." },
-    { q: "Nasıl randevu alırım?", a: "Sitede form yok. WhatsApp'tan yazmanız yeterli; gün ve saati birlikte belirleriz." },
-    { q: "Standart ile Eco temizliğin farkı ne?", a: "Standart temizlikte profesyonel temizlik ürünleri kullanılır. Eco temizlikte hiçbir kimyasal temizlik ürünü kullanılmaz." },
-    { q: "Birden fazla hizmeti birlikte isteyebilir miyim?", a: "Evet. Örneğin ev temizliğiyle birlikte halı ya da koltuk yıkama isteyebilirsiniz; mesajınızda belirtmeniz yeterli." },
-    { q: "Düzenli temizlik yapıyor musunuz?", a: "Evet. Ev temizliğini düzenli ya da tek seferlik olarak isteyebilirsiniz. Sıklığı WhatsApp'tan birlikte belirleriz." },
-    { q: "Hangi dillerde yazabilirim?", a: "Türkçe, İngilizce, Rusça, Almanca ve Arapça yazabilirsiniz." },
-    { q: "Fotoğraf göndermem gerekiyor mu?", a: "Şart değil, ama mekânın birkaç fotoğrafı doğru fiyat vermemizi kolaylaştırır." },
-    { q: "Temizlik sırasında mekânda bulunmam gerekir mi?", a: "Bunu sizin tercihinize göre planlarız. Detayları WhatsApp'tan konuşalım." },
-  ],
   contactPage: {
     eyebrow: "İletişim",
     title: "Bir mesaj yeterli.",

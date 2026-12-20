@@ -24,7 +24,7 @@ type Tab = (typeof tabs)[number][0];
 
 const sections: [string, string][] = [
   ["home", "Ana sayfa"], ["servicesPage", "Hizmetler sayfası"], ["ecoPage", "Eco temizlik sayfası"], ["aboutPage", "Hakkımızda sayfası"],
-  ["processPage", "Nasıl çalışır sayfası"], ["steps", "Çalışma adımları"], ["faq", "Sık sorulan sorular"], ["contactPage", "İletişim sayfası"],
+  ["contactPage", "İletişim sayfası"],
   ["nav", "Menü"], ["common", "Ortak düğme ve ifadeler"], ["wa", "WhatsApp hazır mesajları"], ["footer", "Alt bilgi"], ["meta", "Arama motoru başlığı (SEO)"],
 ];
 const colorNames: Record<keyof Theme, string> = {

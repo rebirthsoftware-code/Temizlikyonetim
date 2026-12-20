@@ -11,7 +11,6 @@ const en: Dict = {
     services: "Services",
     eco: "Eco cleaning",
     about: "About us",
-    process: "How it works",
     contact: "Contact",
     menu: "Menu",
     close: "Close",
@@ -53,43 +52,10 @@ const en: Dict = {
       std: { t: "Standard Cleaning", d: "Comprehensive cleaning with professional products and methods." },
       eco: { t: "Eco Cleaning", d: "Environmentally conscious products and a chemical-free approach to cleaning." },
     },
-    types: {
-      eyebrow: "Cleaning options",
-      title: "Choose the cleaning that suits you.",
-      stdText:
-        "The thorough cleaning you know, done with professional products and equipment. Suitable for every space and every service.",
-      stdCta: "Message us for Standard cleaning",
-      ecoZero: "chemicals",
-      ecoText: "We use no chemical cleaning products at all. No chemical residue or smell is left in your space.",
-      ecoCta: "Message us for Eco cleaning",
-    },
     services: {
       eyebrow: "ECORA · Our services",
       title: "Professional cleaning solutions tailored to every space",
       text: "From homes to villas and from yachts to hotels, we offer carefully planned cleaning services for different living spaces. Discover the service that fits your needs.",
-    },
-    why: {
-      eyebrow: "Why ECORA",
-      title: "The difference is in the detail.",
-      items: [
-        { t: "Careful work", d: "We do not stop at the visible surfaces. Corners, edges and easily missed spots are part of the job too." },
-        { t: "Clear pricing", d: "Before we start, we discuss what will be done and the price. No surprises later." },
-        { t: "Two options", d: "Standard or Eco. You choose the one that suits your space and your preference." },
-        { t: "Easy communication", d: "A single WhatsApp message is enough. You can write in Turkish, English, Russian, German or Arabic." },
-      ],
-    },
-    compare: {
-      eyebrow: "Before and after",
-      title: "See the difference for yourself.",
-      text: "Drag the line to see the difference between before and after cleaning.",
-      before: "Before",
-      after: "After",
-      note: "Image is for illustration only.",
-    },
-    process: {
-      eyebrow: "How it works",
-      title: "Cleaning in three steps.",
-      more: "See the process in detail",
     },
     final: {
       title: "Let us give your living spaces the care they deserve",
@@ -97,11 +63,6 @@ const en: Dict = {
       cta: "Get in touch on WhatsApp",
     },
   },
-  steps: [
-    { t: "Message us on WhatsApp", d: "Tell us which service you want, where and when." },
-    { t: "Get your quote", d: "We talk through the details and give you a clear price." },
-    { t: "We come to you", d: "Our team is at your door on the agreed day and time." },
-  ],
   servicesPage: {
     eyebrow: "Our services",
     title: "Professional cleaning solutions tailored to every space",
@@ -281,12 +242,6 @@ const en: Dict = {
       "People bothered by the smell of chemicals",
       "People who want to leave a smaller footprint on nature",
     ],
-    compareTitle: "The difference between Standard and Eco",
-    compareRows: [
-      { k: "Products used", std: "Professional cleaning products", eco: "No chemical cleaning products are used" },
-      { k: "Smell after cleaning", std: "There may be a light scent, depending on the product", eco: "No chemical smell remains" },
-      { k: "Suitable services", std: "All services", eco: "Ask us on WhatsApp and we will assess it together" },
-    ],
     cta: "Message us for Eco cleaning",
   },
   aboutPage: {
@@ -312,28 +267,6 @@ const en: Dict = {
     mission: { t: "Our mission", d: "To create cleaner, fresher and more comfortable environments by offering professional cleaning solutions for living and working spaces." },
     vision: { t: "Our vision", d: "To be a trusted, preferred brand in cleaning and living-space care through quality, trust and an environmentally conscious approach to service." },
   },
-  processPage: {
-    eyebrow: "How it works",
-    title: "From the first message to a spotless space.",
-    text: "No forms on the site, no long processes. Everything starts with a single WhatsApp message.",
-    detail: [
-      "Tell us which service you want, where the space is and what time suits you. If you have a few photos, sending them makes our work easier.",
-      "We give you a clear price based on the size and condition of the space and the type of cleaning you choose. We define the scope together.",
-      "Our team arrives on the agreed day and time and completes the work. When it is done, you can check the space with us.",
-    ],
-    faqEyebrow: "Frequently asked",
-    faqTitle: "What you may be wondering.",
-  },
-  faq: [
-    { q: "How is the price set?", a: "The price depends on the service and on the size and condition of the space. Send us a few details on WhatsApp, and photos if you have them, and we will give you a clear price." },
-    { q: "How do I book an appointment?", a: "There is no form on the site. Just message us on WhatsApp and we will set the day and time together." },
-    { q: "What is the difference between Standard and Eco cleaning?", a: "Standard cleaning uses professional cleaning products. Eco cleaning uses no chemical cleaning products at all." },
-    { q: "Can I request more than one service together?", a: "Yes. For example, you can request carpet or upholstery cleaning along with home cleaning. Just mention it in your message." },
-    { q: "Do you offer regular cleaning?", a: "Yes. You can request home cleaning on a regular or one-off basis. We set the frequency together on WhatsApp." },
-    { q: "Which languages can I write in?", a: "You can write in Turkish, English, Russian, German or Arabic." },
-    { q: "Do I need to send photos?", a: "It is not required, but a few photos of the space make it easier for us to give an accurate price." },
-    { q: "Do I need to be there during the cleaning?", a: "We plan this around your preference. Let's talk through the details on WhatsApp." },
-  ],
   contactPage: {
     eyebrow: "Contact",
     title: "One message is enough.",
