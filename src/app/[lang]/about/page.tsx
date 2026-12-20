@@ -1,13 +1,12 @@
 import Image from "next/image";
 import type { Metadata } from "next";
-import { localeNames, locales } from "@/i18n";
 import { load, pageMeta, type LangParams } from "@/lib/page";
 import { Lines, Parallax, Reveal, Stagger, StaggerItem, Unveil } from "@/components/motion";
 import { FinalCta, PageHero } from "@/components/sections";
 
 export async function generateMetadata({ params }: LangParams): Promise<Metadata> {
   const { lang, d } = await load(params);
-  return pageMeta(lang, "/about", d.aboutPage.title, d.aboutPage.text);
+  return pageMeta(lang, "/about", d.aboutPage.title, d.aboutPage.main[0] ?? "");
 }
 
 export default async function About({ params }: LangParams) {
@@ -15,7 +14,7 @@ export default async function About({ params }: LangParams) {
   const p = d.aboutPage;
   return (
     <>
-      <PageHero eyebrow={p.eyebrow} title={p.title} text={p.text} />
+      <PageHero eyebrow={p.eyebrow} title={p.title} />
 
       <section className="wrap grid gap-12 pb-24 md:grid-cols-[0.8fr_1.2fr] md:gap-20 md:pb-36">
         <div className="md:sticky md:top-28 md:self-start">
@@ -26,13 +25,20 @@ export default async function About({ params }: LangParams) {
           </Unveil>
         </div>
         <div>
-          <Reveal y={12}>
+          <div className="grid gap-8">
+            {p.main.map((x, i) => (
+              <Reveal key={i} delay={i * 0.05}>
+                <p className={i === 0 ? "font-display text-[clamp(28px,3.4vw,46px)] font-medium leading-[1.12] rtl:leading-[1.5]" : "max-w-[58ch] text-lg text-muted"}>{x}</p>
+              </Reveal>
+            ))}
+          </div>
+          <Reveal y={12} className="mt-16 border-t border-line pt-10">
             <p className="eyebrow">{p.storyTitle}</p>
           </Reveal>
-          <div className="mt-8 grid gap-8">
-            {p.story.map((t, i) => (
+          <div className="mt-8 grid gap-6">
+            {p.story.map((x, i) => (
               <Reveal key={i} delay={i * 0.05}>
-                <p className={i === 0 ? "font-display text-[clamp(28px,3.4vw,46px)] font-medium leading-[1.12] rtl:leading-[1.5]" : "max-w-[58ch] text-lg text-muted"}>{t}</p>
+                <p className="max-w-[58ch] text-lg text-muted">{x}</p>
               </Reveal>
             ))}
           </div>
@@ -59,21 +65,12 @@ export default async function About({ params }: LangParams) {
         </div>
       </section>
 
-      <section className="wrap grid gap-10 py-24 md:grid-cols-2 md:items-center md:gap-20 md:py-36">
-        <div>
-          <h2 className="text-[clamp(36px,5vw,68px)]">
-            <Lines lines={[p.langTitle]} onView />
-          </h2>
-          <Reveal delay={0.15}>
-            <p className="mt-6 max-w-[44ch] text-muted">{p.langText}</p>
-          </Reveal>
-        </div>
-        <Stagger className="flex flex-wrap gap-3">
-          {locales.map((l) => (
-            <StaggerItem key={l}>
-              <span lang={l} className="block rounded-full border border-line px-7 py-4 font-display text-[clamp(24px,3vw,38px)] leading-none">
-                {localeNames[l]}
-              </span>
+      <section className="wrap py-24 md:py-36">
+        <Stagger className="grid gap-5 md:grid-cols-2 md:gap-6">
+          {[p.mission, p.vision].map((x, i) => (
+            <StaggerItem key={i} className={`rounded-[28px] p-8 md:p-12 ${i ? "bg-sage" : "bg-cream"}`}>
+              <p className="eyebrow">{x.t}</p>
+              <p className="mt-6 font-display text-[clamp(26px,2.8vw,40px)] font-medium leading-[1.15] rtl:leading-[1.5]">{x.d}</p>
             </StaggerItem>
           ))}
         </Stagger>

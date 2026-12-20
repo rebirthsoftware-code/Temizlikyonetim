@@ -46,12 +46,6 @@ export default async function Home({ params }: LangParams) {
                 <Arrow />
               </Link>
             </Reveal>
-            <Reveal delay={1.05} hero>
-              <p className="mt-6 flex items-center gap-3 text-sm text-muted">
-                <span className="h-px w-6 bg-gold" />
-                {h.hero.note}
-              </p>
-            </Reveal>
           </div>
 
           <div className="relative mx-auto w-full max-w-[440px] lg:max-w-none">
