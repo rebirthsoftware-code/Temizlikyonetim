@@ -9,7 +9,6 @@ const credits = [
   ["Bruno Acampora", "CC BY-SA 3.0", "Villa_Miragalli_infinity_swimminh_pool.jpg"],
   ["Jkrona, alternate-immobilien.de", "CC BY-SA 4.0", "Alternate_Art_%26_Design.jpg"],
   ["BaonguyenCaravelas", "CC BY-SA 4.0", "Caravelle_Saigon_-_Signature_Studio_Room.jpg"],
-  ["Shixart1985", "CC BY 2.0", "Cozy_living_room_setting_with_a_yellow_sofa_and_a_coffee_table_adorned_with_cups_and_a_flower_pot.jpg"],
   ["Shixart1985", "CC BY 2.0", "Modern_living_room_with_stylish_furniture_and_a_view_of_the_outdoors_in_a_cozy_apartment_setting.jpg"],
 ];
 
