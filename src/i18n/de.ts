@@ -152,7 +152,7 @@ const de: Dict = {
     yacht: {
       name: "Yachtreinigung",
       short: "Professionelle Reinigung der Innen- und Außenbereiche von Yachten und Booten, geeignet für empfindliche Oberflächen.",
-      lead: "",
+      lead: "Professionelle Reinigung für die besonderen Anforderungen von Yachten und Booten. Mit Verfahren, die zu empfindlichen Oberflächen, hochwertigen Materialien und dem Leben an Bord passen, reinigen wir Innen- und Außenbereiche mit Sorgfalt.",
       intro:
         "Die Oberflächen einer Yacht sind empfindlich, und die auf See verwendeten Materialien brauchen besondere Sorgfalt. Wir reinigen Ihre Yacht vom Deck bis zu den Kabinen, vor oder nach einer Fahrt.",
       includes: [
@@ -168,7 +168,7 @@ const de: Dict = {
     hotel: {
       name: "Hotelreinigung",
       short: "Reinigungslösungen für Hotelzimmer und Gemeinschaftsbereiche, bei denen Hygiene, Ordnung und Gästezufriedenheit im Mittelpunkt stehen.",
-      lead: "",
+      lead: "Die Zufriedenheit der Gäste beginnt mit makelloser Sauberkeit. ECORA bietet professionelle Lösungen für den Reinigungsbedarf von Hotels und Unterkünften. Von den Gästezimmern bis zu den Gemeinschaftsbereichen unterstützen wir die Qualität des Aufenthalts mit Hygiene, Ordnung und Liebe zum Detail.",
       intro:
         "Der erste Eindruck eines Gastes beginnt mit der Sauberkeit. Vor der Saisoneröffnung bereiten wir Ihr Haus von Grund auf vor, und während der Saison unterstützen wir Sie bei Zimmern und Gemeinschaftsbereichen.",
       includes: [
@@ -232,7 +232,7 @@ const de: Dict = {
     office: {
       name: "Büroreinigung",
       short: "Regelmäßige, hygienische und professionelle Reinigung für Arbeitsbereiche und gemeinsam genutzte Flächen.",
-      lead: "",
+      lead: "Produktive Arbeitsplätze beginnen mit einer sauberen und ordentlichen Umgebung. ECORA bietet professionelle Reinigung für den Bedarf von Büros und gewerblichen Arbeitsbereichen.",
       intro:
         "Ein sauberes Büro macht für Mitarbeitende und Besucher einen Unterschied. Wir reinigen Arbeitsbereiche, Besprechungsräume und Gemeinschaftsflächen, ohne Ihren Arbeitsalltag zu stören.",
       includes: [

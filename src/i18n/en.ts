@@ -152,7 +152,7 @@ const en: Dict = {
     yacht: {
       name: "Yacht cleaning",
       short: "Professional cleaning for the interior and exterior living areas of yachts and boats, suited to delicate surfaces.",
-      lead: "",
+      lead: "Professional cleaning services for the particular needs of yachts and boats. With methods suited to delicate surfaces, quality materials and the demands of life on board, we provide careful cleaning inside and out.",
       intro:
         "A yacht's surfaces are delicate, and marine materials need special care. We clean your yacht from deck to cabins, before or after a trip.",
       includes: [
@@ -168,7 +168,7 @@ const en: Dict = {
     hotel: {
       name: "Hotel cleaning",
       short: "Cleaning solutions for hotel rooms and common areas that put hygiene, order and guest satisfaction first.",
-      lead: "",
+      lead: "Guest satisfaction begins with flawless cleaning. ECORA offers professional solutions for the cleaning needs of hotels and accommodation facilities. From guest rooms to common areas, we support the quality of the stay with hygiene, order and attention to detail at every point.",
       intro:
         "A guest's first impression starts with cleanliness. We prepare your property from top to bottom before the season opens and support you with rooms and common areas during the season.",
       includes: [
@@ -232,7 +232,7 @@ const en: Dict = {
     office: {
       name: "Office cleaning",
       short: "Regular, hygienic and professional cleaning for workspaces and shared areas.",
-      lead: "",
+      lead: "Productive workspaces begin with clean and tidy surroundings. ECORA offers professional cleaning services for the needs of offices and commercial workspaces.",
       intro:
         "A clean office makes a difference for both staff and visitors. We clean workspaces, meeting rooms and shared areas without disrupting your working day.",
       includes: [

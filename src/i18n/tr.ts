@@ -150,7 +150,7 @@ const tr = {
     yacht: {
       name: "Yat temizliği",
       short: "Yat ve teknelerin iç ve dış yaşam alanlarına özel, hassas yüzeylere uygun profesyonel temizlik.",
-      lead: "",
+      lead: "Yat ve teknelerin özel ihtiyaçlarına yönelik profesyonel temizlik hizmetleri sunar. Hassas yüzeylere, kaliteli malzemelere ve yat yaşamının gerekliliklerine uygun yöntemlerle iç ve dış alanlarda özenli temizlik sağlıyoruz.",
       intro:
         "Bir yatın yüzeyleri hassastır ve denizde kullanılan malzemeler ayrı özen ister. Güverteden kabinlere kadar yatınızı sefer öncesinde ya da sonrasında temizleriz.",
       includes: [
@@ -166,7 +166,7 @@ const tr = {
     hotel: {
       name: "Otel temizliği",
       short: "Otel odaları ve ortak alanlar için hijyen, düzen ve misafir memnuniyetini ön planda tutan temizlik çözümleri.",
-      lead: "",
+      lead: "Misafir memnuniyeti, kusursuz temizlikle başlar. ECORA otel ve konaklama tesislerinin temizlik ihtiyaçlarına yönelik profesyonel çözümler sunar. Misafir odalarından ortak kullanım alanlarına kadar her noktada hijyen, düzen ve detaylara gösterilen özenle konaklama deneyiminin kalitesini destekliyoruz.",
       intro:
         "Misafirin ilk izlenimi temizlikle başlar. Sezon açılışından önce tesisinizi baştan sona hazırlar, sezon içinde de odalar ve ortak alanlar için destek veririz.",
       includes: [
@@ -230,7 +230,7 @@ const tr = {
     office: {
       name: "Ofis temizliği",
       short: "Çalışma alanları ve ortak kullanım noktaları için düzenli, hijyenik ve profesyonel temizlik.",
-      lead: "",
+      lead: "Verimli çalışma alanları, temiz ve düzenli ortamlarla başlar. ECORA ofis ve ticari çalışma alanlarının ihtiyaçlarına yönelik profesyonel temizlik hizmetleri sunar.",
       intro:
         "Temiz bir ofis, hem çalışanlar hem de ziyaretçiler için fark yaratır. Çalışma alanlarını, toplantı odalarını ve ortak kullanım noktalarını mesai düzeninizi aksatmadan temizleriz.",
       includes: [
