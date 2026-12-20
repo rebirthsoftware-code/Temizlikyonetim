@@ -39,8 +39,10 @@ const en: Dict = {
   home: {
     hero: {
       eyebrow: "Home · Villa · Yacht · Hotel",
-      title: ["A spotless", "place is", "one message", "away."],
-      sub: "Professional cleaning, from homes to yachts and villas to hotels. No forms to fill in: message us on WhatsApp and tell us what you need.",
+      title: ["The touch of nature in your living spaces,", "the quality of professional cleaning"],
+      sub: "Professional cleaning solutions for homes, villas, yachts and hotels. Attentive service, environmentally conscious products and flawless details.",
+      cta: "Reach us on WhatsApp",
+      cta2: "Discover our services",
       note: "Quotes and appointments via WhatsApp only.",
     },
     intro: {
@@ -103,8 +105,8 @@ const en: Dict = {
   ],
   servicesPage: {
     eyebrow: "Our services",
-    title: "The right cleaning for every space.",
-    text: "We offer nine services, from your home to your yacht and from your hotel to your newly finished building. Each one can be done as Standard or Eco.",
+    title: "Professional cleaning solutions tailored to every space",
+    text: "From homes to villas and from yachts to hotels, we offer carefully planned cleaning services for different living spaces. Discover the service that fits your needs.",
     includes: "What we do",
     suited: "Who it is for",
     typesTitle: "Standard or Eco?",

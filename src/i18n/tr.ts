@@ -37,8 +37,10 @@ const tr = {
   home: {
     hero: {
       eyebrow: "Ev · Villa · Yat · Otel",
-      title: ["Tertemiz", "bir mekân,", "tek mesaj", "uzağınızda."],
-      sub: "Evden yata, villadan otele profesyonel temizlik. Form doldurmak yok: WhatsApp'tan yazın, ihtiyacınızı konuşalım.",
+      title: ["Yaşam alanlarınızda doğanın dokunuşu,", "profesyonel temizliğin kalitesi"],
+      sub: "Ev, villa, yat ve oteller için profesyonel temizlik çözümleri. Özenli hizmet, çevreye duyarlı ürünler ve kusursuz detaylar.",
+      cta: "WhatsApp'tan bize ulaşın",
+      cta2: "Hizmetlerimizi keşfedin",
       note: "Teklif ve randevu yalnızca WhatsApp üzerinden.",
     },
     intro: {
@@ -47,8 +49,8 @@ const tr = {
       text: "ECORA, yaşadığınız ve ağırladığınız her mekânı özenle temizler. İster alışık olduğunuz profesyonel temizliği, ister tek bir kimyasal ürün kullanılmayan Eco temizliği seçin; ekibimiz aynı titizlikle çalışır.",
     },
     options: {
-      std: { t: "Standard Cleaning", d: "Profesyonel ürünler ve yöntemlerle kapsamlı temizlik." },
-      eco: { t: "Eco Cleaning", d: "Çevreye duyarlı ürünler ve daha sürdürülebilir temizlik yaklaşımı." },
+      std: { t: "Standart Temizlik", d: "Profesyonel ürünler ve yöntemlerle kapsamlı temizlik." },
+      eco: { t: "Eco Temizlik", d: "Çevreye duyarlı ürünler ve daha sürdürülebilir temizlik yaklaşımı." },
     },
     types: {
       eyebrow: "Temizlik seçenekleri",
@@ -101,16 +103,16 @@ const tr = {
   ],
   servicesPage: {
     eyebrow: "Hizmetlerimiz",
-    title: "Her mekân için doğru temizlik.",
-    text: "Evinizden yatınıza, otelinizden yeni biten inşaatınıza kadar dokuz hizmet sunuyoruz. Her biri Standart ya da Eco seçeneğiyle yapılabilir.",
+    title: "Her mekâna özel, profesyonel temizlik çözümleri",
+    text: "Evlerden villalara, yatlardan otellere kadar farklı yaşam alanları için özenle planlanmış temizlik hizmetleri sunuyoruz. İhtiyacınıza uygun hizmeti keşfedin.",
     includes: "Neler yapılır",
     suited: "Kimler için",
     typesTitle: "Standart mı, Eco mu?",
     typesText: "Bu hizmeti iki şekilde de isteyebilirsiniz. Seçin, mesajınıza ekleyelim.",
     scopeNote: "Kapsam, mekânınıza göre birlikte netleştirilir.",
     cards: {
-      std: { t: "Standard Cleaning", d: "Profesyonel ürünlerle kapsamlı temizlik." },
-      eco: { t: "Eco Cleaning", d: "Çevreye duyarlı ürünlerle kimyasalsız temizlik." },
+      std: { t: "Standart Temizlik", d: "Profesyonel ürünlerle kapsamlı temizlik." },
+      eco: { t: "Eco Temizlik", d: "Çevreye duyarlı ürünlerle kimyasalsız temizlik." },
     },
     others: "Diğer hizmetler",
   },

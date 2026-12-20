@@ -5,7 +5,7 @@ import { Text, ghostCls } from "./ui";
 const names: Record<string, string> = {
   title: "Başlık", text: "Metin", eyebrow: "Üst etiket", sub: "Alt metin", note: "Not", name: "Ad", short: "Kısa açıklama",
   intro: "Tanıtım", includes: "Kapsam maddeleri", suited: "Kimler için uygun", items: "Maddeler", t: "Başlık", d: "Açıklama",
-  q: "Soru", a: "Yanıt", h: "Başlık", p: "Paragraflar", list: "Liste", description: "Açıklama", cta: "Düğme yazısı", cards: "Standard / Eco kutuları", lead: "Hizmet sayfası giriş yazısı (boşsa kısa açıklama)", options: "Standard / Eco tanıtımı", std: "Standard", eco: "Eco",
+  q: "Soru", a: "Yanıt", h: "Başlık", p: "Paragraflar", list: "Liste", description: "Açıklama", cta: "Düğme yazısı", cta2: "İkinci düğme yazısı", cards: "Standard / Eco kutuları", lead: "Hizmet sayfası giriş yazısı (boşsa kısa açıklama)", options: "Standard / Eco tanıtımı", std: "Standard", eco: "Eco",
   hero: "Açılış", types: "Temizlik seçenekleri", services: "Hizmetler", why: "Neden biz", process: "Nasıl çalışır", final: "Son çağrı",
   compare: "Önce / sonra (kullanılmıyor)", sections: "Bölümler", fields: "Alan adları", privacy: "Gizlilik ve KVKK", legal: "Yasal bilgiler",
   nav: "Menü", updated: "Güncelleme etiketi", companyTitle: "İşletme bilgileri başlığı",

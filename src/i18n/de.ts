@@ -39,8 +39,10 @@ const de: Dict = {
   home: {
     hero: {
       eyebrow: "Haus · Villa · Yacht · Hotel",
-      title: ["Ein makelloser", "Ort ist nur", "eine Nachricht", "entfernt."],
-      sub: "Professionelle Reinigung, vom Haus bis zur Yacht, von der Villa bis zum Hotel. Kein Formular: Schreiben Sie uns auf WhatsApp und wir besprechen, was Sie brauchen.",
+      title: ["Ein Hauch Natur in Ihren Wohnräumen,", "die Qualität professioneller Reinigung"],
+      sub: "Professionelle Reinigungslösungen für Häuser, Villen, Yachten und Hotels. Sorgfältiger Service, umweltbewusste Produkte und makellose Details.",
+      cta: "Schreiben Sie uns auf WhatsApp",
+      cta2: "Unsere Leistungen entdecken",
       note: "Angebote und Termine nur über WhatsApp.",
     },
     intro: {
@@ -49,8 +51,8 @@ const de: Dict = {
       text: "ECORA reinigt jeden Ort, an dem Sie leben und Gäste empfangen, mit Sorgfalt. Wählen Sie die professionelle Reinigung, die Sie kennen, oder die Öko-Reinigung ohne ein einziges chemisches Produkt. Unser Team arbeitet in beiden Fällen mit derselben Gründlichkeit.",
     },
     options: {
-      std: { t: "Standard Cleaning", d: "Umfassende Reinigung mit professionellen Produkten und Methoden." },
-      eco: { t: "Eco Cleaning", d: "Umweltbewusste Produkte und ein nachhaltigerer Reinigungsansatz." },
+      std: { t: "Standardreinigung", d: "Umfassende Reinigung mit professionellen Produkten und Methoden." },
+      eco: { t: "Öko-Reinigung", d: "Umweltbewusste Produkte und ein nachhaltigerer Reinigungsansatz." },
     },
     types: {
       eyebrow: "Reinigungsoptionen",
@@ -103,16 +105,16 @@ const de: Dict = {
   ],
   servicesPage: {
     eyebrow: "Unsere Leistungen",
-    title: "Die richtige Reinigung für jeden Ort.",
-    text: "Wir bieten neun Leistungen an, von Ihrem Zuhause bis zu Ihrer Yacht, von Ihrem Hotel bis zu Ihrem gerade fertiggestellten Bau. Jede ist als Standard- oder Öko-Reinigung möglich.",
+    title: "Professionelle Reinigungslösungen für jeden Raum",
+    text: "Von Wohnungen bis zu Villen, von Yachten bis zu Hotels bieten wir sorgfältig geplante Reinigungsleistungen für unterschiedliche Lebensräume. Entdecken Sie die Leistung, die zu Ihrem Bedarf passt.",
     includes: "Was wir machen",
     suited: "Für wen",
     typesTitle: "Standard oder Öko?",
     typesText: "Sie können diese Leistung auf beide Arten anfragen. Wählen Sie aus, und wir fügen es Ihrer Nachricht hinzu.",
     scopeNote: "Den Umfang legen wir gemeinsam fest, passend zu Ihren Räumen.",
     cards: {
-      std: { t: "Standard Cleaning", d: "Umfassende Reinigung mit professionellen Produkten." },
-      eco: { t: "Eco Cleaning", d: "Reinigung ohne Chemie mit umweltbewussten Produkten." },
+      std: { t: "Standardreinigung", d: "Umfassende Reinigung mit professionellen Produkten." },
+      eco: { t: "Öko-Reinigung", d: "Reinigung ohne Chemie mit umweltbewussten Produkten." },
     },
     others: "Weitere Leistungen",
   },

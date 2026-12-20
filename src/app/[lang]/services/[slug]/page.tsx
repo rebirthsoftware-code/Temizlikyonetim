@@ -72,7 +72,7 @@ export default async function Service({ params }: Props) {
           <Stagger className="mt-10 grid gap-4 sm:grid-cols-2 md:mt-14 md:gap-6">
             <StaggerItem className="rounded-[24px] bg-cream p-6 md:p-8">
               <Spark className="h-8 w-8 text-olive" />
-              <h2 className="mt-4 font-sans text-[22px] font-semibold md:text-[26px]">{p.cards.std.t}</h2>
+              <h2 className="mt-4 text-[22px] !font-semibold md:text-[26px]">{p.cards.std.t}</h2>
               <p className="mt-2 max-w-[34ch] text-muted">{p.cards.std.d}</p>
             </StaggerItem>
             <StaggerItem className="rounded-[24px] bg-sage p-6 md:p-8">
@@ -80,7 +80,7 @@ export default async function Service({ params }: Props) {
                 <path d="M20 4C10 4 5 9 5 15c0 1.6.5 3 1.2 4C13 19 20 14 20 4z" />
                 <path d="M4 20c2.5-5 6.5-9 12-12" />
               </svg>
-              <h2 className="mt-4 font-sans text-[22px] font-semibold md:text-[26px]">{p.cards.eco.t}</h2>
+              <h2 className="mt-4 text-[22px] !font-semibold md:text-[26px]">{p.cards.eco.t}</h2>
               <p className="mt-2 max-w-[34ch] text-muted">{p.cards.eco.d}</p>
             </StaggerItem>
           </Stagger>

@@ -6,7 +6,7 @@ type Leaf = { x: number; y: number; s: number; v: number; phase: number; rot: nu
 type Bubble = { x: number; y: number; r: number; v: number; phase: number; gold: boolean };
 
 /** Arka planda ağır ağır yükselen sabun köpükleri ve süzülerek düşen yapraklar. Görünmediğinde durur. */
-export default function Bubbles({ tone = "light", count = 16 }: { tone?: "light" | "dark"; count?: number }) {
+export default function Bubbles({ tone = "light", count = 16, leaves: leafN }: { tone?: "light" | "dark"; count?: number; leaves?: number }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -20,7 +20,7 @@ export default function Bubbles({ tone = "light", count = 16 }: { tone?: "light"
     let visible = true;
     let bubbles: Bubble[] = [];
     let leaves: Leaf[] = [];
-    const leafCount = Math.max(4, Math.round(count * 0.55));
+    const leafCount = leafN ?? Math.max(4, Math.round(count * 0.55));
 
     const makeLeaf = (anywhere: boolean): Leaf => {
       const depth = 0.45 + Math.random() * 0.55;
@@ -167,7 +167,7 @@ export default function Bubbles({ tone = "light", count = 16 }: { tone?: "light"
       ro.disconnect();
       io.disconnect();
     };
-  }, [tone, count]);
+  }, [tone, count, leafN]);
 
   return <canvas ref={ref} aria-hidden className="pointer-events-none absolute inset-0 h-full w-full" />;
 }

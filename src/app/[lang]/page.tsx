@@ -25,13 +25,13 @@ export default async function Home({ params }: LangParams) {
       {/* Açılış */}
       <section className="relative overflow-hidden pt-[112px] md:pt-[130px]">
         <Liquid />
-        <Bubbles />
+        <Bubbles count={4} leaves={2} />
         <div className="wrap relative grid items-center gap-12 pb-16 md:pb-24 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
           <div>
             <Reveal y={12} hero>
               <p className="eyebrow">{h.hero.eyebrow}</p>
             </Reveal>
-            <h1 className="mt-6 text-[clamp(54px,11.2vw,158px)] leading-[0.9] rtl:text-[clamp(46px,9vw,120px)]">
+            <h1 className="mt-6 text-[clamp(36px,5vw,76px)] !font-bold leading-[1.04] rtl:leading-[1.4]">
               <Lines lines={h.hero.title} delay={0.25} hero />
             </h1>
             <Reveal delay={0.75} hero>
@@ -39,10 +39,10 @@ export default async function Home({ params }: LangParams) {
             </Reveal>
             <Reveal delay={0.9} hero className="mt-9 flex flex-wrap items-center gap-3">
               <Magnetic>
-                <WaButton message={d.wa.general}>{d.common.whatsapp}</WaButton>
+                <WaButton message={d.wa.general}>{h.hero.cta}</WaButton>
               </Magnetic>
               <Link href={`/${lang}/services`} className="btn btn-ghost">
-                <span>{d.common.seeServices}</span>
+                <span>{h.hero.cta2}</span>
                 <Arrow />
               </Link>
             </Reveal>
