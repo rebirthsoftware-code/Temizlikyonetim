@@ -184,7 +184,7 @@ const en: Dict = {
     construction: {
       name: "Post-construction cleaning",
       short: "Thorough removal of the dust, residue and dirt left after renovation and construction.",
-      lead: "",
+      lead: "The fine dust, paint residue and building dirt left in living spaces after construction and renovation call for a specialised approach to cleaning. ECORA provides detailed cleaning for newly completed or renovated homes, villas and commercial spaces, using equipment and professional methods suited to each surface.",
       intro:
         "When construction or renovation ends, the space is not yet ready to live in. We remove the fine dust and the paint and mortar residue, and hand the space over ready to move in.",
       includes: [

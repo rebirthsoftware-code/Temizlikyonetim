@@ -182,7 +182,7 @@ const tr = {
     construction: {
       name: "İnşaat sonrası temizlik",
       short: "Tadilat ve inşaat sonrasında oluşan toz, kalıntı ve kirlerin detaylı şekilde temizlenmesi.",
-      lead: "",
+      lead: "İnşaat ve tadilat süreçlerinin ardından yaşam alanlarında oluşan ince toz, boya kalıntıları ve inşaat kirleri özel bir temizlik yaklaşımı gerektirir. ECORA, yeni tamamlanan veya yenilenen ev, villa ve ticari alanlar için yüzeylerin özelliklerine uygun ekipman ve profesyonel temizlik yöntemleriyle detaylı temizlik hizmeti sunar.",
       intro:
         "İnşaat ya da tadilat bittiğinde mekân henüz yaşamaya hazır değildir. İnce tozu, boya ve harç kalıntılarını temizler, mekânı taşınmaya hazır halde teslim ederiz.",
       includes: [

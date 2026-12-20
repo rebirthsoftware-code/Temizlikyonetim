@@ -184,7 +184,7 @@ const de: Dict = {
     construction: {
       name: "Bauendreinigung",
       short: "Gründliche Entfernung von Staub, Rückständen und Schmutz nach Renovierung und Bau.",
-      lead: "",
+      lead: "Feiner Staub, Farbreste und Bauschmutz, die nach Bau- und Renovierungsarbeiten in Wohnräumen zurückbleiben, erfordern eine besondere Art der Reinigung. ECORA bietet eine gründliche Reinigung für neu fertiggestellte oder renovierte Häuser, Villen und Gewerbeflächen, mit Geräten und professionellen Verfahren, die zur jeweiligen Oberfläche passen.",
       intro:
         "Wenn Bau oder Renovierung abgeschlossen sind, ist der Ort noch nicht bezugsfertig. Wir entfernen Feinstaub sowie Farb- und Mörtelreste und übergeben die Räume bezugsfertig.",
       includes: [
