@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type ReactNode } from "react";
+import { createContext, useContext, useRef, useState, type ReactNode } from "react";
 
 export const inputCls =
   "w-full rounded-xl border border-line bg-paper px-3.5 py-2.5 text-[15px] text-ink outline-none transition-colors focus:border-olive";
@@ -38,6 +38,9 @@ export function Card({ title, text, children }: { title: string; text?: string; 
   );
 }
 
+/** Görsel deposu (Vercel Blob) bağlı mı? Bağlı değilse yükleme düğmesi gösterilmez. */
+export const UploadsContext = createContext(false);
+
 const uploadErrors: Record<string, string> = {
   size: "Dosya 4 MB'tan büyük.",
   type: "Yalnızca JPEG, PNG ya da WebP yüklenebilir.",
@@ -51,6 +54,10 @@ export function ImagePicker({ label, value, fallback, onChange, hint }: { label:
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const shown = value ?? fallback;
+  const canUpload = useContext(UploadsContext);
+  const [name, setName] = useState("");
+  const path = `/img/${name.trim().replace(/^\/?(public\/)?(img\/)?/, "")}`;
+  const nameOk = /^\/img\/[A-Za-z0-9._-]+\.(jpe?g|png|webp)$/i.test(path);
 
   async function upload(file: File) {
     setBusy(true);
@@ -78,9 +85,11 @@ export function ImagePicker({ label, value, fallback, onChange, hint }: { label:
         </div>
         <div className="flex flex-wrap gap-2">
           <input ref={input} type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) upload(f); e.target.value = ""; }} />
-          <button type="button" className={ghostCls} disabled={busy} onClick={() => input.current?.click()}>
-            {busy ? "Yükleniyor…" : "Görsel yükle"}
-          </button>
+          {canUpload && (
+            <button type="button" className={ghostCls} disabled={busy} onClick={() => input.current?.click()}>
+              {busy ? "Yükleniyor…" : "Görsel yükle"}
+            </button>
+          )}
           {value !== fallback && (
             <button type="button" className={ghostCls} onClick={() => onChange(fallback)}>
               Varsayılana dön
@@ -93,6 +102,36 @@ export function ImagePicker({ label, value, fallback, onChange, hint }: { label:
           )}
         </div>
       </div>
+      <div className="flex flex-wrap items-center gap-2">
+        <input
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          placeholder="Depodaki dosya adı, ör. villa-2.jpg"
+          className="min-w-[220px] flex-1 rounded-xl border border-line bg-paper px-3 py-2 text-sm"
+        />
+        <button type="button" className={ghostCls} disabled={!nameOk} onClick={() => { onChange(path); setName(""); }}>
+          Bu dosyayı kullan
+        </button>
+      </div>
+      <span className="text-xs text-muted">
+        Fotoğrafı GitHub deposunda <b>public/img</b> klasörüne ekleyin, sonra dosya adını buraya yazın. Yeni eklenen dosya yaklaşık 2 dakika sonra görünür.
+        {value?.startsWith("/img/") ? ` Şu an: ${value}` : ""}
+      </span>
+      <div className="flex flex-wrap items-center gap-2">
+        <input
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          placeholder="Depodaki dosya adı, ör. villa-2.jpg"
+          className="min-w-[220px] flex-1 rounded-xl border border-line bg-paper px-3 py-2 text-sm"
+        />
+        <button type="button" className={ghostCls} disabled={!nameOk} onClick={() => { onChange(path); setName(""); }}>
+          Bu dosyayı kullan
+        </button>
+      </div>
+      <span className="text-xs text-muted">
+        Fotoğrafı GitHub deposunda <b>public/img</b> klasörüne ekleyin, sonra dosya adını buraya yazın. Yeni eklenen dosya yaklaşık 2 dakika sonra görünür.
+        {value?.startsWith("/img/") ? ` Şu an: ${value}` : ""}
+      </span>
       {hint && <span className="text-xs text-muted">{hint}</span>}
       {error && <span className="text-xs font-medium text-red-700">{error}</span>}
     </div>

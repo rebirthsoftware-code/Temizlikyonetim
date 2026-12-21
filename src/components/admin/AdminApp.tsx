@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { locales, localeNames, type Locale } from "@/i18n";
 import { blankService, cleanImages, cleanServices, cleanSite, cleanTheme, conform, mergeDict, SLUG, type Images, type ServiceMeta, type Site, type Theme } from "@/content/model";
 import Tree from "./Tree";
-import { btnCls, Card, Field, ghostCls, ImagePicker, inputCls, Text } from "./ui";
+import { btnCls, Card, Field, ghostCls, ImagePicker, inputCls, Text, UploadsContext } from "./ui";
 
 type Rec = Record<string, unknown>;
 type DictLike = Rec & { services: Record<string, typeof blankService> };
@@ -150,6 +150,7 @@ export default function AdminApp() {
   );
 
   return (
+    <UploadsContext.Provider value={status.uploads}>
     <div className="mx-auto max-w-[1100px] px-4 pb-32 pt-6 md:px-8">
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -162,10 +163,9 @@ export default function AdminApp() {
         </div>
       </header>
 
-      {(!status.store || !status.uploads) && (
+      {!status.store && (
         <p className="mt-5 rounded-2xl border border-gold bg-paper p-4 text-sm">
-          {!status.store && <span className="block"><b>Veritabanı bağlı değil:</b> değişiklikler kaydedilemez. Vercel projenize Upstash Redis ekleyin.</span>}
-          {!status.uploads && <span className="block"><b>Görsel deposu bağlı değil:</b> fotoğraf yüklenemez. Vercel projenize Blob deposu ekleyin.</span>}
+          <b>Veritabanı bağlı değil:</b> değişiklikler kaydedilemez. Vercel projenize Upstash Redis bağlayın ve yeniden yayın alın (Redeploy).
         </p>
       )}
 
@@ -249,6 +249,7 @@ export default function AdminApp() {
         </div>
       </div>
     </div>
+    </UploadsContext.Provider>
   );
 }
 
