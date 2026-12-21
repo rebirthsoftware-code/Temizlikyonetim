@@ -18,7 +18,7 @@ export const siteDefaults = {
   /** Yasal metinlerin son güncellenme tarihi (GG.AA.YYYY) */
   legalUpdated: "20.12.2026",
   /** Sitenin yayındaki adresi (SEO için) */
-  url: "https://ecora.vercel.app",
+  url: "https://temizlikyonetim.vercel.app",
 };
 export type Site = typeof siteDefaults;
 
