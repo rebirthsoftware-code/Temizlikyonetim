@@ -51,6 +51,14 @@ Adres: `https://<kullanıcı>.github.io/<depo>/`
 Fotoğraflar Wikimedia Commons'tan alınmıştır ve temsilîdir. Lisansları gereği yazar atıfları alt bilgide
 (`src/components/Footer.tsx`) yer alır; fotoğraf değiştirilirse atıf da güncellenmelidir.
 
+## Görsellerin adresi
+
+Vercel'de `public/img` içindeki görseller Vercel'in kotasını harcamamak için GitHub Pages yayınından
+(`https://rebirthsoftware-code.github.io/Temizlikyonetim/img/...`) çekilir (`src/lib/asset.ts`). Bu yüzden
+GitHub Pages yayını açık kalmalıdır. Depoya eklenen yeni bir görsel, Pages yayını bittiğinde (yaklaşık 2 dakika) görünür.
+Görsellerin yeniden Vercel'den gelmesi için Vercel'de `NEXT_PUBLIC_IMAGE_BASE` değişkenini boş değerle tanımlayın.
+Vercel'in görsel dönüştürme özelliği kapalıdır (`images.unoptimized`).
+
 ## Yasal sayfalar ve güvenlik
 
 - İşletme bilgileri (unvan, adres, vergi dairesi/no, MERSİS, e-posta, KEP) `src/content/model.ts` içindeki `siteDefaults.legal` alanına (ya da yönetim panelinden) yazılır; dolu olan satırlar **Yasal bilgiler** sayfasında görünür.

@@ -9,7 +9,7 @@ const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://*.public.blob.vercel-storage.com",
+  "img-src 'self' data: blob: https://*.public.blob.vercel-storage.com https://rebirthsoftware-code.github.io",
   "font-src 'self' data:",
   `connect-src 'self'${dev ? " ws:" : ""}`,
   "object-src 'none'",
@@ -34,10 +34,8 @@ const nextConfig = {
   /* Eski telefon tarayıcıları için: bu paketler de hedef tarayıcı listesine göre dönüştürülür. */
   transpilePackages: ["motion", "framer-motion", "motion-dom", "motion-utils", "lenis"],
   images: {
-    formats: ["image/avif", "image/webp"],
-    unoptimized: pages,
-    /* Panelden yüklenen görseller Vercel Blob üzerinde durur. */
-    remotePatterns: [{ protocol: "https", hostname: "*.public.blob.vercel-storage.com" }],
+    /* Görseller olduğu gibi sunulur: Vercel'in görsel dönüştürme kotası kullanılmaz. */
+    unoptimized: true,
   },
   ...(pages
     ? { output: "export", trailingSlash: true, basePath: process.env.NEXT_PUBLIC_BASE_PATH || undefined }
