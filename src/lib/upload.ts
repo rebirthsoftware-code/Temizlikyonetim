@@ -3,9 +3,12 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import { randomBytes } from "node:crypto";
 import { put } from "@vercel/blob";
+import { envBySuffix } from "@/content/store";
+
+const blobToken = () => envBySuffix("BLOB_READ_WRITE_TOKEN");
 
 const local = () => (process.env.NODE_ENV !== "production" || process.env.ECORA_LOCAL === "1") && process.env.UPLOAD_LOCAL === "1";
-export const uploadKind = (): "blob" | "local" | null => (process.env.BLOB_READ_WRITE_TOKEN ? "blob" : local() ? "local" : null);
+export const uploadKind = (): "blob" | "local" | null => (blobToken() ? "blob" : local() ? "local" : null);
 
 export const MAX_BYTES = 4 * 1024 * 1024;
 
@@ -21,7 +24,7 @@ export function sniff(b: Uint8Array): { ext: string; type: string } | null {
 export async function saveImage(bytes: Uint8Array, kind: { ext: string; type: string }): Promise<string> {
   const name = `${Date.now().toString(36)}-${randomBytes(6).toString("hex")}.${kind.ext}`;
   if (uploadKind() === "blob") {
-    const blob = await put(`site/${name}`, Buffer.from(bytes), { access: "public", contentType: kind.type, addRandomSuffix: false });
+    const blob = await put(`site/${name}`, Buffer.from(bytes), { access: "public", contentType: kind.type, addRandomSuffix: false, token: blobToken() });
     return blob.url;
   }
   const dir = path.join(process.cwd(), "public", "uploads");
