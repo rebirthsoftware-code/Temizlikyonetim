@@ -22,7 +22,7 @@ import Cursor from "@/components/Cursor";
 import Preloader from "@/components/Preloader";
 import { getLegal } from "@/content";
 import { ScrollProgress } from "@/components/motion";
-import { InstagramIcon, WhatsAppIcon } from "@/components/icons";
+import { InstagramIcon, WhatsAppLogo } from "@/components/icons";
 
 /* Geçersiz dil adresleri load() içinde 404 olur. */
 export const dynamicParams = true;
@@ -99,9 +99,9 @@ export default async function RootLayout({ children, params }: { children: React
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
-              className="fixed bottom-[88px] end-5 z-30 grid h-14 w-14 place-items-center rounded-full border border-line bg-paper text-deep shadow-[0_10px_30px_rgba(31,36,22,.22)] transition-transform duration-300 hover:scale-110 md:hidden"
+              className="fixed bottom-[88px] end-5 z-30 grid h-14 w-14 place-items-center rounded-full bg-deep text-paper shadow-[0_10px_30px_rgba(31,36,22,.35)] transition-transform duration-300 hover:scale-110 md:hidden"
             >
-              <InstagramIcon className="h-6 w-6" />
+              <InstagramIcon className="h-7 w-7" />
             </a>
           )}
           <a
@@ -111,7 +111,7 @@ export default async function RootLayout({ children, params }: { children: React
             aria-label={d.common.whatsapp}
             className="fixed bottom-5 end-5 z-30 grid h-14 w-14 place-items-center rounded-full bg-deep text-paper shadow-[0_10px_30px_rgba(31,36,22,.35)] transition-transform duration-300 hover:scale-110 md:hidden"
           >
-            <WhatsAppIcon className="h-6 w-6" />
+            <WhatsAppLogo className="h-7 w-7" />
           </a>
         </Providers>
       </body>

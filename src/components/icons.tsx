@@ -14,6 +14,20 @@ export function WhatsAppIcon({ className = "h-5 w-5" }: { className?: string }) 
   );
 }
 
+/** WhatsApp işareti: konuşma balonu içinde ahize. Sitenin renklerinde çizilir. */
+export function WhatsAppLogo({ className = "h-6 w-6" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden className={className} {...stroke} strokeWidth={1.7}>
+      <path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.7-5.2A8.5 8.5 0 1 1 21 12z" />
+      <path
+        d="M9.5 7.9c-.4 0-.8.2-1 .7-.5 1.300.1 3.100 1.800 4.900s3.600 2.500 4.900 2.100c.5-.2.8-.6.800-1v-1l-1.900-1-.900.900c-.900-.400-1.900-1.400-2.300-2.300l.9-.9-.9-1.900z"
+        fill="currentColor"
+        stroke="none"
+      />
+    </svg>
+  );
+}
+
 export function InstagramIcon({ className = "h-5 w-5" }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden className={className} {...stroke} strokeWidth={1.7}>
