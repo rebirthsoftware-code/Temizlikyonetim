@@ -5,6 +5,8 @@ import MessageBuilder from "@/components/MessageBuilder";
 import WaButton from "@/components/WaButton";
 import { Magnetic, Reveal } from "@/components/motion";
 import { PageHero } from "@/components/sections";
+import { InstagramIcon } from "@/components/icons";
+import { instagramHandle } from "@/content/model";
 
 export async function generateMetadata({ params }: LangParams): Promise<Metadata> {
   const { lang, d } = await load(params);
@@ -18,6 +20,7 @@ export default async function Contact({ params }: LangParams) {
     { k: p.phone, v: site.phoneText, href: waLink(site.whatsapp, d.wa.general), ltr: true },
     ...(site.area ? [{ k: p.area, v: site.area }] : []),
     ...(site.hours ? [{ k: p.hours, v: site.hours }] : []),
+    ...(site.instagram ? [{ k: "Instagram", v: instagramHandle(site.instagram), href: site.instagram, ltr: true, icon: true }] : []),
   ];
   return (
     <>
@@ -37,7 +40,8 @@ export default async function Contact({ params }: LangParams) {
                 <dt className="text-xs font-semibold uppercase tracking-[0.18em] text-olive rtl:tracking-normal">{it.k}</dt>
                 <dd className="mt-2 font-display text-[clamp(30px,3.6vw,46px)] leading-tight">
                   {"href" in it && it.href ? (
-                    <a href={it.href} target="_blank" rel="noopener noreferrer" className="link-line" dir="ltr">
+                    <a href={it.href} target="_blank" rel="noopener noreferrer" className="link-line inline-flex items-center gap-3" dir="ltr">
+                      {"icon" in it && it.icon && <InstagramIcon className="h-[0.8em] w-[0.8em] flex-none text-olive" />}
                       {it.v}
                     </a>
                   ) : (

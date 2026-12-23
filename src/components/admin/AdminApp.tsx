@@ -275,7 +275,7 @@ function General({ draft, update }: { draft: Draft; update: (fn: (d: Draft) => D
           <Field label="Telefonun sitede görünen yazılışı" hint="Örnek: +90 532 123 45 67"><Text value={s.phoneText} onChange={(v) => set("phoneText", v)} /></Field>
           <Field label="Hizmet bölgesi" hint="Boş bırakılırsa sitede görünmez."><Text value={s.area} onChange={(v) => set("area", v)} /></Field>
           <Field label="Çalışma saatleri" hint="Boş bırakılırsa sitede görünmez."><Text value={s.hours} onChange={(v) => set("hours", v)} /></Field>
-          <Field label="Instagram adresi" hint="https:// ile başlamalı. Boşsa görünmez."><Text value={s.instagram} onChange={(v) => set("instagram", v)} /></Field>
+          <Field label="Instagram" hint="Kullanıcı adını (ör. ecorabodrum) ya da profil adresini yazın. Boşsa sitede görünmez."><Text value={s.instagram} onChange={(v) => set("instagram", v)} /></Field>
         </div>
       </Card>
       <Card title="İşletme bilgileri" text="“Yasal bilgiler” sayfasında gösterilir. Boş bırakılan satır sitede görünmez.">

@@ -12,6 +12,7 @@ export const siteDefaults = {
   phoneText: "+90 5XX XXX XX XX",
   area: "",
   hours: "",
+  /** Instagram kullanıcı adı ya da profil adresi. Boşsa sitede görünmez. */
   instagram: "",
   /** Yasal bilgiler sayfasında gösterilen işletme bilgileri. Boş kalan satır sitede görünmez. */
   legal: { owner: "", address: "", taxOffice: "", taxNo: "", mersis: "", email: "", kep: "" },
@@ -151,6 +152,21 @@ const httpsUrl = (v: unknown) => {
   }
 };
 
+/** Instagram: kullanıcı adı (@ecora, ecora) ya da instagram.com adresi kabul edilir; her zaman profil adresine çevrilir. */
+export function instagramUrl(v: unknown) {
+  let s = line(v, 200);
+  if (!s) return "";
+  const m = s.match(/^(?:https?:\/\/)?(?:www\.)?instagram\.com\/([^/?#]+)/i);
+  if (m) s = m[1];
+  else if (/[/:\s]/.test(s)) return "";
+  s = s.replace(/^@/, "");
+  return /^[A-Za-z0-9._]{1,30}$/.test(s) ? `https://www.instagram.com/${s}/` : "";
+}
+export const instagramHandle = (url: string) => {
+  const m = url.match(/instagram\.com\/([^/?#]+)/i);
+  return m ? `@${m[1]}` : "";
+};
+
 export function cleanSite(raw: unknown): Site {
   const s = conform(siteDefaults, raw);
   const legal = Object.fromEntries(Object.entries(s.legal).map(([k, v]) => [k, line(v)])) as Site["legal"];
@@ -162,7 +178,7 @@ export function cleanSite(raw: unknown): Site {
     phoneText: line(s.phoneText, 40) || siteDefaults.phoneText,
     area: line(s.area, 120),
     hours: line(s.hours, 120),
-    instagram: httpsUrl(s.instagram),
+    instagram: instagramUrl(s.instagram),
     legal,
     legalUpdated: line(s.legalUpdated, 20) || siteDefaults.legalUpdated,
     url: httpsUrl(s.url).replace(/\/+$/, "") || siteDefaults.url,

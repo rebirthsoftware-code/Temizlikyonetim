@@ -4,6 +4,8 @@ import { getContent } from "@/content";
 import type { Dict, Locale } from "@/i18n";
 import { waLink } from "@/lib/wa";
 import Wordmark from "./Wordmark";
+import { InstagramIcon } from "./icons";
+import { instagramHandle } from "@/content/model";
 
 const credits = [
   ["Bruno Acampora", "CC BY-SA 3.0", "Villa_Miragalli_infinity_swimminh_pool.jpg"],
@@ -67,8 +69,9 @@ export default async function Footer({
             )}
             {site.instagram && (
               <li>
-                <a href={site.instagram} target="_blank" rel="noopener noreferrer" className="link-line">
-                  Instagram
+                <a href={site.instagram} target="_blank" rel="noopener noreferrer" className="link-line inline-flex items-center gap-2">
+                  <InstagramIcon className="h-[18px] w-[18px]" />
+                  <span dir="ltr">{instagramHandle(site.instagram) || "Instagram"}</span>
                 </a>
               </li>
             )}
