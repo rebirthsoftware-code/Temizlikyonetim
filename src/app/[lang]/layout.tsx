@@ -22,7 +22,7 @@ import Cursor from "@/components/Cursor";
 import Preloader from "@/components/Preloader";
 import { getLegal } from "@/content";
 import { ScrollProgress } from "@/components/motion";
-import { WhatsAppIcon } from "@/components/icons";
+import { InstagramIcon, WhatsAppIcon } from "@/components/icons";
 
 /* Geçersiz dil adresleri load() içinde 404 olur. */
 export const dynamicParams = true;
@@ -93,6 +93,17 @@ export default async function RootLayout({ children, params }: { children: React
           />
           <main>{children}</main>
           <Footer lang={lang} dict={d} items={items} legal={legal.nav} />
+          {site.instagram && (
+            <a
+              href={site.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+              className="fixed bottom-[88px] end-5 z-30 grid h-14 w-14 place-items-center rounded-full border border-line bg-paper text-deep shadow-[0_10px_30px_rgba(31,36,22,.22)] transition-transform duration-300 hover:scale-110 md:hidden"
+            >
+              <InstagramIcon className="h-6 w-6" />
+            </a>
+          )}
           <a
             href={waLink(site.whatsapp, d.wa.general)}
             target="_blank"

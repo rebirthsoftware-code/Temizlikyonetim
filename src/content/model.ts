@@ -19,7 +19,7 @@ export const siteDefaults = {
   /** Yasal metinlerin son güncellenme tarihi (GG.AA.YYYY) */
   legalUpdated: "20.12.2026",
   /** Sitenin yayındaki adresi (SEO için) */
-  url: "https://temizlikyonetim.vercel.app",
+  url: "https://ecorabodrum.com",
 };
 export type Site = typeof siteDefaults;
 
