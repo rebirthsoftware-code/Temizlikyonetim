@@ -76,10 +76,11 @@ export default async function Home({ params }: LangParams) {
         <Reveal y={12}>
           <p className="eyebrow">{h.intro.eyebrow}</p>
         </Reveal>
-        <Reveal y={16}>
-          <p className="mt-8 max-w-[26ch] font-display text-[clamp(30px,4.6vw,68px)] font-medium leading-[1.08] rtl:leading-[1.5] md:max-w-[30ch]">
-            {h.intro.title} {h.intro.text}
-          </p>
+        <h2 className="mt-8 max-w-[18ch] text-[clamp(40px,6vw,88px)] !font-semibold leading-[1.02] rtl:leading-[1.4]">
+          <Lines lines={[h.intro.title]} onView />
+        </h2>
+        <Reveal y={16} delay={0.15}>
+          <p className="mt-7 max-w-[56ch] text-lg leading-relaxed text-muted md:text-xl">{h.intro.text}</p>
         </Reveal>
         <Stagger className="mt-14 grid gap-x-16 gap-y-10 border-t border-line pt-10 sm:grid-cols-2">
           <StaggerItem>
