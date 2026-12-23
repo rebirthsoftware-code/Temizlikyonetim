@@ -99,7 +99,7 @@ export default async function RootLayout({ children, params }: { children: React
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
-              className="fixed bottom-[88px] end-5 z-30 grid h-14 w-14 place-items-center rounded-full bg-deep text-paper shadow-[0_10px_30px_rgba(31,36,22,.35)] transition-transform duration-300 hover:scale-110 md:hidden"
+              className="fixed bottom-[88px] end-5 z-30 md:bottom-[100px] md:end-8 grid h-14 w-14 place-items-center rounded-full bg-deep text-paper shadow-[0_10px_30px_rgba(31,36,22,.35)] transition-transform duration-300 hover:scale-110"
             >
               <InstagramIcon className="h-7 w-7" />
             </a>
@@ -109,7 +109,7 @@ export default async function RootLayout({ children, params }: { children: React
             target="_blank"
             rel="noopener noreferrer"
             aria-label={d.common.whatsapp}
-            className="fixed bottom-5 end-5 z-30 grid h-14 w-14 place-items-center rounded-full bg-deep text-paper shadow-[0_10px_30px_rgba(31,36,22,.35)] transition-transform duration-300 hover:scale-110 md:hidden"
+            className="fixed bottom-5 end-5 z-30 md:bottom-8 md:end-8 grid h-14 w-14 place-items-center rounded-full bg-deep text-paper shadow-[0_10px_30px_rgba(31,36,22,.35)] transition-transform duration-300 hover:scale-110"
           >
             <WhatsAppLogo className="h-7 w-7" />
           </a>
