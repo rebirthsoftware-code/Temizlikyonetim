@@ -8,7 +8,7 @@ import { FinalCta, PageHero } from "@/components/sections";
 
 export async function generateMetadata({ params }: LangParams): Promise<Metadata> {
   const { lang, d } = await load(params);
-  return pageMeta(lang, "/services", d.servicesPage.title, d.servicesPage.text);
+  return pageMeta(lang, "/services", lang === "tr" ? "Bodrum Profesyonel Temizlik Hizmetleri" : d.servicesPage.title, d.servicesPage.text);
 }
 
 export default async function Services({ params }: LangParams) {

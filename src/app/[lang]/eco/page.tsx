@@ -8,7 +8,7 @@ import { Counter, Lines, Magnetic, Reveal, Stagger, StaggerItem } from "@/compon
 
 export async function generateMetadata({ params }: LangParams): Promise<Metadata> {
   const { lang, d } = await load(params);
-  return pageMeta(lang, "/eco", d.ecoPage.title, d.ecoPage.text);
+  return pageMeta(lang, "/eco", lang === "tr" ? "Bodrum’da Kimyasalsız Eco Temizlik" : d.ecoPage.title, d.ecoPage.text);
 }
 
 export default async function Eco({ params }: LangParams) {

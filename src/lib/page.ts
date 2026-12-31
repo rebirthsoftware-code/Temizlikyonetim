@@ -16,13 +16,21 @@ export async function load(params: Promise<{ lang: string }>) {
 /** Sayfa başlığı, açıklaması ve dil alternatifleri. */
 export async function pageMeta(lang: Locale, path: string, title: string, description: string): Promise<Metadata> {
   const site = await getSite();
+  const canonical = `/${lang}${path}`;
+  const fullTitle = path ? `${title} | ${site.brand}` : title;
   return {
-    title,
+    title: { absolute: fullTitle },
     description,
     alternates: {
-      canonical: `/${lang}${path}`,
-      languages: Object.fromEntries(locales.map((l) => [l, `/${l}${path}`])),
+      canonical,
+      languages: {
+        ...Object.fromEntries(locales.map((l) => [l, `/${l}${path}`])),
+        "x-default": `/tr${path}`,
+      },
     },
-    openGraph: { title: `${title} | ${site.brand}`, description, type: "website", locale: lang, siteName: site.brand },
+    openGraph: {
+      title: fullTitle, description, type: "website", locale: lang, siteName: site.brand,
+      url: canonical, images: [{ url: "/img/logo.png", alt: site.brand }],
+    },
   };
 }

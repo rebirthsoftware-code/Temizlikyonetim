@@ -2,7 +2,7 @@ import type { Dict } from "./tr";
 
 const de: Dict = {
   meta: {
-    title: "ECORA | Reinigung für Haus, Villa, Yacht und Hotel",
+    title: "ECORA Bodrum | Reinigung für Haus, Villa, Yacht und Hotel",
     description:
       "ECORA: Reinigung für Haus, Villa, Yacht und Hotel; Bauendreinigung, Polster- und Teppichreinigung. Standardreinigung oder Öko-Reinigung ohne Chemie. Schreiben Sie uns für Angebot und Termin auf WhatsApp.",
   },

@@ -10,7 +10,7 @@ import { instagramHandle } from "@/content/model";
 
 export async function generateMetadata({ params }: LangParams): Promise<Metadata> {
   const { lang, d } = await load(params);
-  return pageMeta(lang, "/contact", d.contactPage.title, d.contactPage.text);
+  return pageMeta(lang, "/contact", lang === "tr" ? "Bodrum Temizlik Hizmetleri – İletişim ve Teklif" : d.contactPage.title, d.contactPage.text);
 }
 
 export default async function Contact({ params }: LangParams) {

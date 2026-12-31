@@ -1,8 +1,8 @@
 const tr = {
   meta: {
-    title: "ECORA | Ev, villa, yat ve otel temizliği",
+    title: "Bodrum Temizlik Şirketi | Ev, Villa ve Yat Temizliği | ECORA",
     description:
-      "ECORA: ev, villa, yat ve otel temizliği; inşaat sonrası temizlik, koltuk ve halı yıkama. Standart ya da kimyasalsız Eco temizlik. Teklif ve randevu için WhatsApp'tan yazın.",
+      "Bodrum’da ev, villa, yat, otel ve ofis temizliği, inşaat sonrası temizlik, koltuk ve halı yıkama için ECORA’dan WhatsApp üzerinden teklif alın.",
   },
   nav: {
     home: "Ana sayfa",
@@ -35,9 +35,9 @@ const tr = {
   },
   home: {
     hero: {
-      eyebrow: "Ev · Villa · Yat · Otel",
+      eyebrow: "Bodrum · Ev · Villa · Yat · Otel",
       title: ["Yaşam alanlarınızda doğanın dokunuşu,", "profesyonel temizliğin kalitesi"],
-      sub: "Ev, villa, yat ve oteller için profesyonel temizlik çözümleri. Özenli hizmet, çevreye duyarlı ürünler ve kusursuz detaylar.",
+      sub: "Bodrum’da ev, villa, yat ve oteller için profesyonel temizlik hizmeti sunuyoruz. Standart veya kimyasalsız Eco temizlik için bize ulaşın.",
       cta: "WhatsApp'tan bize ulaşın",
       cta2: "Hizmetlerimizi keşfedin",
     },

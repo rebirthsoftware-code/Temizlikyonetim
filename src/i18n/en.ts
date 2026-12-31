@@ -2,7 +2,7 @@ import type { Dict } from "./tr";
 
 const en: Dict = {
   meta: {
-    title: "ECORA | Home, villa, yacht and hotel cleaning",
+    title: "ECORA Bodrum | Home, villa, yacht and hotel cleaning",
     description:
       "ECORA: home, villa, yacht and hotel cleaning; post-construction cleaning, upholstery and carpet cleaning. Standard or chemical-free Eco cleaning. Message us on WhatsApp for a quote and an appointment.",
   },

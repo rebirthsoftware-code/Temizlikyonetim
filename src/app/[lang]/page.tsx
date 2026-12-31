@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { load, type LangParams } from "@/lib/page";
+import { load, pageMeta, type LangParams } from "@/lib/page";
 import Bubbles from "@/components/Bubbles";
 import Gallery from "@/components/Gallery";
 import Liquid from "@/components/Liquid";
@@ -9,6 +9,11 @@ import WaButton from "@/components/WaButton";
 import { Arrow } from "@/components/icons";
 import { Lines, Magnetic, Parallax, Reveal, Stagger, StaggerItem, Unveil } from "@/components/motion";
 import { FinalCta } from "@/components/sections";
+
+export async function generateMetadata({ params }: LangParams) {
+  const { lang, d } = await load(params);
+  return pageMeta(lang, "", d.meta.title, d.meta.description);
+}
 
 export default async function Home({ params }: LangParams) {
   const { lang, d, site, images, services } = await load(params);
@@ -20,8 +25,36 @@ export default async function Home({ params }: LangParams) {
     href: `/${lang}/services/${slug}`,
   }));
 
+  const business = {
+    "@type": "Organization",
+    "@id": `${site.url}/#organization`,
+    name: site.brand,
+    url: `${site.url}/tr`,
+    logo: `${site.url}/ecora.png`,
+    areaServed: site.area || "Bodrum",
+    ...(site.instagram && { sameAs: [site.instagram] }),
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: d.nav.services,
+      itemListElement: rows.map(({ name, href }) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name, url: site.url + href },
+      })),
+    },
+  };
+  const schema = {
+    "@context": "https://schema.org",
+    "@graph": [business, {
+      "@type": "WebSite",
+      name: site.brand,
+      url: `${site.url}/`,
+      publisher: { "@id": business["@id"] },
+    }],
+  };
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
       {/* Açılış */}
       <section className="relative overflow-hidden pt-[112px] md:pt-[130px]">
         <Liquid />

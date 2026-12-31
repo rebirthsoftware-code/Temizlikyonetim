@@ -23,7 +23,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const { lang, d, services } = await load(params);
   if (!services.some((s) => s.slug === slug)) return {};
-  return pageMeta(lang, `/services/${slug}`, d.services[slug].name, d.services[slug].short);
+  const { name, short } = d.services[slug];
+  const title = lang === "tr" ? `Bodrum ${name}` : name;
+  return pageMeta(lang, `/services/${slug}`, title, short);
 }
 
 export default async function Service({ params }: Props) {

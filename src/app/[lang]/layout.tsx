@@ -51,12 +51,16 @@ const noJs =
 export const viewport: Viewport = { themeColor: "#2b3418" };
 
 export async function generateMetadata({ params }: LangParams): Promise<Metadata> {
-  const { d, site, images } = await load(params);
+  const { d, site } = await load(params);
   return {
     metadataBase: new URL(site.url),
     title: { default: d.meta.title, template: `%s | ${site.brand}` },
     description: d.meta.description,
-    icons: { icon: images.logoMark },
+    icons: {
+      icon: { url: "/ecora.png", sizes: "288x288", type: "image/png" },
+      apple: "/ecora.png",
+    },
+    robots: { index: true, follow: true, googleBot: { "max-image-preview": "large" } },
     referrer: "strict-origin-when-cross-origin",
   };
 }

@@ -6,7 +6,7 @@ import { FinalCta, PageHero } from "@/components/sections";
 
 export async function generateMetadata({ params }: LangParams): Promise<Metadata> {
   const { lang, d } = await load(params);
-  return pageMeta(lang, "/about", d.aboutPage.title, d.aboutPage.main[0] ?? "");
+  return pageMeta(lang, "/about", lang === "tr" ? "Bodrum’da ECORA Temizlik Hakkında" : d.aboutPage.title, d.aboutPage.main[0] ?? "");
 }
 
 export default async function About({ params }: LangParams) {
