@@ -15,7 +15,7 @@ export default function Preloader() {
   const num = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    if (introDone() || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (introDone() || window.matchMedia("(max-width: 767px), (prefers-reduced-motion: reduce)").matches) {
       finishIntro();
       setGone(true);
       return;

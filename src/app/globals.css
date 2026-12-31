@@ -230,3 +230,19 @@ html.fallback [style*="scale"] {
 html.fallback [style*="clip-path"] {
   clip-path: none !important;
 }
+
+/* Mobilde ve hareket azaltma tercihinde ilk ekran JavaScript beklemeden okunur. */
+@media (max-width: 767px), (prefers-reduced-motion: reduce) {
+  .preloader,
+  .curtain {
+    display: none !important;
+  }
+  .page-content,
+  [data-intro] {
+    opacity: 1 !important;
+  }
+  [data-intro] {
+    transform: none !important;
+    clip-path: none !important;
+  }
+}

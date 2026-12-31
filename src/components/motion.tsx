@@ -41,6 +41,7 @@ export function Reveal({
   return (
     <motion.div
       className={className}
+      data-intro={hero || undefined}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={view}
@@ -73,6 +74,7 @@ export function Lines({
         <span key={i} className="-mb-[0.12em] block overflow-hidden pb-[0.12em]">
           <motion.span
             className="block will-change-transform"
+            data-intro={hero || undefined}
             variants={{
               hidden: { y: "115%" },
               show: { y: "0%", transition: { duration: 1.1, delay: delay + extra + i * 0.09, ease } },
@@ -158,6 +160,7 @@ export function Unveil({
   return (
     <motion.div
       className={className}
+      data-intro={hero || undefined}
       initial={{ clipPath: "inset(100% 0 0 0)", scale: 1.08 }}
       whileInView={{ clipPath: "inset(0% 0 0 0)", scale: 1 }}
       viewport={view}
