@@ -18,7 +18,6 @@ import { waLink } from "@/lib/wa";
 import Providers from "@/components/Providers";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import Cursor from "@/components/Cursor";
 import Preloader from "@/components/Preloader";
 import { getLegal } from "@/content";
 import { ScrollProgress } from "@/components/motion";
@@ -87,7 +86,6 @@ export default async function RootLayout({ children, params }: { children: React
       <body>
         <Providers value={{ site, images, photos }}>
           <Preloader />
-          <Cursor />
           <ScrollProgress />
           <Header
             lang={lang}

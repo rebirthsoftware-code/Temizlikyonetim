@@ -186,6 +186,11 @@ h3 {
 [dir="rtl"] .marquee-track {
   animation-direction: reverse;
 }
+/* İki eş kopya, saniyede şerit genişliğinin %2,2’si kadar sola kayar. */
+.marquee-track.service-track {
+  animation-duration: 22.727s;
+  animation-direction: normal;
+}
 @keyframes spin-slow {
   to {
     transform: rotate(360deg);

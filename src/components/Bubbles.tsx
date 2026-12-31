@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { animateVisible } from "./animateVisible";
 
 type Leaf = { x: number; y: number; s: number; v: number; phase: number; rot: number; spin: number; flip: number; hue: number; depth: number };
 type Bubble = { x: number; y: number; r: number; v: number; phase: number; gold: boolean };
@@ -13,11 +14,8 @@ export default function Bubbles({ tone = "light", count = 16, leaves: leafN }: {
     const canvas = ref.current;
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let w = 0;
     let h = 0;
-    let raf = 0;
-    let visible = true;
     let bubbles: Bubble[] = [];
     let leaves: Leaf[] = [];
     const leafCount = leafN ?? Math.max(4, Math.round(count * 0.55));
@@ -140,20 +138,17 @@ export default function Bubbles({ tone = "light", count = 16, leaves: leafN }: {
     };
 
     const tick = (t: number) => {
-      if (visible) {
-        for (let i = 0; i < bubbles.length; i++) {
-          bubbles[i].y -= bubbles[i].v;
-          if (bubbles[i].y < -bubbles[i].r - 10) bubbles[i] = make(false);
-        }
-        for (let i = 0; i < leaves.length; i++) {
-          const l = leaves[i];
-          l.y += l.v * (1 + 0.35 * Math.sin(t / 1900 + l.phase + 1.2));
-          l.rot += l.spin;
-          if (l.y > h + 60) leaves[i] = makeLeaf(false);
-        }
-        draw(t);
+      for (let i = 0; i < bubbles.length; i++) {
+        bubbles[i].y -= bubbles[i].v;
+        if (bubbles[i].y < -bubbles[i].r - 10) bubbles[i] = make(false);
       }
-      raf = requestAnimationFrame(tick);
+      for (let i = 0; i < leaves.length; i++) {
+        const l = leaves[i];
+        l.y += l.v * (1 + 0.35 * Math.sin(t / 1900 + l.phase + 1.2));
+        l.rot += l.spin;
+        if (l.y > h + 60) leaves[i] = makeLeaf(false);
+      }
+      draw(t);
     };
 
     resize();
@@ -161,14 +156,11 @@ export default function Bubbles({ tone = "light", count = 16, leaves: leafN }: {
     const ro = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(resize);
     if (ro) ro.observe(canvas);
     else window.addEventListener("resize", resize);
-    const io = typeof IntersectionObserver === "undefined" ? null : new IntersectionObserver(([e]) => (visible = e.isIntersecting));
-    if (io) io.observe(canvas);
-    if (!reduce) raf = requestAnimationFrame(tick);
+    const stop = animateVisible(canvas, tick);
     return () => {
-      cancelAnimationFrame(raf);
+      stop();
       if (ro) ro.disconnect();
       else window.removeEventListener("resize", resize);
-      if (io) io.disconnect();
     };
   }, [tone, count, leafN]);
 

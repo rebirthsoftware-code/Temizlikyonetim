@@ -37,7 +37,7 @@ export const defaultServices: ServiceMeta[] = [
 ];
 
 export const defaultImages = {
-  hero: "/img/hero.jpg",
+  hero: "/img/hero-bodrum.webp",
   expand: "/img/yacht-v2.jpg",
   about: "/img/villa-v2.jpg",
   logo: "/img/logo.png",
